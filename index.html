@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Turtle Spotter — Sea Turtle Conservation & Coastal Patrol</title>
-  <meta name="description" content="Report sea turtle sightings safely, protect nesting beaches, and coordinate sanctuary patrol teams with Turtle Spotter for iOS.">
+  <title>Turtle Spotter — Nest-Safe Sea Turtle Conservation &amp; Coastal Patrol (iOS Beta)</title>
+  <meta name="description" content="Turtle Spotter connects beachgoers, night-patrol volunteers, and verified sea turtle sanctuaries — routing rescues fast while keeping exact nest GPS strictly protected.">
+  <meta property="og:title" content="Turtle Spotter — Every Sighting Counts. Every Nest Stays Safe.">
+  <meta property="og:description" content="Free iOS Beta for beachgoers and verified sea turtle sanctuaries. Nest-safe GPS protection, night patrol dispatch, red-light mode, and offline species guide.">
+  <meta property="og:image" content="https://turtlespotter.github.io/icon.png">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,58 +19,279 @@
         <img src="icon.png" alt="Turtle Spotter icon">
         <span>Turtle Spotter</span>
       </a>
-      <div class="nav-links">
-        <a class="active" href="./">Home</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="active" href="./">Home</a>
+          <a href="#sanctuaries">For Sanctuaries</a>
+          <a href="#beta">iOS Beta</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+        </div>
+        <button id="redlightBtn" class="redlight-toggle" type="button" aria-pressed="false" title="Preview dark-beach red-light mode">
+          <span class="redlight-dot" aria-hidden="true"></span>
+          <span id="redlightLabel">Red-Light Mode</span>
+        </button>
       </div>
     </nav>
 
+    <!-- HERO -->
     <section class="hero">
-      <span class="badge">iOS Conservation App</span>
-      <h1>Protect sea turtles together, from first sighting to safe release.</h1>
+      <div class="hero-brand-row">
+        <span class="badge">iOS TestFlight Beta</span>
+        <span class="badge badge-amber">Free for Verified Sanctuaries</span>
+      </div>
+      <h1>Every sighting counts.<br>Every nest stays safe.</h1>
       <p class="lead">
-        Turtle Spotter connects beach visitors, trained patrollers, and local sea turtle sanctuaries
-        so sightings and emergencies reach verified responders fast — while keeping sensitive nest
-        coordinates strictly protected.
+        Turtle Spotter connects beachgoers, trained night-patrol volunteers, and coastal sea turtle
+        sanctuaries — getting rescues and sightings to verified responders fast while keeping exact
+        nest GPS coordinates strictly protected.
       </p>
       <div class="pill-row">
-        <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
-        <a class="btn btn-secondary" href="support.html">Get Support</a>
+        <a class="btn btn-primary" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener">Join the iOS Beta (TestFlight)</a>
+        <a class="btn btn-secondary" href="#sanctuaries">Partner as a Sanctuary (Free)</a>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Nest-Safe Sightings</h3>
-        <p>Report sightings, nests, hatchlings, and rescues in seconds. Public views obscure sensitive locations so nests stay protected.</p>
+    <!-- SPLIT AUDIENCE PATHS -->
+    <section class="split-grid" aria-label="Choose your path">
+      <div class="audience-card">
+        <div>
+          <span class="badge">For Beachgoers &amp; Volunteers</span>
+          <h3>Spot safely &amp; support local beaches</h3>
+          <p>Walking the shoreline at dawn or dusk? Help coastal teams without ever putting a nest at risk.</p>
+          <ul class="check-list">
+            <li>Report sightings, crawl tracks, hatchlings, or strandings in seconds</li>
+            <li>Identify sea turtle species &amp; tracks with the offline Field Guide</li>
+            <li>Follow local sanctuaries &amp; RSVP to cleanups and hatchling releases</li>
+            <li>Apply to join a local sanctuary's verified night-patrol team</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-secondary" style="width: 100%;" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener">Join iOS Beta on TestFlight &rarr;</a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Night Patrol &amp; Emergency Dispatch</h3>
-        <p>Verified sanctuary teams coordinate live shifts, declare patrol gear, use a built-in beach-safe red light mode, and respond to nearby emergencies.</p>
-      </div>
-      <div class="card">
-        <h3>Sanctuary Events &amp; Updates</h3>
-        <p>Follow coastal sanctuaries, RSVP to beach cleanups, etiquette walks, and hatchling releases, and support local conservation efforts.</p>
+
+      <div class="audience-card partner">
+        <div>
+          <span class="badge badge-amber">For Coastal Sanctuaries &amp; Nonprofits</span>
+          <h3>Free field ops built for dark beaches</h3>
+          <p>Run safer patrols, protect nest coordinates, and mobilize verified volunteers — at zero cost.</p>
+          <ul class="check-list">
+            <li>Pin your exact nesting beach &amp; verify your volunteer roster</li>
+            <li>Server-side GPS lock keeps nests hidden from the public map</li>
+            <li>Live patrol shift check-ins, gear checklists &amp; emergency ETA dispatch</li>
+            <li>Direct links to your sanctuary website, hotline &amp; donation page</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-primary" style="width: 100%;" href="#sanctuaries">Register Your Sanctuary &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h3>Built for beach-safe conservation</h3>
-      <p>
-        No third-party ad tracking, no data selling, and full account deletion built right into the app
-        (<strong>Profile &rarr; Delete my account</strong>). Exact nest and unverified sighting locations
-        are restricted to verified sanctuary staff through server-side access controls.
-      </p>
+    <!-- TRUST BAR -->
+    <div class="trust-bar" role="note">
+      <span>&#x1F512; Server-side nest GPS protection</span>
+      <span>&#x1F534; Built-in beach-safe red-light mode</span>
+      <span>&#x1F6AB; Zero ad tracking or data selling</span>
+      <span>&#x1F4F4; Offline species &amp; track field guide</span>
+    </div>
+
+    <!-- NEST-SAFE PRIVACY MODEL -->
+    <section id="nest-safe">
+      <div class="section-header">
+        <span class="badge badge-coral">Nest-First Privacy Architecture</span>
+        <h2>Built so helping never endangers a nest.</h2>
+        <p>
+          Publicly posting exact nest coordinates invites crowding and poaching. Turtle Spotter enforces
+          location protection on the server — not just on screen.
+        </p>
+      </div>
+      <div class="privacy-compare">
+        <div class="compare-box">
+          <div class="compare-label">Public Beachgoers See</div>
+          <h3>Safe coastal context only</h3>
+          <ul class="check-list">
+            <li>Verified public updates only — unverified nests stay hidden</li>
+            <li>Coordinates automatically rounded to ~1 km (~0.6 mi) zones</li>
+            <li>Local sanctuary contacts, events, and dark-beach etiquette</li>
+          </ul>
+        </div>
+        <div class="compare-box locked">
+          <div class="compare-label">Verified Sanctuary Teams See</div>
+          <h3>Precision patrol &amp; rescue data</h3>
+          <ul class="check-list">
+            <li>Exact GPS pins for nests, hatchlings &amp; emergencies</li>
+            <li>Pending report review queue &amp; sanctuary-only patrol logs</li>
+            <li>Live on-shift patroller roster, gear &amp; responder ETAs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="section-header">
+        <span class="badge">Inside Turtle Spotter</span>
+        <h2>Designed for real coastlines, day and night.</h2>
+        <p>Every feature is built around real sea turtle conservation habits — from dark-beach light safety to zero-signal shorelines.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">&#x1F4CD;</div>
+          <h3>Nest-Safe Sightings</h3>
+          <p>Log sightings, nests, hatchlings, or injured turtles in seconds with photo upload and automatic nearest-sanctuary routing.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon coral" aria-hidden="true">&#x1F534;</div>
+          <h3>Red-Light Night Patrol</h3>
+          <p>One-tap red-light mode protects dark-adapted eyes and nesting females. Check into shifts, log gear, and dispatch emergencies fast.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber" aria-hidden="true">&#x1F4D6;</div>
+          <h3>Offline Species &amp; Track Guide</h3>
+          <p>Compare Loggerhead, Green, Leatherback, Hawksbill, and Kemp's Ridley crawl tracks and traits — no cell signal needed.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">&#x1F4E2;</div>
+          <h3>Volunteer Broadcasts &amp; Push</h3>
+          <p>Sanctuary leaders send instant push alerts for active strandings, storm shifts, or hatchling events directly to verified patrollers.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber" aria-hidden="true">&#x1F4C5;</div>
+          <h3>Coastal Events &amp; Support</h3>
+          <p>Share beach cleanups, lighting-etiquette walks, and public releases while connecting visitors straight to your non-profit donation link.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">&#x1F422;</div>
+          <h3>Family Etiquette Mini-Games</h3>
+          <p>Beach-safe coastal mini-games (<em>Hatchling Dash</em> &amp; <em>Night Patrol Cove</em>) teach kids and visitors dark-beach habits between sightings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNER SANCTUARIES -->
+    <section id="sanctuaries">
+      <div class="section-header">
+        <span class="badge badge-amber">Founding Beta Partners</span>
+        <h2>Bring your sanctuary onto Turtle Spotter — free.</h2>
+        <p>
+          We are welcoming founding sea turtle sanctuaries and patrol groups into our iOS Beta.
+          Sanctuary tools are free for verified conservation organizations, and you stay in complete
+          control of your volunteer roster, nest privacy, and public profile.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Open Volunteer &rarr; Register a Sanctuary</h3>
+          <p>Sign in on the Turtle Spotter iOS Beta app and open the guided Partner Sanctuary application.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Pin your nesting beach</h3>
+          <p>Search your town or drag the satellite map pin directly onto your patrol beach — plus add your hotline, mission, and links.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Human verification &amp; launch</h3>
+          <p>Every sanctuary is reviewed before going live. Once approved, you get a push alert and unlock Sanctuary Admin tools immediately.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>Want a personal walkthrough for your patrol team?</h3>
+        <p>
+          We're actively partnering with coastal sanctuaries during beta to shape patrol workflows,
+          reporting fields, and emergency dispatch around how your team actually works on the sand.
+        </p>
+        <div class="pill-row">
+          <a class="btn btn-primary" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener">Install Beta &amp; Apply In-App</a>
+          <a class="btn btn-secondary" href="mailto:spotter.turtle@gmail.com?subject=Turtle%20Spotter%20Sanctuary%20Partnership">Email spotter.turtle@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN IOS BETA -->
+    <section id="beta">
+      <div class="section-header">
+        <span class="badge">iOS TestFlight Beta</span>
+        <h2>Join the Turtle Spotter Beta on iPhone &amp; iPad.</h2>
+        <p>
+          Turtle Spotter is currently in active iOS Beta via Apple TestFlight while we polish field
+          workflows with coastal volunteers and founding partner sanctuaries.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Install Apple TestFlight</h3>
+          <p>Download Apple's free <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">TestFlight app</a> from the App Store on your iPhone or iPad.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Tap Our Public Beta Link</h3>
+          <p>Open the <a href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener"><strong>Turtle Spotter TestFlight Invite</strong></a> on your iPhone or iPad to install instantly.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Explore &amp; share feedback</h3>
+          <p>Test nest-safe sighting reports, red-light mode, or Register a Sanctuary — and send notes anytime via <strong>Profile &rarr; Contact Support</strong>.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-bottom: 18px;">
+        <h3>Ready to join the founding iOS Beta?</h3>
+        <p>Install Turtle Spotter in seconds via Apple TestFlight — free for beachgoers, volunteers, and verified sanctuaries.</p>
+        <div class="pill-row">
+          <a class="btn btn-primary" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener">Open TestFlight Beta Invite &rarr;</a>
+          <a class="btn btn-secondary" href="mailto:spotter.turtle@gmail.com?subject=Turtle%20Spotter%20Beta%20Question">Questions? Email Us</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Privacy &amp; Data Promise</h3>
+        <p>
+          No third-party ad tracking, no data brokers, and full self-service account deletion built
+          right into the app (<strong>Profile &rarr; Delete my account</strong>). Read our full
+          <a href="privacy.html">Privacy Policy</a> for details on how sightings, volunteer shifts,
+          and nest locations are protected.
+        </p>
+      </div>
     </section>
 
     <footer>
-      <span>&copy; 2026 Turtle Spotter</span>
+      <span>&copy; 2026 Turtle Spotter &middot; Built for dark beaches &amp; coastal conservation</span>
       <div>
+        <a href="#sanctuaries">For Sanctuaries</a> &middot;
         <a href="privacy.html">Privacy Policy</a> &middot;
-        <a href="support.html">Support</a>
+        <a href="support.html">Support</a> &middot;
+        <a href="mailto:spotter.turtle@gmail.com">spotter.turtle@gmail.com</a>
       </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('redlightBtn');
+      var label = document.getElementById('redlightLabel');
+      var root = document.documentElement;
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var on = root.getAttribute('data-theme') === 'redlight';
+        if (on) {
+          root.removeAttribute('data-theme');
+          btn.setAttribute('aria-pressed', 'false');
+          label.textContent = 'Red-Light Mode';
+        } else {
+          root.setAttribute('data-theme', 'redlight');
+          btn.setAttribute('aria-pressed', 'true');
+          label.textContent = 'Red-Light On';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
