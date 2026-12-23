@@ -3,135 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Turtle Spotter — Interactive App Demo</title>
-<meta name="description" content="Try Turtle Spotter right in your browser — explore 3-tap sighting alerts, ~1 km Nest-Safe GPS Lock, Red-Light Night Patrol mode, and offline sea turtle track ID.">
+<title>Turtle Spotter — Interactive iOS App Demo</title>
+<meta name="description" content="Try Turtle Spotter right in your browser — true-to-app Spot map, ~1 km Nest-Safe GPS Lock, Feed, Volunteer Ops & Red-Light Night Patrol Mode.">
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://turtlespotter.github.io/demo.html">
-<meta property="og:title" content="Turtle Spotter — Interactive App Demo">
-<meta property="og:description" content="Try 3-tap beach sighting dispatch, ~1 km Nest-Safe GPS Lock, and Red-Light Night Patrol Mode right in your browser.">
+<meta property="og:title" content="Turtle Spotter — Interactive iOS App Demo">
+<meta property="og:description" content="Explore Spot, Feed, Volunteer Ops, Offline Track Guide, and Red-Light Night Patrol Mode right in your browser.">
 <meta property="og:image" content="https://turtlespotter.github.io/assets/og-hero.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Turtle Spotter — Interactive App Demo">
-<meta name="twitter:description" content="From beach sighting to sanctuary dispatch in seconds — built for dark nesting beaches.">
+<meta name="twitter:title" content="Turtle Spotter — Interactive iOS App Demo">
+<meta name="twitter:description" content="True-to-app interactive simulator for beachgoers, night patrollers, and verified coastal sanctuaries.">
 <meta name="twitter:image" content="https://turtlespotter.github.io/assets/og-hero.jpg">
 <style>
   :root {
-    --stage-bg-1: #06101c;
-    --stage-bg-2: #0c2238;
-    --stage-accent: rgba(45, 196, 182, 0.16);
-    --stage-border: rgba(148, 197, 232, 0.16);
-    --stage-text: #f0f6fc;
-    --stage-muted: #93abc4;
-    --stage-pill-bg: rgba(13, 34, 56, 0.72);
-    --stage-btn-bg: rgba(255, 255, 255, 0.08);
-    --stage-btn-hover: rgba(255, 255, 255, 0.15);
+    /* Stage */
+    --stage-bg-1: #091017;
+    --stage-bg-2: #111c27;
+    --stage-glow: rgba(79, 209, 197, 0.14);
+    --stage-border: rgba(143, 163, 173, 0.18);
+    --stage-text: #eaf4f4;
+    --stage-muted: #8fa3ad;
+    --stage-pill-bg: rgba(27, 38, 49, 0.82);
 
-    /* Phone Theme: Daylight Mode */
-    --p-bg: #f4f8fb;
-    --p-surface: #ffffff;
-    --p-surface-alt: #eaf2f7;
-    --p-header: rgba(255, 255, 255, 0.9);
-    --p-text: #0a2239;
-    --p-text-secondary: #4a657d;
-    --p-text-muted: #728da5;
-    --p-border: rgba(10, 34, 57, 0.1);
-    --p-primary: #0b4f6c;
-    --p-primary-bright: #14919b;
-    --p-primary-text: #ffffff;
-    --p-accent-soft: rgba(20, 145, 155, 0.12);
-    --p-danger: #d93838;
-    --p-danger-soft: rgba(217, 56, 56, 0.11);
-    --p-warn: #d97706;
-    --p-warn-soft: rgba(217, 119, 6, 0.12);
-    --p-ok: #0d8a5a;
-    --p-ok-soft: rgba(13, 138, 90, 0.12);
-    --p-nav-bg: rgba(255, 255, 255, 0.94);
-    --p-shadow: 0 6px 18px rgba(10, 34, 57, 0.07);
-    --p-toast-bg: #082032;
-    --p-toast-text: #f3f9fc;
-    --p-toast-muted: #9bc0d6;
-    --p-bezel-glow: rgba(20, 145, 155, 0.25);
+    /* Real Turtle Spotter iOS Theme.swift tokens */
+    --ts-canvas: #11181f;
+    --ts-surface: #1b2631;
+    --ts-surface-high: #243241;
+    --ts-text: #eaf4f4;
+    --ts-secondary: #8fa3ad;
+    --ts-teal: #4fd1c5;
+    --ts-teal-ink: #06211f;
+    --ts-coral: #e0566b;
+    --ts-amber: #f2b84b;
+    --ts-blue: #5aa9ff;
+    --ts-border: rgba(234, 244, 244, 0.10);
+    --ts-glass: rgba(17, 24, 31, 0.80);
 
-    /* Map Colors: Daylight */
-    --m-deep: #0b4f6c;
-    --m-mid: #167996;
-    --m-shallow: #4cb5c3;
-    --m-foam: #e8f6f8;
-    --m-sand: #f0dfbe;
-    --m-sand-dark: #dfc598;
-    --m-dune: #d3b584;
-    --m-scrub: #4d8b55;
-    --m-scrub-dark: #35663b;
-    --m-grid: rgba(255, 255, 255, 0.12);
+    /* Coastal Map Palette */
+    --m-deep: #0b2434;
+    --m-mid: #10374c;
+    --m-shallow: #19536b;
+    --m-foam: rgba(203, 242, 245, 0.42);
+    --m-sand: #393b37;
+    --m-sand-dark: #2c312e;
+    --m-dune: #232c28;
+    --m-scrub: #1f4434;
   }
 
   [data-theme="redlight"] {
-    --stage-bg-1: #070101;
-    --stage-bg-2: #1a0404;
-    --stage-accent: rgba(220, 48, 36, 0.15);
-    --stage-border: rgba(235, 76, 62, 0.22);
-    --stage-text: #f4a49c;
-    --stage-muted: #b05c56;
-    --stage-pill-bg: rgba(34, 6, 6, 0.85);
-    --stage-btn-bg: rgba(220, 50, 38, 0.14);
-    --stage-btn-hover: rgba(220, 50, 38, 0.25);
-
-    /* Phone Theme: True Sea-Turtle-Safe Red-Light Mode */
-    --p-bg: #050000;
-    --p-surface: #120202;
-    --p-surface-alt: #1b0404;
-    --p-header: rgba(10, 1, 1, 0.94);
-    --p-text: #e34234;
-    --p-text-secondary: #ba3328;
-    --p-text-muted: #82221a;
-    --p-border: rgba(227, 66, 52, 0.24);
-    --p-primary: #b8291d;
-    --p-primary-bright: #e03c31;
-    --p-primary-text: #120101;
-    --p-accent-soft: rgba(224, 60, 49, 0.16);
-    --p-danger: #ff453a;
-    --p-danger-soft: rgba(255, 69, 58, 0.18);
-    --p-warn: #cc3a28;
-    --p-warn-soft: rgba(204, 58, 40, 0.16);
-    --p-ok: #d64236;
-    --p-ok-soft: rgba(214, 66, 54, 0.14);
-    --p-nav-bg: rgba(9, 1, 1, 0.96);
-    --p-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
-    --p-toast-bg: #1e0303;
-    --p-toast-text: #f05a4d;
-    --p-toast-muted: #a63228;
-    --p-bezel-glow: rgba(214, 42, 32, 0.28);
-
-    /* Map Colors: Red-Light Safe */
-    --m-deep: #0b0101;
-    --m-mid: #160303;
-    --m-shallow: #240505;
-    --m-foam: #4c0f0f;
-    --m-sand: #1f0606;
-    --m-sand-dark: #150303;
-    --m-dune: #2a0707;
-    --m-scrub: #380b0b;
-    --m-scrub-dark: #250505;
-    --m-grid: rgba(227, 66, 52, 0.12);
+    --stage-bg-1: #090101;
+    --stage-bg-2: #180303;
+    --stage-glow: rgba(224, 60, 49, 0.15);
+    --stage-border: rgba(230, 82, 72, 0.24);
+    --stage-text: #f3a69e;
+    --stage-muted: #a65750;
+    --stage-pill-bg: rgba(30, 5, 5, 0.88);
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   html, body {
     min-height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--stage-text);
     background:
-      radial-gradient(circle at 20% 20%, var(--stage-accent), transparent 46%),
-      radial-gradient(circle at 82% 76%, var(--stage-accent), transparent 44%),
-      linear-gradient(150deg, var(--stage-bg-1) 0%, var(--stage-bg-2) 100%);
-    transition: background 0.55s ease, color 0.45s ease;
+      radial-gradient(circle at 18% 18%, var(--stage-glow), transparent 46%),
+      radial-gradient(circle at 82% 78%, rgba(242, 184, 75, 0.08), transparent 44%),
+      linear-gradient(155deg, var(--stage-bg-1) 0%, var(--stage-bg-2) 100%);
+    transition: background 0.45s ease, color 0.35s ease;
     overflow-x: hidden;
   }
 
@@ -142,7 +84,7 @@
     justify-content: space-between;
   }
 
-  /* Minimal Top Header Bar */
+  /* Top Bar */
   .top-bar {
     display: flex;
     align-items: center;
@@ -150,1999 +92,1070 @@
     gap: 12px;
     padding: 12px 24px;
     border-bottom: 1px solid var(--stage-border);
-    background: rgba(5, 12, 22, 0.42);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(9, 16, 23, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     flex-wrap: wrap;
     position: sticky;
     top: 0;
     z-index: 40;
   }
+  [data-theme="redlight"] .top-bar { background: rgba(16, 2, 2, 0.84); }
 
-  [data-theme="redlight"] .top-bar {
-    background: rgba(14, 2, 2, 0.72);
-  }
-
-  .brand-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
+  .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand-logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: -0.02em;
-    color: var(--stage-text);
-    text-decoration: none;
+    display: flex; align-items: center; gap: 9px;
+    font-weight: 700; font-size: 16px; letter-spacing: -0.02em;
+    color: var(--stage-text); text-decoration: none;
   }
-
-  .brand-badge {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #14919b 0%, #0b4f6c 100%);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 2px 10px rgba(20, 145, 155, 0.35);
-    transition: background 0.4s ease, box-shadow 0.4s ease;
+  .brand-logo img {
+    width: 30px; height: 30px; border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(79, 209, 197, 0.25);
   }
-
-  [data-theme="redlight"] .brand-badge {
-    background: linear-gradient(135deg, #b8291d 0%, #520d09 100%);
-    box-shadow: 0 2px 10px rgba(214, 42, 32, 0.35);
-  }
-
   .tagline-pill {
-    font-size: 11.5px;
-    color: var(--stage-muted);
-    background: var(--stage-pill-bg);
-    border: 1px solid var(--stage-border);
-    padding: 4px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
+    font-size: 11.5px; color: var(--stage-muted);
+    background: var(--stage-pill-bg); border: 1px solid var(--stage-border);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
   }
 
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .bar-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 7px 13px;
-    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 600;
+    padding: 7px 13px; border-radius: 999px;
     border: 1px solid var(--stage-border);
-    background: var(--stage-btn-bg);
-    color: var(--stage-text);
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--stage-text); cursor: pointer; text-decoration: none;
+    transition: all 0.2s ease; white-space: nowrap;
   }
-
-  .bar-btn:hover {
-    background: var(--stage-btn-hover);
-    transform: translateY(-1px);
-  }
-
+  .bar-btn:hover { background: rgba(255, 255, 255, 0.13); transform: translateY(-1px); }
   .bar-btn-play {
-    background: linear-gradient(135deg, #14919b 0%, #0d698b 100%);
-    border-color: rgba(114, 232, 222, 0.35);
-    color: #ffffff;
-    box-shadow: 0 4px 14px rgba(20, 145, 155, 0.32);
+    background: var(--ts-teal); color: var(--ts-teal-ink);
+    border-color: transparent; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(79, 209, 197, 0.28);
   }
-
-  .bar-btn-play:hover {
-    background: linear-gradient(135deg, #19a6b1 0%, #0f779c 100%);
-  }
-
+  .bar-btn-play:hover { background: #64dfd3; }
   .bar-btn-play.playing {
-    background: linear-gradient(135deg, #c9382b 0%, #8f1f16 100%);
-    border-color: rgba(255, 120, 110, 0.4);
-    box-shadow: 0 4px 14px rgba(201, 56, 43, 0.38);
+    background: var(--ts-coral); color: #fff;
+    box-shadow: 0 4px 16px rgba(224, 86, 107, 0.35);
   }
 
-  [data-theme="redlight"] .bar-btn-play {
-    background: linear-gradient(135deg, #b8291d 0%, #7a140e 100%);
-    border-color: rgba(240, 90, 77, 0.38);
-    color: #ffdad6;
-    box-shadow: 0 4px 14px rgba(184, 41, 29, 0.35);
-  }
-
-  /* Auto-Play Thin Progress Strip */
-  .autoplay-bar {
-    height: 3px;
-    width: 100%;
-    background: transparent;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .autoplay-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #2dc4b6, #e03c31, #38bdf8, #ff453a);
-    transition: width 0.08s linear;
-  }
+  .autoplay-bar { height: 3px; width: 100%; background: rgba(255,255,255,0.06); overflow: hidden; }
+  .autoplay-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--ts-teal), var(--ts-amber)); transition: width 0.08s linear; }
 
   /* Main Stage */
   .stage {
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 48px;
-    padding: 28px 24px;
     max-width: 1120px;
     width: 100%;
     margin: 0 auto;
-  }
-
-  /* Companion Control Column (Desktop left, stacks cleanly on mobile) */
-  .controls-col {
-    flex: 1;
-    max-width: 400px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .demo-kicker {
-    display: inline-flex;
+    padding: 28px 24px 36px;
+    display: grid;
+    grid-template-columns: minmax(290px, 440px) minmax(320px, 390px);
     align-items: center;
-    gap: 7px;
-    width: fit-content;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--stage-border);
-    background: var(--stage-pill-bg);
-    color: var(--stage-muted);
+    justify-content: center;
+    gap: 44px;
   }
 
+  /* Left Companion Column */
+  .controls-col { display: flex; flex-direction: column; gap: 14px; }
+  .demo-kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ts-teal);
+  }
+  [data-theme="redlight"] .demo-kicker { color: #e84b3e; }
   .demo-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #2dc4b6;
-    box-shadow: 0 0 8px #2dc4b6;
-    animation: pulseDot 2s infinite;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--ts-teal);
+    box-shadow: 0 0 10px var(--ts-teal);
   }
-
-  [data-theme="redlight"] .demo-dot {
-    background: #e03c31;
-    box-shadow: 0 0 8px #e03c31;
-  }
-
-  @keyframes pulseDot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.85); }
-  }
+  [data-theme="redlight"] .demo-dot { background: #e84b3e; box-shadow: 0 0 10px #e84b3e; }
 
   .hero-title {
-    font-size: clamp(28px, 3.8vw, 40px);
-    line-height: 1.08;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--stage-text);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.12; letter-spacing: -0.025em; font-weight: 800;
   }
-
-  .hero-sub {
-    font-size: 14.5px;
-    line-height: 1.5;
-    color: var(--stage-muted);
-  }
-
-  .feature-deck {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .feature-card {
-    background: rgba(10, 26, 44, 0.56);
-    border: 1px solid var(--stage-border);
-    border-radius: 16px;
-    padding: 13px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    transition: all 0.22s ease;
-    text-align: left;
-    color: inherit;
-    width: 100%;
-  }
-
-  [data-theme="redlight"] .feature-card {
-    background: rgba(24, 4, 4, 0.72);
-  }
-
-  .feature-card:hover {
-    border-color: rgba(103, 212, 204, 0.42);
-    transform: translateX(2px);
-  }
-
-  [data-theme="redlight"] .feature-card:hover {
-    border-color: rgba(227, 66, 52, 0.48);
-  }
-
-  .feature-card.active {
-    background: rgba(20, 145, 155, 0.16);
-    border-color: rgba(68, 208, 198, 0.55);
-  }
-
-  [data-theme="redlight"] .feature-card.active {
-    background: rgba(184, 41, 29, 0.2);
-    border-color: rgba(235, 76, 62, 0.58);
-  }
-
-  .fc-left {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-  }
-
-  .fc-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.08);
-    color: #5eead4;
-  }
-
-  [data-theme="redlight"] .fc-icon {
-    background: rgba(227, 66, 52, 0.16);
-    color: #ef5346;
-  }
-
-  .fc-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-
-  .fc-desc {
-    font-size: 12px;
-    line-height: 1.35;
-    color: var(--stage-muted);
-  }
-
-  .fc-pill {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.09);
-    color: var(--stage-text);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .fc-pill.red-on {
-    background: #c9382b;
-    color: #ffdfdc;
-  }
-
-  .fc-pill.lock-pub {
-    background: rgba(217, 119, 6, 0.22);
-    color: #fbbf24;
-  }
-
-  .fc-pill.lock-patrol {
-    background: rgba(16, 185, 129, 0.22);
-    color: #6ee7b7;
-  }
-
-  [data-theme="redlight"] .fc-pill.lock-pub,
-  [data-theme="redlight"] .fc-pill.lock-patrol {
-    background: rgba(227, 66, 52, 0.22);
-    color: #f4a49c;
-  }
+  .hero-sub { font-size: 0.94rem; line-height: 1.5; color: var(--stage-muted); }
 
   .clip-status {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    padding: 8px 12px;
-    border-radius: 10px;
+    display: none; align-items: center; justify-content: space-between;
+    padding: 9px 13px; border-radius: 12px;
+    background: rgba(79, 209, 197, 0.12); border: 1px solid rgba(79, 209, 197, 0.32);
+    font-size: 12px; font-weight: 700; color: var(--ts-teal);
+  }
+  .clip-status.visible { display: flex; }
+
+  .feature-deck { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+  .feature-card {
+    width: 100%; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 16px;
+    background: rgba(27, 38, 49, 0.72);
     border: 1px solid var(--stage-border);
-    background: var(--stage-pill-bg);
     color: var(--stage-text);
+    transition: all 0.2s ease;
   }
-
-  .clip-status.visible {
-    display: flex;
+  .feature-card:hover { background: rgba(36, 50, 65, 0.9); transform: translateY(-1px); }
+  .feature-card.active {
+    border-color: rgba(79, 209, 197, 0.55);
+    background: rgba(79, 209, 197, 0.10);
   }
+  [data-theme="redlight"] .feature-card { background: rgba(28, 5, 5, 0.78); }
+  [data-theme="redlight"] .feature-card.active { border-color: rgba(232, 75, 62, 0.6); background: rgba(224, 60, 49, 0.14); }
 
-  /* Realistic Phone Mockup */
-  .phone-wrap {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
+  .fc-left { display: flex; align-items: flex-start; gap: 11px; }
+  .fc-icon {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: grid; place-items: center;
+    background: rgba(79, 209, 197, 0.14); color: var(--ts-teal);
   }
+  [data-theme="redlight"] .fc-icon { background: rgba(232, 75, 62, 0.16); color: #ef5347; }
+  .fc-title { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+  .fc-desc { font-size: 11.8px; color: var(--stage-muted); line-height: 1.38; }
+  .fc-pill {
+    font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: var(--stage-text); white-space: nowrap;
+  }
+  .fc-pill.teal { background: rgba(79, 209, 197, 0.18); color: var(--ts-teal); }
+  .fc-pill.amber { background: rgba(242, 184, 75, 0.18); color: var(--ts-amber); }
+  .fc-pill.coral { background: rgba(224, 86, 107, 0.22); color: #ff7a8e; }
 
+  /* Realistic iPhone Frame */
+  .phone-wrap { display: flex; justify-content: center; }
   .phone-frame {
-    width: 342px;
-    height: 696px;
+    position: relative;
+    width: 356px;
+    height: 730px;
     border-radius: 50px;
     padding: 11px;
-    background: linear-gradient(145deg, #324152 0%, #161f29 50%, #2a3746 100%);
+    background: linear-gradient(145deg, #2b3540 0%, #121820 50%, #090d12 100%);
     box-shadow:
-      0 30px 70px rgba(0, 0, 0, 0.52),
-      0 0 0 1px rgba(255, 255, 255, 0.14) inset,
-      0 0 60px var(--p-bezel-glow);
-    position: relative;
-    transition: box-shadow 0.5s ease, background 0.5s ease;
+      0 26px 70px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 0 48px rgba(79, 209, 197, 0.14);
+    transition: box-shadow 0.4s ease;
   }
-
   [data-theme="redlight"] .phone-frame {
-    background: linear-gradient(145deg, #2d1414 0%, #120606 50%, #230f0f 100%);
     box-shadow:
-      0 30px 70px rgba(0, 0, 0, 0.8),
-      0 0 0 1px rgba(227, 66, 52, 0.22) inset,
-      0 0 65px var(--p-bezel-glow);
+      0 26px 70px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(235, 76, 62, 0.24),
+      0 0 48px rgba(220, 48, 36, 0.22);
   }
-
-  /* Side Hardware Buttons */
-  .hw-btn {
-    position: absolute;
-    background: #232f3d;
-    border-radius: 2px;
-  }
-  [data-theme="redlight"] .hw-btn {
-    background: #260d0d;
-  }
-  .hw-mute { left: -3px; top: 116px; width: 3px; height: 26px; }
-  .hw-vol1 { left: -3px; top: 162px; width: 3px; height: 48px; }
-  .hw-vol2 { left: -3px; top: 220px; width: 3px; height: 48px; }
-  .hw-pwr  { right: -3px; top: 178px; width: 3px; height: 74px; }
+  .hw-btn { position: absolute; background: #26303b; border-radius: 2px; }
+  .hw-mute { left: -3px; top: 112px; width: 3px; height: 26px; }
+  .hw-vol1 { left: -3px; top: 158px; width: 3px; height: 48px; }
+  .hw-vol2 { left: -3px; top: 218px; width: 3px; height: 48px; }
+  .hw-pwr  { right: -3px; top: 178px; width: 3px; height: 68px; }
 
   .phone-screen {
+    position: relative;
     width: 100%;
     height: 100%;
     border-radius: 40px;
-    background: var(--p-bg);
-    color: var(--p-text);
     overflow: hidden;
+    background: var(--ts-canvas);
+    color: var(--ts-text);
     display: flex;
     flex-direction: column;
-    position: relative;
-    transition: background 0.4s ease, color 0.4s ease;
   }
 
-  /* iOS Status Bar + Dynamic Island */
-  .status-bar {
-    height: 44px;
-    padding: 12px 24px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12.5px;
-    font-weight: 700;
-    background: var(--p-header);
-    position: relative;
-    z-index: 20;
-    transition: background 0.4s ease;
-  }
-
-  .dynamic-island {
-    width: 96px;
-    height: 24px;
-    border-radius: 999px;
-    background: #04070a;
-    position: absolute;
-    left: 50%;
-    top: 10px;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 9px;
-    gap: 5px;
-  }
-
-  .di-cam {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #2e4a70 0%, #0d1624 65%);
-  }
-
-  .di-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #14919b;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .di-dot.active {
-    opacity: 1;
-    background: #ef4444;
-    box-shadow: 0 0 6px #ef4444;
-  }
-
-  .status-icons {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  /* In-App Header */
-  .app-header {
-    padding: 8px 16px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--p-header);
-    border-bottom: 1px solid var(--p-border);
-    z-index: 15;
-    transition: background 0.4s ease, border-color 0.4s ease;
-  }
-
-  .ah-brand {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .ah-title {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  .ah-sub {
-    font-size: 9.5px;
-    font-weight: 600;
-    color: var(--p-text-muted);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-
-  /* In-Phone Red-Light Quick Toggle */
-  .redlight-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--p-border);
-    background: var(--p-surface-alt);
-    color: var(--p-text);
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-
-  [data-theme="redlight"] .redlight-toggle-btn {
-    background: rgba(224, 60, 49, 0.22);
-    border-color: rgba(224, 60, 49, 0.55);
-    color: #f05a4d;
-  }
-
-  /* Simulated Data Ribbon inside phone */
-  .sim-ribbon {
-    text-align: center;
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 4px 10px;
-    background: var(--p-surface-alt);
-    color: var(--p-text-secondary);
-    border-bottom: 1px solid var(--p-border);
-  }
-
-  /* Scrollable Screen Body */
-  .screen-body {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 12px 14px 16px;
-    position: relative;
-    scrollbar-width: none;
-  }
-  .screen-body::-webkit-scrollbar { display: none; }
-
-  .tab-pane {
-    display: none;
-    animation: fadeSlide 0.24s ease;
-  }
-  .tab-pane.active {
-    display: block;
-  }
-
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* FEATURE 1: Report Sighting / Emergency */
-  .spotted-hero {
-    margin-bottom: 12px;
-  }
-
-  .spotted-hero h2 {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 2px;
-  }
-
-  .spotted-hero p {
-    font-size: 12px;
-    color: var(--p-text-secondary);
-  }
-
-  .segmented {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--p-surface-alt);
-    padding: 3px;
-    border-radius: 12px;
-    border: 1px solid var(--p-border);
-    margin-bottom: 12px;
-  }
-
-  .seg-btn {
-    border: none;
-    background: transparent;
-    color: var(--p-text-secondary);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 8px 6px;
-    border-radius: 9px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: all 0.2s ease;
-  }
-
-  .seg-btn.active {
-    background: var(--p-surface);
-    color: var(--p-primary);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  }
-
-  .seg-btn.emergency.active {
-    background: var(--p-danger);
-    color: #ffffff;
-  }
-
-  [data-theme="redlight"] .seg-btn.active {
-    background: #2b0808;
-    color: #f05a4d;
-  }
-
-  [data-theme="redlight"] .seg-btn.emergency.active {
-    background: #b8291d;
-    color: #ffe3e0;
-  }
-
-  .type-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-bottom: 12px;
-  }
-
-  .type-card {
-    background: var(--p-surface);
-    border: 1.5px solid var(--p-border);
-    border-radius: 14px;
-    padding: 12px 10px;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: var(--p-shadow);
-    transition: all 0.18s ease;
-    color: var(--p-text);
-  }
-
-  .type-card:hover {
-    transform: translateY(-1px);
-  }
-
-  .type-card.selected {
-    border-color: var(--p-primary-bright);
-    background: var(--p-accent-soft);
-  }
-
-  .type-card.selected.is-emergency {
-    border-color: var(--p-danger);
-    background: var(--p-danger-soft);
-  }
-
-  .tc-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    display: grid;
-    place-items: center;
-    background: var(--p-surface-alt);
-    color: var(--p-primary-bright);
-    margin-bottom: 8px;
-  }
-
-  .type-card.is-emergency .tc-icon {
-    color: var(--p-danger);
-  }
-
-  .tc-label {
-    font-size: 12.5px;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 2px;
-  }
-
-  .tc-meta {
-    font-size: 10.5px;
-    color: var(--p-text-muted);
-  }
-
-  .loc-box {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 12px;
-    padding: 10px 11px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .loc-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .loc-title {
-    font-size: 11.5px;
-    font-weight: 700;
-  }
-
-  .loc-sub {
-    font-size: 10px;
-    color: var(--p-text-muted);
-  }
-
-  .lock-chip {
-    font-size: 9.5px;
-    font-weight: 700;
-    padding: 3px 7px;
-    border-radius: 999px;
-    background: var(--p-warn-soft);
-    color: var(--p-warn);
-    white-space: nowrap;
-  }
-
-  .cta-submit {
-    width: 100%;
-    border: none;
-    border-radius: 14px;
-    padding: 13px 14px;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    color: var(--p-primary-text);
-    background: linear-gradient(135deg, var(--p-primary-bright) 0%, var(--p-primary) 100%);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    box-shadow: 0 8px 20px rgba(11, 79, 108, 0.28);
-    transition: transform 0.16s ease, box-shadow 0.2s ease;
-  }
-
-  .cta-submit:active { transform: scale(0.98); }
-
-  .cta-submit.emergency-mode {
-    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-    color: #ffffff;
-    box-shadow: 0 8px 20px rgba(217, 56, 56, 0.32);
-  }
-
-  [data-theme="redlight"] .cta-submit.emergency-mode {
-    background: linear-gradient(135deg, #b8291d 0%, #6e100a 100%);
-    color: #ffe3e0;
-  }
-
-  .quick-guide {
-    margin-top: 12px;
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 12px;
-    padding: 9px 11px;
-    font-size: 10.5px;
-    color: var(--p-text-secondary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* FEATURE 3: Coastal Map & Nest-Safe GPS Lock */
-  .map-toggle-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-
-  .gps-btn {
-    border: 1.5px solid var(--p-border);
-    background: var(--p-surface);
-    color: var(--p-text-secondary);
-    border-radius: 11px;
-    padding: 7px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: all 0.2s ease;
-  }
-
-  .gps-btn.active-public {
-    border-color: var(--p-warn);
-    background: var(--p-warn-soft);
-    color: var(--p-warn);
-  }
-
-  .gps-btn.active-patrol {
-    border-color: var(--p-ok);
-    background: var(--p-ok-soft);
-    color: var(--p-ok);
-  }
-
-  .map-card {
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--p-border);
-    position: relative;
-    background: var(--m-deep);
-    box-shadow: var(--p-shadow);
-    margin-bottom: 10px;
-  }
-
-  .map-svg {
-    width: 100%;
-    height: 300px;
-    display: block;
-  }
-
-  .map-overlay-badge {
-    position: absolute;
-    top: 9px;
-    left: 9px;
-    right: 9px;
-    background: rgba(6, 20, 34, 0.82);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #f0f9ff;
-    padding: 7px 10px;
-    border-radius: 10px;
-    font-size: 10.5px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  [data-theme="redlight"] .map-overlay-badge {
-    background: rgba(24, 3, 3, 0.9);
-    color: #f48b82;
-    border-color: rgba(227, 66, 52, 0.35);
-  }
-
-  .map-info-drawer {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 14px;
-    padding: 11px 12px;
-    box-shadow: var(--p-shadow);
-  }
-
-  .mid-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-
-  .mid-title {
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  .mid-status {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--p-warn-soft);
-    color: var(--p-warn);
-  }
-
-  .mid-status.verified {
-    background: var(--p-ok-soft);
-    color: var(--p-ok);
-  }
-
-  .mid-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-top: 8px;
-  }
-
-  .mid-stat {
-    background: var(--p-surface-alt);
-    border-radius: 9px;
-    padding: 7px 8px;
-  }
-
-  .mid-stat-lbl {
-    font-size: 9.5px;
-    color: var(--p-text-muted);
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-
-  .mid-stat-val {
-    font-size: 11.5px;
-    font-weight: 700;
-    margin-top: 1px;
-  }
-
-  /* Animated SVG elements inside map */
-  .eta-ring-pulse {
-    transform-origin: 186px 158px;
-    animation: ringPulse 2.4s ease-out infinite;
-  }
-
-  @keyframes ringPulse {
-    0% { transform: scale(0.75); opacity: 0.9; }
-    100% { transform: scale(1.65); opacity: 0; }
-  }
-
-  /* Alerts & Gear Bag Tab */
-  .alert-hero-card {
-    background: var(--p-toast-bg);
-    color: var(--p-toast-text);
-    border-radius: 15px;
-    padding: 13px;
-    margin-bottom: 11px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  [data-theme="redlight"] .alert-hero-card {
-    border-color: rgba(227, 66, 52, 0.35);
-  }
-
-  .ahc-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 7px;
-  }
-
-  .live-pill {
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 3px 7px;
-    border-radius: 999px;
-    background: #ef4444;
-    color: #fff;
-  }
-
-  .eta-big {
-    font-size: 18px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .gear-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-top: 8px;
-  }
-
-  .gear-item {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 10px;
-    padding: 8px 9px;
-    font-size: 11px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-
-  .gear-item.checked {
-    background: var(--p-ok-soft);
-    border-color: var(--p-ok);
-  }
-
-  .gear-check {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    border: 1.5px solid var(--p-text-muted);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    font-size: 9px;
-  }
-
-  .gear-item.checked .gear-check {
-    background: var(--p-ok);
-    border-color: var(--p-ok);
-    color: #fff;
-  }
-
-  [data-theme="redlight"] .gear-item.checked .gear-check {
-    color: #120101;
-  }
-
-  /* Patrol Tab */
-  .patrol-card {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 14px;
-    padding: 13px;
-    margin-bottom: 10px;
-    box-shadow: var(--p-shadow);
-  }
-
-  .switch-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .toggle-switch {
-    width: 46px;
-    height: 26px;
-    border-radius: 999px;
-    background: var(--p-surface-alt);
-    border: 1.5px solid var(--p-border);
-    position: relative;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.25s ease;
-  }
-
-  .toggle-switch.on {
-    background: #c9382b;
-    border-color: #f05a4d;
-  }
-
-  .toggle-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    background: #ffffff;
-    transition: transform 0.25s ease;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-  }
-
-  .toggle-switch.on .toggle-knob {
-    transform: translateX(20px);
-    background: #ffd4cf;
-  }
-
-  /* In-Phone Nearest Sanctuary & Volunteer Alert Toast/Card */
-  .response-overlay {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 72px;
-    background: var(--p-toast-bg);
-    color: var(--p-toast-text);
-    border-radius: 18px;
-    padding: 13px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    transform: translateY(130%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    z-index: 30;
-  }
-
-  [data-theme="redlight"] .response-overlay {
-    border-color: rgba(227, 66, 52, 0.48);
-  }
-
-  .response-overlay.show {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .ro-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .ro-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 9.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(239, 68, 68, 0.24);
-    color: #fca5a5;
-  }
-
-  [data-theme="redlight"] .ro-badge {
-    background: rgba(224, 60, 49, 0.28);
-    color: #ff8c82;
-  }
-
-  .ro-close {
-    border: none;
-    background: rgba(255, 255, 255, 0.1);
-    color: inherit;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 13px;
-    line-height: 1;
-    display: grid;
-    place-items: center;
-  }
-
-  .ro-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    margin-bottom: 2px;
-  }
-
-  .ro-sub {
-    font-size: 11px;
-    color: var(--p-toast-muted);
-    margin-bottom: 8px;
-  }
-
-  .ro-eta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 10px;
-    padding: 7px 10px;
-    margin-bottom: 8px;
-  }
-
-  .ro-eta-lbl {
-    font-size: 10px;
-    color: var(--p-toast-muted);
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-
-  .ro-eta-time {
-    font-size: 16px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: #5eead4;
-  }
-
-  [data-theme="redlight"] .ro-eta-time {
-    color: #ff6b5f;
-  }
-
-  .ro-gear-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: 9px;
-  }
-
-  .ro-chip {
-    font-size: 9.5px;
-    font-weight: 600;
-    padding: 3px 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--p-toast-text);
-  }
-
-  .ro-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-
-  .ro-btn {
-    border: none;
-    border-radius: 9px;
-    padding: 7px 8px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--p-toast-text);
-  }
-
-  .ro-btn.primary {
-    background: #14919b;
-    color: #ffffff;
-  }
-
-  [data-theme="redlight"] .ro-btn.primary {
-    background: #b8291d;
-    color: #ffe3e0;
-  }
-
-  /* Bottom 4-Tab Bar */
-  .tab-bar {
-    height: 64px;
-    background: var(--p-nav-bg);
-    border-top: 1px solid var(--p-border);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 6px 8px 16px;
-    z-index: 25;
-    transition: background 0.4s ease, border-color 0.4s ease;
-  }
-
-  .tab-btn {
-    border: none;
-    background: transparent;
-    color: var(--p-text-muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    font-size: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    position: relative;
-    transition: color 0.18s ease;
-  }
-
-  .tab-btn.active {
-    color: var(--p-primary-bright);
-    font-weight: 700;
-  }
-
-  .tab-dot {
-    position: absolute;
-    top: 1px;
-    right: 22px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--p-danger);
-    display: none;
-  }
-  .tab-dot.show { display: block; }
-
-  .home-indicator {
-    position: absolute;
-    bottom: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 112px;
-    height: 4px;
-    border-radius: 999px;
-    background: var(--p-text);
-    opacity: 0.25;
-    z-index: 35;
-    pointer-events: none;
-  }
-
-  /* Minimal Footer */
-  .footer-bar {
-    padding: 12px 24px;
-    border-top: 1px solid var(--stage-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    color: var(--stage-muted);
-    background: rgba(5, 12, 22, 0.36);
-  }
-
-  [data-theme="redlight"] .footer-bar {
-    background: rgba(14, 2, 2, 0.65);
-  }
-
-  .footer-links {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .footer-links a {
-    color: var(--stage-text);
-    text-decoration: none;
-    font-weight: 600;
-    opacity: 0.88;
-    transition: opacity 0.2s ease;
-  }
-
-  .footer-links a:hover {
-    opacity: 1;
-    text-decoration: underline;
-  }
-
-  /* Responsive Layout */
-  @media (max-width: 860px) {
-    .stage {
-      flex-direction: column-reverse;
-      gap: 24px;
-      padding: 20px 14px 28px;
-    }
-    .controls-col {
-      max-width: 440px;
-      width: 100%;
-    }
-    .hero-title {
-      font-size: 26px;
-    }
-    .top-bar {
-      padding: 10px 14px;
-    }
-    .footer-bar {
-      padding: 12px 14px;
-      justify-content: center;
-      text-align: center;
-    }
-  }
-
-  @media (max-width: 390px) {
-    .phone-frame {
-      width: 320px;
-      height: 672px;
-      border-radius: 44px;
-      padding: 9px;
-    }
-    .phone-screen {
-      border-radius: 36px;
-    }
-  }
-
-  /* Track Guide Modal inside iPhone (Build 8 parity) */
-  .track-guide-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 5px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--p-border);
-    background: var(--p-surface);
-    color: var(--p-primary-bright);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .track-guide-btn:hover { background: var(--p-accent-soft); }
-  .spotted-head-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .track-modal {
+  /* True iOS RootView.swift Red-Light Multiply Overlay! */
+  .redlight-overlay {
     position: absolute;
     inset: 0;
-    background: var(--p-bg);
-    z-index: 35;
-    display: flex;
-    flex-direction: column;
-    transform: translateY(102%);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    background: rgba(209, 10, 10, 0.56);
+    mix-blend-mode: multiply;
+    transition: opacity 0.35s ease;
   }
-  .track-modal.open { transform: translateY(0); }
-  .tm-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 14px 10px;
-    border-bottom: 1px solid var(--p-border);
-    background: var(--p-header);
+  .redlight-dimmer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 61;
+    opacity: 0;
+    background: rgba(8, 0, 0, 0.26);
+    transition: opacity 0.35s ease;
   }
-  .tm-body {
+  [data-theme="redlight"] .redlight-overlay,
+  [data-theme="redlight"] .redlight-dimmer { opacity: 1; }
+  [data-theme="redlight"] .phone-screen { filter: saturate(0.75) contrast(1.06); }
+
+  /* Status Bar & Dynamic Island */
+  .status-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 22px 6px;
+    font-size: 12px; font-weight: 700; color: var(--ts-text);
+    z-index: 25; position: relative;
+    background: linear-gradient(180deg, rgba(17, 24, 31, 0.92), rgba(17, 24, 31, 0));
+  }
+  .dynamic-island {
+    width: 96px; height: 24px; border-radius: 999px;
+    background: #000; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 9px;
+  }
+  .di-dot { width: 6px; height: 6px; border-radius: 50%; background: #1e293b; transition: background 0.3s; }
+  .di-dot.red { background: #ff3b30; box-shadow: 0 0 8px #ff3b30; }
+  .di-dot.teal { background: var(--ts-teal); box-shadow: 0 0 8px var(--ts-teal); }
+  .di-cam { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2a3f5f, #06090e); }
+
+  /* Screen Body & Panes */
+  .screen-body {
     flex: 1;
-    overflow-y: auto;
-    padding: 10px 12px 18px;
-    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+  .tab-pane {
+    position: absolute;
+    inset: 0;
+    display: none;
     flex-direction: column;
-    gap: 8px;
+    overflow-y: auto;
+    scrollbar-width: none;
   }
-  .species-card {
-    background: var(--p-surface);
-    border: 1px solid var(--p-border);
-    border-radius: 12px;
-    padding: 10px 11px;
+  .tab-pane::-webkit-scrollbar { display: none; }
+  .tab-pane.active { display: flex; animation: paneIn 0.2s ease; }
+  @keyframes paneIn { from { opacity: 0.4; } to { opacity: 1; } }
+
+  /* TAB 1: SPOT (Full-Bleed Coastal Map + Floating Controls) */
+  #paneSpot { overflow: hidden; background: var(--m-deep); }
+  .spot-map-wrap {
+    position: absolute;
+    inset: 0;
   }
-  .sp-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 3px;
+  .spot-svg { width: 100%; height: 100%; display: block; }
+
+  .spot-top-hud {
+    position: relative; z-index: 10;
+    padding: 4px 12px 0;
+    display: flex; flex-direction: column; gap: 7px;
   }
-  .sp-name { font-size: 12px; font-weight: 800; color: var(--p-text); }
-  .sp-tag {
-    font-size: 9.5px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--p-accent-soft);
-    color: var(--p-primary-bright);
+  .spot-bar-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
-  .sp-desc { font-size: 10.5px; color: var(--p-text-secondary); line-height: 1.38; }
-  .hotline-row {
+  .glass-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(17, 24, 31, 0.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--ts-text); font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.18s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .glass-pill:hover { background: rgba(27, 38, 49, 0.92); }
+  .glass-pill.teal-solid { background: var(--ts-teal); color: var(--ts-teal-ink); border-color: rgba(79,209,197,0.6); }
+  .glass-pill.red-active { background: rgba(224, 86, 107, 0.28); border-color: var(--ts-coral); color: #ff8c9e; }
+  .icon-pill { width: 32px; height: 32px; padding: 0; justify-content: center; }
+
+  .context-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .context-row::-webkit-scrollbar { display: none; }
+  .privacy-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 999px;
+    background: rgba(17, 24, 31, 0.76);
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 10.5px; color: var(--ts-text); white-space: nowrap;
+  }
+
+  /* Map Info Card & Bottom Spot CTAs */
+  .spot-bottom-hud {
+    margin-top: auto;
+    position: relative; z-index: 10;
+    padding: 0 12px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .map-drawer {
+    background: rgba(27, 38, 49, 0.90);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.42);
+  }
+  .md-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .md-title { font-size: 12.5px; font-weight: 800; color: var(--ts-text); }
+  .md-badge {
+    font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: rgba(242, 184, 75, 0.18); color: var(--ts-amber);
+  }
+  .md-badge.patrol { background: rgba(79, 209, 197, 0.2); color: var(--ts-teal); }
+  .md-sub { font-size: 10.5px; color: var(--ts-secondary); line-height: 1.35; margin-bottom: 6px; }
+  .md-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--ts-teal); font-variant-numeric: tabular-nums; }
+
+  .spot-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .spot-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 10px; border-radius: 14px; border: none; cursor: pointer;
+    font-size: 12px; font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    transition: transform 0.14s ease;
+  }
+  .spot-cta:active { transform: scale(0.97); }
+  .spot-cta.teal { background: var(--ts-teal); color: var(--ts-teal-ink); }
+  .spot-cta.coral { background: var(--ts-coral); color: #fff; }
+
+  /* Shared Card UI (Feed, Volunteer, Profile — matching Theme.swift Card + Pill) */
+  .scroll-pad { padding: 8px 14px 20px; display: flex; flex-direction: column; gap: 11px; }
+  .scr-header { padding: 4px 0 2px; }
+  .scr-header h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ts-text); }
+  .scr-header p { font-size: 11.5px; color: var(--ts-secondary); margin-top: 1px; }
+
+  .ts-card {
+    background: var(--ts-surface);
+    border: 1px solid var(--ts-border);
+    border-radius: 16px;
+    padding: 12px;
+  }
+  .ts-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+    background: rgba(79, 209, 197, 0.16); color: var(--ts-teal);
+  }
+  .ts-pill.amber { background: rgba(242, 184, 75, 0.16); color: var(--ts-amber); }
+  .ts-pill.coral { background: rgba(224, 86, 107, 0.18); color: #ff7a8e; }
+  .ts-pill.blue { background: rgba(90, 169, 255, 0.16); color: var(--ts-blue); }
+
+  .sec-title {
+    font-size: 13px; font-weight: 800; color: var(--ts-text);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-title.coral { color: #ff7a8e; }
+
+  /* Feed cards */
+  .feed-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .feed-time { font-size: 10px; color: var(--ts-secondary); }
+  .feed-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+  .feed-body { font-size: 11px; color: var(--ts-secondary); line-height: 1.42; }
+  .feed-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ts-border); font-size: 10.5px; color: var(--ts-secondary); }
+  .mini-btn {
+    border: 1px solid rgba(79,209,197,0.35); background: rgba(79,209,197,0.12); color: var(--ts-teal);
+    font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .mini-btn.done { background: var(--ts-teal); color: var(--ts-teal-ink); }
+
+  /* Volunteer Tab */
+  .sanc-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 9px; }
+  .sanc-btn {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 7px 6px; border-radius: 10px;
+    background: var(--ts-surface-high); border: 1px solid var(--ts-border);
+    color: var(--ts-text); font-size: 10.5px; font-weight: 700; cursor: pointer;
+  }
+  .sanc-btn:hover { border-color: var(--ts-teal); }
+  .sanc-btn.qr { background: rgba(79,209,197,0.14); color: var(--ts-teal); border-color: rgba(79,209,197,0.32); }
+
+  .emg-card { border-color: rgba(224, 86, 107, 0.45); background: linear-gradient(155deg, rgba(224,86,107,0.14), var(--ts-surface)); }
+  .emg-eta { font-size: 18px; font-weight: 800; color: #ff8c9e; font-variant-numeric: tabular-nums; }
+  .emg-btn {
+    width: 100%; margin-top: 8px; padding: 8px; border-radius: 10px; border: none;
+    background: var(--ts-coral); color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .emg-btn.onscene { background: var(--ts-amber); color: #1d1404; }
+
+  .shift-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .gear-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+  .gear-item {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 8px; border-radius: 10px;
+    background: var(--ts-surface-high); border: 1px solid var(--ts-border);
+    color: var(--ts-secondary); font-size: 10.8px; font-weight: 600; cursor: pointer;
+  }
+  .gear-item.checked { border-color: rgba(79,209,197,0.45); color: var(--ts-text); background: rgba(79,209,197,0.10); }
+  .gear-chk {
+    width: 15px; height: 15px; border-radius: 4px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 10px; font-weight: 800;
+    border: 1px solid var(--ts-secondary);
+  }
+  .gear-item.checked .gear-chk { background: var(--ts-teal); border-color: var(--ts-teal); color: var(--ts-teal-ink); }
+
+  .reg-card {
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; text-decoration: none; color: inherit;
+  }
+  .reg-icon {
+    width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    background: var(--ts-teal); color: var(--ts-teal-ink);
+    display: grid; place-items: center; font-weight: 800;
+  }
+
+  /* Profile Tab */
+  .profile-hero {
+    display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(145deg, var(--ts-surface-high), var(--ts-surface));
+  }
+  .avatar-ring {
+    width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--ts-teal), #1b7f8e);
+    display: grid; place-items: center; font-size: 22px;
+    border: 2px solid rgba(79,209,197,0.5);
+  }
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .stat-box { background: rgba(17,24,31,0.55); border-radius: 10px; padding: 7px 6px; text-align: center; }
+  .stat-num { font-size: 14px; font-weight: 800; color: var(--ts-teal); }
+  .stat-lbl { font-size: 9.5px; color: var(--ts-secondary); }
+
+  .row-item {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; background: var(--ts-surface); border: 1px solid var(--ts-border);
+    border-radius: 14px; padding: 11px 12px; color: var(--ts-text);
+    font-size: 12px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .row-left { display: flex; align-items: center; gap: 9px; }
+  .row-right { display: flex; align-items: center; gap: 6px; color: var(--ts-secondary); font-size: 11px; }
+
+  .toggle-switch {
+    width: 42px; height: 24px; border-radius: 999px; border: none;
+    background: var(--ts-surface-high); position: relative; cursor: pointer; transition: background 0.2s;
+  }
+  .toggle-switch.on { background: var(--ts-teal); }
+  .toggle-switch.red.on { background: var(--ts-coral); }
+  .toggle-knob {
+    position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    border-radius: 50%; background: #fff; transition: transform 0.2s;
+  }
+  .toggle-switch.on .toggle-knob { transform: translateX(18px); }
+
+  /* In-Phone Modal Sheets (Report Sheet, Track Guide, QR Poster Preview) */
+  .sheet-backdrop {
+    position: absolute; inset: 0; z-index: 40;
+    background: rgba(5, 10, 15, 0.62);
+    opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+    display: flex; align-items: flex-end;
+  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+  .ios-sheet {
+    width: 100%; max-height: 86%;
+    background: var(--ts-canvas);
+    border-top: 1px solid rgba(255,255,255,0.14);
+    border-radius: 24px 24px 0 0;
+    padding: 10px 14px 18px;
+    transform: translateY(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+  .sheet-backdrop.open .ios-sheet { transform: translateY(0); }
+  .sheet-grab { width: 36px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.22); margin: 0 auto 10px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .sheet-head h3 { font-size: 15px; font-weight: 800; }
+  .sheet-close {
+    border: none; background: var(--ts-surface-high); color: var(--ts-text);
+    font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  }
+
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+  .type-btn {
+    padding: 10px; border-radius: 13px; text-align: left; cursor: pointer;
+    background: var(--ts-surface); border: 1.5px solid var(--ts-border); color: var(--ts-text);
+  }
+  .type-btn.selected { border-color: var(--ts-teal); background: rgba(79,209,197,0.12); }
+  .type-btn.emg.selected { border-color: var(--ts-coral); background: rgba(224,86,107,0.16); }
+  .type-name { font-size: 11.5px; font-weight: 800; margin-bottom: 2px; }
+  .type-meta { font-size: 10px; color: var(--ts-secondary); }
+
+  .submit-btn {
+    width: 100%; padding: 12px; border-radius: 14px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 800;
+    background: var(--ts-teal); color: var(--ts-teal-ink); margin-top: 8px;
+  }
+  .submit-btn.emg { background: var(--ts-coral); color: #fff; }
+
+  /* Floating In-App Dispatch Toast */
+  .dispatch-toast {
+    position: absolute; top: 50px; left: 12px; right: 12px; z-index: 50;
+    background: rgba(17, 24, 31, 0.96);
+    border: 1px solid rgba(79, 209, 197, 0.55);
+    border-radius: 16px; padding: 11px 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    transform: translateY(-140%); opacity: 0;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dispatch-toast.show { transform: translateY(0); opacity: 1; }
+  .dispatch-toast.emg { border-color: rgba(224, 86, 107, 0.7); }
+
+  /* Bottom 4-Tab Bar (Exact RootView.swift: Spot, Feed, Volunteer, Profile) */
+  .tab-bar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-bottom: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 7px 6px 16px;
+    background: rgba(17, 24, 31, 0.96);
+    border-top: 1px solid var(--ts-border);
+    z-index: 30;
   }
-  .hotline-pill {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 8px 8px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 700;
-    border: 1px solid var(--p-border);
-    background: var(--p-surface);
-    color: var(--p-text);
-    cursor: pointer;
-    transition: all 0.18s ease;
+  .tab-btn {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: none; border: none; cursor: pointer;
+    color: var(--ts-secondary); font-size: 10px; font-weight: 600;
+    padding: 3px 0;
   }
-  .hotline-pill:hover { border-color: var(--p-primary-bright); background: var(--p-accent-soft); }
+  .tab-btn.active { color: var(--ts-teal); }
+  .tab-badge {
+    position: absolute; top: -1px; right: 18px;
+    min-width: 15px; height: 15px; padding: 0 4px;
+    border-radius: 999px; background: var(--ts-coral); color: #fff;
+    font-size: 9.5px; font-weight: 800; display: none; align-items: center; justify-content: center;
+  }
+  .tab-badge.show { display: flex; }
+
+  .home-indicator {
+    position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+    width: 116px; height: 4px; border-radius: 999px;
+    background: rgba(234, 244, 244, 0.32); z-index: 32;
+  }
+
+  /* Pulse animation for patrol pin */
+  @keyframes ringPulse {
+    0% { r: 12; opacity: 0.9; }
+    100% { r: 34; opacity: 0; }
+  }
+  .eta-pulse { animation: ringPulse 2.1s infinite ease-out; }
+
+  /* Footer */
+  .footer-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 14px 24px;
+    border-top: 1px solid var(--stage-border);
+    font-size: 12px; color: var(--stage-muted);
+  }
+  .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .footer-links a { color: var(--ts-teal); text-decoration: none; font-weight: 600; }
+  .footer-links a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: 1fr; padding: 20px 16px 32px; gap: 26px; }
+    .controls-col { max-width: 480px; margin: 0 auto; }
+  }
 </style>
 </head>
 <body>
 <div class="app-shell">
-  <!-- Minimal Top Header Bar -->
+  <!-- Top Bar -->
   <header class="top-bar">
     <div class="brand-group">
       <a class="brand-logo" href="./">
-        <span class="brand-badge" aria-hidden="true">
-          <!-- Crisp Inline SVG Sea Turtle Mark -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <ellipse cx="12" cy="12.5" rx="4.8" ry="6"/>
-            <path d="M12 4.5a1.8 1.8 0 0 1 1.6 2.1M12 4.5a1.8 1.8 0 0 0-1.6 2.1"/>
-            <path d="M7.5 10.2C5.2 9.4 3.5 10.6 3 12.2c1.8-.3 3.2.2 4.4 1"/>
-            <path d="M16.5 10.2c2.3-.8 4 .4 4.5 2-1.8-.3-3.2.2-4.4 1"/>
-            <path d="M8.8 17.2l-1.3 2.5M15.2 17.2l1.3 2.5"/>
-          </svg>
-        </span>
+        <img src="icon.png" alt="Turtle Spotter icon">
         <span>Turtle Spotter</span>
       </a>
-      <span class="tagline-pill">Free for Verified Sanctuaries · iOS TestFlight Beta</span>
+      <span class="tagline-pill">1:1 iOS App Preview &middot; Free for Verified Sanctuaries</span>
     </div>
-
     <div class="top-actions">
-      <button type="button" id="btnAutoPlay" class="bar-btn bar-btn-play" aria-label="Auto-Play 14s Clip">
-        <svg id="autoPlayIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="6,4 20,12 6,20"/>
-        </svg>
-        <span id="autoPlayLabel">Auto-Play 14s Clip</span>
+      <button type="button" id="btnAutoPlay" class="bar-btn bar-btn-play">
+        <svg id="autoPlayIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+        <span id="autoPlayLabel">Auto-Play 14s Tour</span>
       </button>
       <a class="bar-btn" href="./">&larr; Website</a>
       <a class="bar-btn" href="./#sanctuaries">For Sanctuaries</a>
-      <a class="bar-btn" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener noreferrer">iOS TestFlight</a>
+      <a class="bar-btn" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener">Join iOS Beta</a>
     </div>
   </header>
 
-  <div class="autoplay-bar" aria-hidden="true">
-    <div id="autoPlayFill" class="autoplay-fill"></div>
-  </div>
+  <div class="autoplay-bar"><div id="autoPlayFill" class="autoplay-fill"></div></div>
 
   <!-- Main Stage -->
   <main class="stage">
-    <!-- Left / Companion Feature Controls -->
-    <section class="controls-col" aria-label="Interactive demo controls">
+    <!-- Left Companion Controls -->
+    <section class="controls-col" aria-label="Interactive walkthrough controls">
       <div class="demo-kicker">
         <span class="demo-dot"></span>
-        <span>Interactive Demo · Simulated Coordinates</span>
+        <span>Mirrors iOS Beta Build 1.0.0 &middot; Simulated Gulf Coast Beach</span>
       </div>
-
-      <h1 class="hero-title">From beach sighting to sanctuary dispatch in seconds.</h1>
-      <p class="hero-sub">Tap directly inside the phone mockup or use the quick triggers below. Press <strong>Auto-Play 14s Clip</strong> anytime for a hands-free walkthrough.</p>
+      <h1 class="hero-title">Spot, protect, and dispatch — exactly as it runs on iOS.</h1>
+      <p class="hero-sub">Tap inside the phone or jump straight to a workflow below. Hit <strong>Auto-Play 14s Tour</strong> for a guided walkthrough of Spot, Nest-Safe GPS Lock, Volunteer Ops, and Red-Light Mode.</p>
 
       <div id="clipStatus" class="clip-status">
-        <span id="clipStepLabel">Step 1/5 · Daylight Reporting</span>
+        <span id="clipStepLabel">Step 1/5 &middot; Spot Map (~1 km Privacy Lock)</span>
         <span id="clipTimer">0.0s / 14.0s</span>
       </div>
 
       <div class="feature-deck">
-        <button type="button" class="feature-card active" id="ctrlReport">
+        <button type="button" class="feature-card active" id="ctrlGpsLock">
           <div class="fc-left">
             <div class="fc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
             <div>
-              <div class="fc-title">1. Sighting &amp; Emergency Flow</div>
-              <div class="fc-desc">Fast report alerts the nearest verified sanctuary &amp; its volunteers with ETA &amp; packed gear bag.</div>
+              <div class="fc-title">1. Spot Map &amp; Nest-Safe GPS Lock</div>
+              <div class="fc-desc">Toggle <strong>Public View (~1 km zone)</strong> vs. <strong>Verified Patrol</strong> exact nest pins.</div>
             </div>
           </div>
-          <span class="fc-pill" id="pillReport">Open</span>
+          <span class="fc-pill amber" id="pillGpsLock">Public</span>
+        </button>
+
+        <button type="button" class="feature-card" id="ctrlReport">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 20h20L12 2z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="fc-title">2. Fast Sighting &amp; Emergency Sheet</div>
+              <div class="fc-desc">3-tap report sheet with Track Guide &amp; instant nearest-sanctuary dispatch.</div>
+            </div>
+          </div>
+          <span class="fc-pill coral" id="pillReport">Try Sheet</span>
+        </button>
+
+        <button type="button" class="feature-card" id="ctrlVolunteer">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="fc-title">3. Volunteer Ops, Gear &amp; QR Poster</div>
+              <div class="fc-desc">Live emergency ETA, Call/WhatsApp hotline, shift check-in &amp; printable beach QR.</div>
+            </div>
+          </div>
+          <span class="fc-pill teal" id="pillVolunteer">Volunteer</span>
         </button>
 
         <button type="button" class="feature-card" id="ctrlRedLight">
           <div class="fc-left">
             <div class="fc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </div>
             <div>
-              <div class="fc-title">2. Red-Light Night Patrol Mode</div>
-              <div class="fc-desc">Instant turtle-safe deep red/black low-glare dimming for dark nesting beaches.</div>
+              <div class="fc-title">4. True Red-Light Night Patrol Mode</div>
+              <div class="fc-desc">Exact iOS crimson multiply dimming to protect dark beaches &amp; hatchlings.</div>
             </div>
           </div>
-          <span class="fc-pill" id="pillRedLight">Daylight</span>
-        </button>
-
-        <button type="button" class="feature-card" id="ctrlGpsLock">
-          <div class="fc-left">
-            <div class="fc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </div>
-            <div>
-              <div class="fc-title">3. Nest-Safe GPS Lock</div>
-              <div class="fc-desc">Switch between obscured ~1 km public zone and exact verified patrol coordinates.</div>
-            </div>
-          </div>
-          <span class="fc-pill lock-pub" id="pillGpsLock">Public</span>
-        </button>
-        <button type="button" class="feature-card" id="ctrlTrackGuide">
-          <div class="fc-left">
-            <div class="fc-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="fc-title">4. Offline Track &amp; Species Guide</div>
-              <div class="fc-desc">Identify Gulf Coast Loggerhead, Green, Kemp's Ridley &amp; Leatherback crawl tracks with zero signal.</div>
-            </div>
-          </div>
-          <span class="fc-pill" id="pillTrackGuide">Offline</span>
+          <span class="fc-pill" id="pillRedLight">Off</span>
         </button>
       </div>
     </section>
 
-    <!-- Realistic iPhone Mockup -->
+    <!-- Realistic iPhone 1:1 Simulator -->
     <div class="phone-wrap">
-      <div class="phone-frame" role="region" aria-label="Turtle Spotter mobile app simulator">
+      <div class="phone-frame" role="region" aria-label="Turtle Spotter iOS Simulator">
         <div class="hw-btn hw-mute"></div>
         <div class="hw-btn hw-vol1"></div>
         <div class="hw-btn hw-vol2"></div>
         <div class="hw-btn hw-pwr"></div>
 
         <div class="phone-screen">
+          <!-- True RootView.swift Red-Light Multiply Overlay -->
+          <div class="redlight-overlay"></div>
+          <div class="redlight-dimmer"></div>
+
           <!-- Status Bar -->
           <div class="status-bar">
-            <span id="statusTime">20:26</span>
+            <span id="statusTime">21:42</span>
             <div class="dynamic-island">
-              <div class="di-dot" id="diDot"></div>
+              <div class="di-dot teal" id="diDot"></div>
               <div class="di-cam"></div>
             </div>
-            <div class="status-icons" aria-hidden="true">
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
-                <rect x="0" y="6" width="2.2" height="4" rx="0.6"/>
-                <rect x="3.4" y="4" width="2.2" height="6" rx="0.6"/>
-                <rect x="6.8" y="2" width="2.2" height="8" rx="0.6"/>
-                <rect x="10.2" y="0" width="2.2" height="10" rx="0.6"/>
-              </svg>
-              <svg width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2">
-                <rect x="0.8" y="1" width="16" height="8" rx="2"/>
-                <rect x="2.6" y="2.6" width="11" height="4.8" rx="0.9" fill="currentColor" stroke="none"/>
-                <path d="M18 3.5v3" stroke-linecap="round"/>
-              </svg>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <svg width="13" height="9" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.2" height="4" rx="0.5"/><rect x="3.5" y="4" width="2.2" height="6" rx="0.5"/><rect x="7" y="2" width="2.2" height="8" rx="0.5"/><rect x="10.5" y="0" width="2.2" height="10" rx="0.5"/></svg>
+              <svg width="19" height="9" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.8" y="1" width="16" height="8" rx="2"/><rect x="2.6" y="2.6" width="11.5" height="4.8" rx="0.8" fill="currentColor" stroke="none"/><path d="M18 3.5v3" stroke-linecap="round"/></svg>
             </div>
           </div>
 
-          <!-- In-App Header -->
-          <div class="app-header">
-            <div class="ah-brand">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--p-primary-bright);">
-                <ellipse cx="12" cy="12.5" rx="4.8" ry="6"/>
-                <path d="M12 4.5a1.8 1.8 0 0 1 1.6 2.1M12 4.5a1.8 1.8 0 0 0-1.6 2.1"/>
-                <path d="M7.5 10.2C5.2 9.4 3.5 10.6 3 12.2c1.8-.3 3.2.2 4.4 1"/>
-                <path d="M16.5 10.2c2.3-.8 4 .4 4.5 2-1.8-.3-3.2.2-4.4 1"/>
-                <path d="M8.8 17.2l-1.3 2.5M15.2 17.2l1.3 2.5"/>
-              </svg>
-              <div>
-                <div class="ah-title">Turtle Spotter</div>
-                <div class="ah-sub" id="modeSubtitle">Daylight · Sector 4</div>
-              </div>
+          <!-- In-App Dispatch Toast -->
+          <div class="dispatch-toast" id="dispatchToast" role="status" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="ts-pill coral" id="toastPill">Nearest Sanctuary Alerted</span>
+              <button type="button" id="btnCloseToast" style="background:none;border:none;color:var(--ts-secondary);font-size:14px;cursor:pointer;">&times;</button>
             </div>
-
-            <button type="button" id="inPhoneRedBtn" class="redlight-toggle-btn" aria-label="Toggle Red-Light Night Patrol Mode">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              </svg>
-              <span id="inPhoneRedLabel">Red-Light</span>
-            </button>
+            <div style="font-size:12.5px; font-weight:800; margin-bottom:2px;" id="toastTitle">Stranded Turtle &middot; Dispatch Sent</div>
+            <div style="font-size:10.5px; color:var(--ts-secondary);" id="toastSub">Gulf Coast Barrier Sanctuary &amp; 3 patrollers notified (Sim).</div>
           </div>
 
-          <div class="sim-ribbon">Interactive Demo — Simulated Coordinates</div>
-
-          <!-- Screen Content -->
+          <!-- Screen Body (4 Real Tabs: Spot, Feed, Volunteer, Profile) -->
           <div class="screen-body">
-            <!-- TAB 1: REPORT (Fast Flow) -->
-            <div class="tab-pane active" id="paneReport">
-              <div class="spotted-hero">
-                <div class="spotted-head-row">
-                  <div>
-                    <h2>Spotted a Turtle?</h2>
-                    <p>Report in seconds so local patrol stays ready.</p>
+
+            <!-- TAB 1: SPOT (Map-First) -->
+            <div class="tab-pane active" id="paneSpot">
+              <div class="spot-map-wrap">
+                <svg class="spot-svg" viewBox="0 0 334 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Gulf Coast barrier beach map">
+                  <!-- Deep Gulf water + coastal bathymetry -->
+                  <rect width="334" height="620" fill="var(--m-deep)"/>
+                  <path d="M0,0 L145,0 C132,120 156,240 128,360 C106,455 130,540 112,620 L0,620 Z" fill="var(--m-mid)"/>
+                  <path d="M0,0 L180,0 C166,120 190,240 164,360 C142,455 166,540 148,620 L0,620 Z" fill="var(--m-shallow)"/>
+                  <!-- Surf edge -->
+                  <path d="M178,0 C164,120 188,240 162,360 C140,455 164,540 146,620 L190,620 C208,540 184,455 204,360 C226,240 202,120 214,0 Z" fill="var(--m-foam)"/>
+                  <!-- Barrier beach & dune ridge -->
+                  <path d="M188,0 C174,120 198,240 172,360 C150,455 174,540 156,620 L334,620 L334,0 Z" fill="var(--m-sand)"/>
+                  <path d="M232,0 C220,120 242,240 220,360 C202,455 224,540 212,620 L334,620 L334,0 Z" fill="var(--m-sand-dark)"/>
+                  <path d="M266,0 C256,120 276,240 258,360 C244,455 264,540 254,620 L334,620 L334,0 Z" fill="var(--m-dune)"/>
+                  <!-- Coastal vegetation tufts -->
+                  <g fill="var(--m-scrub)" opacity="0.85">
+                    <circle cx="288" cy="140" r="14"/><circle cx="308" cy="158" r="11"/>
+                    <circle cx="282" cy="282" r="16"/><circle cx="306" cy="304" r="12"/>
+                    <circle cx="278" cy="430" r="15"/><circle cx="302" cy="450" r="13"/>
+                  </g>
+                  <!-- Subtle grid -->
+                  <g stroke="rgba(255,255,255,0.06)" stroke-width="0.8" stroke-dasharray="3 5">
+                    <line x1="0" y1="160" x2="334" y2="160"/><line x1="0" y1="310" x2="334" y2="310"/>
+                    <line x1="0" y1="460" x2="334" y2="460"/><line x1="167" y1="0" x2="167" y2="620"/>
+                  </g>
+
+                  <!-- Sanctuary HQ Pin (Always visible!) -->
+                  <g transform="translate(242, 198)">
+                    <circle r="15" fill="rgba(79,209,197,0.22)" stroke="#4fd1c5" stroke-width="1.5"/>
+                    <circle r="7" fill="#4fd1c5"/>
+                    <rect x="-64" y="-32" width="128" height="19" rx="9" fill="rgba(17,24,31,0.9)" stroke="rgba(79,209,197,0.5)" stroke-width="1"/>
+                    <text x="0" y="-19.5" text-anchor="middle" fill="#eaf4f4" font-size="8.5" font-weight="700">Gulf Coast Sanctuary</text>
+                  </g>
+
+                  <!-- PUBLIC VIEW LAYER: Fuzzy ~1 km Protected Zone -->
+                  <g id="svgPublicLayer" style="transition: opacity 0.3s ease;">
+                    <circle cx="196" cy="326" r="76" fill="#f2b84b" fill-opacity="0.14" stroke="#f2b84b" stroke-width="1.8" stroke-dasharray="6 5"/>
+                    <circle cx="196" cy="326" r="44" fill="#f2b84b" fill-opacity="0.10"/>
+                    <g transform="translate(196, 326)">
+                      <rect x="-52" y="-12" width="104" height="24" rx="12" fill="rgba(17,24,31,0.92)" stroke="#f2b84b" stroke-width="1.2"/>
+                      <text x="0" y="3.5" text-anchor="middle" fill="#f2b84b" font-size="9.5" font-weight="800">~1 km Safe Zone</text>
+                    </g>
+                  </g>
+
+                  <!-- VERIFIED PATROL LAYER: Exact Nest Pins, Patrol Route & Emergency -->
+                  <g id="svgPatrolLayer" opacity="0" style="transition: opacity 0.3s ease;">
+                    <path d="M242,198 C222,248 198,284 196,326 C192,366 178,396 184,424" fill="none" stroke="#4fd1c5" stroke-width="2.4" stroke-dasharray="5 4"/>
+                    <!-- Exact Loggerhead Nest #14 -->
+                    <circle class="eta-pulse" cx="196" cy="326" r="14" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+                    <circle cx="196" cy="326" r="9" fill="#4fd1c5" stroke="#ffffff" stroke-width="2.2"/>
+                    <g transform="translate(196, 298)">
+                      <rect x="-66" y="-11" width="132" height="21" rx="7" fill="rgba(17,24,31,0.94)" stroke="#4fd1c5" stroke-width="1.1"/>
+                      <text x="0" y="2.5" text-anchor="middle" fill="#4fd1c5" font-size="8.8" font-weight="800">Loggerhead Nest #14</text>
+                    </g>
+                    <!-- Crawl Track Pin -->
+                    <circle cx="184" cy="424" r="7.5" fill="#f2b84b" stroke="#fff" stroke-width="1.8"/>
+                    <g transform="translate(114, 424)">
+                      <rect x="-46" y="-9" width="92" height="18" rx="6" fill="rgba(17,24,31,0.9)" stroke="#f2b84b" stroke-width="1"/>
+                      <text x="0" y="3" text-anchor="middle" fill="#f2b84b" font-size="8.2" font-weight="700">Fresh Tracks</text>
+                    </g>
+                    <!-- Active Emergency Pin (appears when dispatched) -->
+                    <g id="svgEmergencyPin" opacity="0.95" transform="translate(178, 258)">
+                      <circle r="16" fill="rgba(224,86,107,0.28)"/>
+                      <circle r="8.5" fill="#e0566b" stroke="#fff" stroke-width="2"/>
+                      <rect x="-56" y="-29" width="112" height="19" rx="6" fill="rgba(17,24,31,0.94)" stroke="#e0566b" stroke-width="1.1"/>
+                      <text x="0" y="-16.5" text-anchor="middle" fill="#ff8c9e" font-size="8.5" font-weight="800">Emergency &middot; 6m ETA</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Spot Top Bar (Exact SpotView.swift controls!) -->
+              <div class="spot-top-hud">
+                <div class="spot-bar-row">
+                  <div class="glass-pill" style="cursor:default;">
+                    <img src="icon.png" alt="" style="width:16px;height:16px;border-radius:4px;">
+                    <span>Turtle Spotter</span>
                   </div>
-                  <button type="button" class="track-guide-btn" id="btnOpenTracks">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    <span>Track Guide</span>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="glass-pill icon-pill" id="btnSpotTracks" title="Species & Track Guide" aria-label="Open Species and Track Guide">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </button>
+                    <button type="button" class="glass-pill icon-pill" id="btnSpotRedLight" title="Toggle Red-Light Mode" aria-label="Toggle Red-Light Mode">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Context Strip: Public View <-> Patrol Toggle -->
+                <div class="context-row">
+                  <button type="button" class="glass-pill" id="btnPatrolToggle">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span id="patrolToggleLabel">Public View</span>
+                  </button>
+                  <span class="privacy-chip" id="spotPrivacyNote">Exact nest spots protected</span>
+                </div>
+              </div>
+
+              <!-- Spot Bottom Drawer + Report/Emergency CTAs -->
+              <div class="spot-bottom-hud">
+                <div class="map-drawer">
+                  <div class="md-top">
+                    <span class="md-title" id="drawerTitle">Protected Nest Zone</span>
+                    <span class="md-badge" id="drawerBadge">Public &middot; ~1 km</span>
+                  </div>
+                  <div class="md-sub" id="drawerDesc">Beachgoers see a safe ~1 km radius so nesting females &amp; eggs are never crowded.</div>
+                  <div class="md-meta">
+                    <span id="drawerCoords">27.3&deg; N, 82.6&deg; W (&plusmn;1 km)</span>
+                    <span id="drawerStatus">Tap Patrol to unlock</span>
+                  </div>
+                </div>
+
+                <div class="spot-cta-row">
+                  <button type="button" class="spot-cta teal" id="btnOpenReport">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Report Sighting</span>
+                  </button>
+                  <button type="button" class="spot-cta coral" id="btnOpenEmergency">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+                    <span>Emergency</span>
                   </button>
                 </div>
               </div>
-
-              <div class="segmented" role="tablist" aria-label="Report urgency">
-                <button type="button" class="seg-btn active" id="segSighting">
-                  <span>Report Sighting</span>
-                </button>
-                <button type="button" class="seg-btn emergency" id="segEmergency">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/>
-                  </svg>
-                  <span>Emergency</span>
-                </button>
-              </div>
-
-              <div class="type-grid" id="typeGrid">
-                <button type="button" class="type-card" data-type="Live Turtle">
-                  <div class="tc-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <ellipse cx="12" cy="12.5" rx="4.6" ry="5.8"/>
-                      <path d="M12 4.5a1.6 1.6 0 0 1 1.4 2M12 4.5a1.6 1.6 0 0 0-1.4 2"/>
-                      <path d="M7.6 10.5c-2.2-.7-3.7.4-4.2 1.8M16.4 10.5c2.2-.7 3.7.4 4.2 1.8"/>
-                    </svg>
-                  </div>
-                  <div class="tc-label">Live Turtle</div>
-                  <div class="tc-meta">On beach or surf</div>
-                </button>
-
-                <button type="button" class="type-card selected" data-type="Nest / Hatchlings">
-                  <div class="tc-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="9" cy="13" r="3"/>
-                      <circle cx="15" cy="14" r="3"/>
-                      <circle cx="12" cy="9" r="2.6"/>
-                      <path d="M4 18c2.2 1.5 5 2 8 2s5.8-.5 8-2"/>
-                    </svg>
-                  </div>
-                  <div class="tc-label">Nest / Hatchlings</div>
-                  <div class="tc-meta">Eggs or emerging</div>
-                </button>
-
-                <button type="button" class="type-card" data-type="Crawl Tracks">
-                  <div class="tc-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M7 20l2-3M17 20l-2-3M8 14l2-3M16 14l-2-3M9 8l2-3M15 8l-2-3"/>
-                    </svg>
-                  </div>
-                  <div class="tc-label">Crawl Tracks</div>
-                  <div class="tc-meta">Fresh sand trail</div>
-                </button>
-
-                <button type="button" class="type-card is-emergency" data-type="Stranded / Injured">
-                  <div class="tc-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 2L2 20h20L12 2z"/>
-                      <line x1="12" y1="9" x2="12" y2="13"/>
-                      <line x1="12" y1="17" x2="12.01" y2="17"/>
-                    </svg>
-                  </div>
-                  <div class="tc-label">Stranded / Injured</div>
-                  <div class="tc-meta">Immediate dispatch</div>
-                </button>
-              </div>
-
-              <div class="loc-box">
-                <div class="loc-info">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--p-primary-bright); flex-shrink:0;">
-                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                  </svg>
-                  <div>
-                    <div class="loc-title">Sector 4 Dune Access</div>
-                    <div class="loc-sub" id="reportCoordsLabel">GPS auto-obscured for public view</div>
-                  </div>
-                </div>
-                <span class="lock-chip" id="reportLockChip">~1 km Safe</span>
-              </div>
-
-              <button type="button" class="cta-submit" id="btnSubmitReport">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 2L11 13"/>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-                <span id="submitBtnText">Send Sighting Alert</span>
-              </button>
-
-              <div class="quick-guide">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color: var(--p-primary-bright);">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="12" y1="16" x2="12" y2="12"/>
-                  <line x1="12" y1="8" x2="12.01" y2="8"/>
-                </svg>
-                <span>Keep lights off, stay 30 ft back, and never block a turtle's path to the surf.</span>
-              </div>
             </div>
 
-            <!-- TAB 2: MAP (Nest-Safe GPS Lock) -->
-            <div class="tab-pane" id="paneMap">
-              <div class="map-toggle-row">
-                <button type="button" class="gps-btn active-public" id="btnViewPublic">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="3" y="11" width="18" height="11" rx="2"/>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                  </svg>
-                  <span>Public View</span>
-                </button>
-                <button type="button" class="gps-btn" id="btnViewPatrol">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                  <span>Verified Patrol</span>
-                </button>
-              </div>
-
-              <div class="map-card">
-                <svg class="map-svg" viewBox="0 0 314 300" xmlns="http://www.w3.org/2000/svg" aria-label="Simulated coastal shoreline map">
-                  <!-- Ocean Bathymetry Layers -->
-                  <rect x="0" y="0" width="314" height="300" fill="var(--m-deep)"/>
-                  <path d="M0,0 L125,0 C118,65 138,118 112,175 C94,216 116,260 100,300 L0,300 Z" fill="var(--m-mid)"/>
-                  <path d="M0,0 L160,0 C150,70 170,122 146,178 C126,222 148,262 132,300 L0,300 Z" fill="var(--m-shallow)"/>
-                  <!-- Foam / Surf Edge -->
-                  <path d="M158,0 C148,70 168,122 144,178 C124,222 146,262 130,300 L172,300 C186,262 164,222 182,178 C202,122 184,70 194,0 Z" fill="var(--m-foam)" opacity="0.65"/>
-                  <!-- Sandy Beach & Dune Contours -->
-                  <path d="M168,0 C158,70 178,122 154,178 C134,222 156,262 140,300 L314,300 L314,0 Z" fill="var(--m-sand)"/>
-                  <path d="M214,0 C206,72 224,126 208,184 C194,228 212,265 202,300 L314,300 L314,0 Z" fill="var(--m-sand-dark)"/>
-                  <path d="M244,0 C236,75 256,132 242,190 C228,232 248,268 238,300 L314,300 L314,0 Z" fill="var(--m-dune)"/>
-
-                  <!-- Subtle Nautical Grid -->
-                  <g stroke="var(--m-grid)" stroke-width="0.8" stroke-dasharray="3 4">
-                    <line x1="0" y1="75" x2="314" y2="75"/>
-                    <line x1="0" y1="150" x2="314" y2="150"/>
-                    <line x1="0" y1="225" x2="314" y2="225"/>
-                    <line x1="80" y1="0" x2="80" y2="300"/>
-                    <line x1="160" y1="0" x2="160" y2="300"/>
-                    <line x1="240" y1="0" x2="240" y2="300"/>
-                  </g>
-
-                  <!-- Wave Lines -->
-                  <g fill="none" stroke="var(--m-foam)" stroke-width="1.3" stroke-linecap="round" opacity="0.45">
-                    <path d="M28,88 Q44,82 60,88"/>
-                    <path d="M52,188 Q70,181 88,188"/>
-                    <path d="M20,248 Q38,242 56,248"/>
-                  </g>
-
-                  <!-- Coastal Dune Scrub Tufts -->
-                  <g fill="var(--m-scrub)">
-                    <circle cx="268" cy="48" r="10"/>
-                    <circle cx="282" cy="56" r="8"/>
-                    <circle cx="274" cy="116" r="11"/>
-                    <circle cx="294" cy="128" r="9"/>
-                    <circle cx="266" cy="210" r="12"/>
-                    <circle cx="288" cy="222" r="9"/>
-                    <circle cx="278" cy="274" r="10"/>
-                  </g>
-                  <g fill="var(--m-scrub-dark)" opacity="0.55">
-                    <circle cx="271" cy="51" r="6"/>
-                    <circle cx="277" cy="119" r="7"/>
-                    <circle cx="269" cy="213" r="8"/>
-                  </g>
-
-                  <!-- Patrol Walk Line (visible in Verified View) -->
-                  <path id="svgPatrolRoute" d="M200,264 C194,234 176,204 186,158" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 4" opacity="0"/>
-
-                  <!-- PUBLIC VIEW: Fuzzy ~1 km Privacy Zone -->
-                  <g id="svgPublicZone">
-                    <circle cx="186" cy="158" r="62" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
-                    <circle cx="186" cy="158" r="38" fill="#f59e0b" fill-opacity="0.12"/>
-                    <g transform="translate(186,158)">
-                      <rect x="-34" y="-12" width="68" height="24" rx="12" fill="rgba(10, 26, 44, 0.88)" stroke="#f59e0b" stroke-width="1.2"/>
-                      <text x="0" y="3.5" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">~1 km Zone</text>
-                    </g>
-                  </g>
-
-                  <!-- VERIFIED PATROL VIEW: Exact Nest Pin & Responder ETA Ring -->
-                  <g id="svgPatrolPins" opacity="0" style="transition: opacity 0.35s ease;">
-                    <circle class="eta-ring-pulse" cx="186" cy="158" r="22" fill="none" stroke="#10b981" stroke-width="2.2"/>
-                    <circle cx="186" cy="158" r="30" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
-                    <!-- Exact Nest Pin -->
-                    <circle cx="186" cy="158" r="10" fill="#10b981" stroke="#ffffff" stroke-width="2.5"/>
-                    <circle cx="186" cy="158" r="3.5" fill="#06281e"/>
-                    <!-- Coordinate Callout -->
-                    <g transform="translate(116,120)">
-                      <rect x="0" y="0" width="128" height="23" rx="7" fill="rgba(6, 20, 34, 0.9)" stroke="#10b981" stroke-width="1"/>
-                      <text x="64" y="14.5" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">Nest #14 · Exact Locked</text>
-                    </g>
-                    <!-- Nearest Responder Pin -->
-                    <circle cx="200" cy="264" r="8" fill="#0ea5e9" stroke="#ffffff" stroke-width="2"/>
-                    <g transform="translate(144,242)">
-                      <rect x="0" y="0" width="46" height="17" rx="5" fill="rgba(6, 20, 34, 0.88)"/>
-                      <text x="23" y="11.5" text-anchor="middle" fill="#bae6fd" font-size="8.5" font-weight="700">Patrol</text>
-                    </g>
-                  </g>
-
-                  <!-- Compass Rose -->
-                  <g transform="translate(26,38)">
-                    <circle cx="0" cy="0" r="12" fill="rgba(6,20,34,0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-                    <text x="0" y="3.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">N</text>
-                  </g>
-                  <!-- Scale Bar -->
-                  <g transform="translate(14,282)">
-                    <line x1="0" y1="0" x2="54" y2="0" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
-                    <line x1="0" y1="-3" x2="0" y2="3" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-                    <line x1="54" y1="-3" x2="54" y2="3" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-                    <text x="27" y="-5" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="8" font-weight="600">0.5 km</text>
-                  </g>
-                </svg>
-
-                <div class="map-overlay-badge" id="mapOverlayBadge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;">
-                    <rect x="3" y="11" width="18" height="11" rx="2"/>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                  </svg>
-                  <span id="mapBadgeText">Exact GPS Locked · Unverified Reports Hidden</span>
+            <!-- TAB 2: FEED -->
+            <div class="tab-pane" id="paneFeed">
+              <div class="scroll-pad">
+                <div class="scr-header">
+                  <h2>Feed</h2>
+                  <p>Verified coastal sightings &amp; sanctuary updates</p>
                 </div>
-              </div>
 
-              <div class="map-info-drawer">
-                <div class="mid-row">
-                  <span class="mid-title" id="drawerTitle">Protected Nest Zone</span>
-                  <span class="mid-status" id="drawerStatus">Public View</span>
+                <div class="ts-card">
+                  <div class="feed-head">
+                    <span class="ts-pill">Verified Nest</span>
+                    <span class="feed-time">18m ago &middot; ~1 km zone</span>
+                  </div>
+                  <div class="feed-title">Loggerhead Nest #14 Staked &amp; Protected</div>
+                  <div class="feed-body">Gulf Coast Barrier Sanctuary confirmed fresh alternating crawl tracks at dawn and marked the dune perimeter. Exact GPS remains locked to patrol.</div>
+                  <div class="feed-foot">
+                    <span>Gulf Coast Barrier Sanctuary</span>
+                    <span style="color:var(--ts-teal); font-weight:700;">GPS Protected</span>
+                  </div>
                 </div>
-                <p style="font-size:11px; color:var(--p-text-secondary);" id="drawerDesc">
-                  Public users see only a fuzzy ~1 km radius to protect active sea turtle nests from disturbance.
-                </p>
-                <div class="mid-grid">
-                  <div class="mid-stat">
-                    <div class="mid-stat-lbl">Coordinates (Sim)</div>
-                    <div class="mid-stat-val" id="drawerCoords">27.3° N, 82.6° W (±1 km)</div>
+
+                <div class="ts-card">
+                  <div class="feed-head">
+                    <span class="ts-pill amber">Sanctuary Event</span>
+                    <span class="feed-time">Sat &middot; 6:30 AM</span>
                   </div>
-                  <div class="mid-stat">
-                    <div class="mid-stat-lbl">Patrol Status</div>
-                    <div class="mid-stat-val" id="drawerShift">Hidden · Auth Req.</div>
+                  <div class="feed-title">Dark-Beach Etiquette &amp; Dawn Cleanup</div>
+                  <div class="feed-body">Help clear beach furniture and fill holes before nesting peaks. Red-light headlamps provided at Dune Access #4.</div>
+                  <div class="feed-foot">
+                    <span id="rsvpCount">14 going</span>
+                    <button type="button" class="mini-btn" id="btnRsvp">RSVP Going</button>
                   </div>
+                </div>
+
+                <div class="ts-card">
+                  <div class="feed-head">
+                    <span class="ts-pill blue">Hatchling Watch</span>
+                    <span class="feed-time">Tonight &middot; New Moon</span>
+                  </div>
+                  <div class="feed-title">Lights Out After 9 PM on Barrier Beach</div>
+                  <div class="feed-body">Nest #9 is at Day 56 of incubation. Please switch phones to Red-Light Mode and shield beachfront porch lights.</div>
                 </div>
               </div>
             </div>
 
-            <!-- TAB 3: ALERTS & GEAR BAG -->
-            <div class="tab-pane" id="paneAlerts">
-              <div class="alert-hero-card">
-                <div class="ahc-top">
-                  <span class="live-pill" id="alertTabPill">Standby</span>
-                  <span class="eta-big" id="alertTabEta">--:--</span>
+            <!-- TAB 3: VOLUNTEER -->
+            <div class="tab-pane" id="paneVolunteer">
+              <div class="scroll-pad">
+                <div class="scr-header">
+                  <h2>Volunteer</h2>
+                  <p>Sanctuary ops, shifts &amp; team patrol</p>
                 </div>
-                <div style="font-size:13.5px; font-weight:800; margin-bottom:2px;" id="alertTabTitle">Nearest Sanctuary &amp; Volunteers</div>
-                <div style="font-size:11px; color:var(--p-toast-muted);" id="alertTabSub">Submit a report from the Report tab to simulate a live sanctuary dispatch.</div>
-              </div>
 
-              <div class="hotline-row">
-                <button type="button" class="hotline-pill" id="btnSimCall">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  <span>Call Hotline</span>
-                </button>
-                <button type="button" class="hotline-pill" id="btnSimWhatsApp">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  <span>WhatsApp Patrol</span>
-                </button>
-              </div>
-              <div style="font-size:12px; font-weight:800; margin-bottom:4px;">Packed Emergency Gear Bag</div>
-              <div style="font-size:10.5px; color:var(--p-text-secondary); margin-bottom:8px;">Shared with sanctuary leads during response</div>
+                <!-- Sanctuary Home Card -->
+                <div class="ts-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <span style="font-size:13px; font-weight:800;">Gulf Coast Barrier Sanctuary</span>
+                    <span class="ts-pill">Verified</span>
+                  </div>
+                  <div style="font-size:10.5px; color:var(--ts-secondary);">24/7 Rescue Hotline &middot; 8 Verified Patrollers</div>
+                  <div class="sanc-actions">
+                    <button type="button" class="sanc-btn" id="btnHotlineCall">Call</button>
+                    <button type="button" class="sanc-btn" id="btnHotlineWA">WhatsApp</button>
+                    <button type="button" class="sanc-btn qr" id="btnOpenQR">QR Poster</button>
+                  </div>
+                </div>
 
-              <div class="gear-grid" id="gearGrid">
-                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Red Torch</span></button>
-                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Marker Stakes</span></button>
-                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Measuring Tape</span></button>
-                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Damp Towel</span></button>
-                <button type="button" class="gear-item"><span class="gear-check"></span><span>Mesh Gloves</span></button>
-                <button type="button" class="gear-item"><span class="gear-check"></span><span>Tagging Kit</span></button>
+                <!-- Active Emergencies -->
+                <div class="sec-title coral">
+                  <span>Active Emergencies</span>
+                  <span class="ts-pill coral" id="emgCountPill">1</span>
+                </div>
+                <div class="ts-card emg-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <span class="ts-pill coral" id="emgStatusPill">Emergency</span>
+                    <span class="emg-eta" id="emgEta">06:42</span>
+                  </div>
+                  <div style="font-size:12.5px; font-weight:800;" id="emgTitle">Disoriented Hatchlings &middot; Access #4</div>
+                  <div style="font-size:10.5px; color:var(--ts-secondary); margin-top:2px;" id="emgSub">27.3364&deg; N, 82.5812&deg; W &middot; 2 responders en route</div>
+                  <button type="button" class="emg-btn" id="btnRespondEmg">Respond &middot; Mark En Route</button>
+                </div>
+
+                <!-- Shift Check-In & Gear Pack -->
+                <div class="ts-card">
+                  <div class="shift-row">
+                    <div>
+                      <div style="font-size:12.5px; font-weight:800;">Patrol Shift &amp; Gear Pack</div>
+                      <div style="font-size:10.5px; color:var(--ts-secondary);" id="shiftSub">Checked in &middot; Sector 4 Night Patrol</div>
+                    </div>
+                    <button type="button" class="toggle-switch on" id="btnShiftToggle" aria-label="Toggle Patrol Shift">
+                      <span class="toggle-knob"></span>
+                    </button>
+                  </div>
+                  <div class="gear-grid">
+                    <button type="button" class="gear-item checked"><span class="gear-chk">&#10003;</span><span>Red Torch</span></button>
+                    <button type="button" class="gear-item checked"><span class="gear-chk">&#10003;</span><span>Marker Stakes</span></button>
+                    <button type="button" class="gear-item checked"><span class="gear-chk">&#10003;</span><span>Measuring Tape</span></button>
+                    <button type="button" class="gear-item checked"><span class="gear-chk">&#10003;</span><span>Damp Towel</span></button>
+                    <button type="button" class="gear-item"><span class="gear-chk"></span><span>Mesh Gloves</span></button>
+                    <button type="button" class="gear-item"><span class="gear-chk"></span><span>Tagging Kit</span></button>
+                  </div>
+                </div>
+
+                <!-- Register a Sanctuary CTA (exact Build 8 copy!) -->
+                <a class="ts-card reg-card" href="./#sanctuaries">
+                  <div class="reg-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+                  </div>
+                  <div style="flex:1;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <span style="font-size:12.5px; font-weight:800;">Register a Sanctuary</span>
+                      <span class="ts-pill amber">Free</span>
+                    </div>
+                    <div style="font-size:10.5px; color:var(--ts-secondary); margin-top:2px;">Pin your nesting beach, protect nest GPS &amp; coordinate volunteers.</div>
+                  </div>
+                </a>
               </div>
             </div>
 
-            <!-- TAB 4: PATROL SETTINGS -->
-            <div class="tab-pane" id="panePatrol">
-              <div class="patrol-card">
-                <div class="switch-row">
-                  <div>
-                    <div style="font-size:13px; font-weight:800;">Red-Light Night Patrol</div>
-                    <div style="font-size:11px; color:var(--p-text-secondary); margin-top:2px;">Sea-turtle-safe crimson dimming for dark nesting beaches.</div>
+            <!-- TAB 4: PROFILE -->
+            <div class="tab-pane" id="paneProfile">
+              <div class="scroll-pad">
+                <div class="ts-card profile-hero" style="flex-direction:column; align-items:stretch;">
+                  <div style="display:flex; align-items:center; gap:11px;">
+                    <div class="avatar-ring">&#x1F422;</div>
+                    <div>
+                      <div style="font-size:14.5px; font-weight:800;">Elena Martinez</div>
+                      <div style="margin-top:3px;"><span class="ts-pill">Beach Patrol</span></div>
+                    </div>
                   </div>
-                  <button type="button" class="toggle-switch" id="patrolRedSwitch" aria-label="Toggle Red-Light Mode">
-                    <span class="toggle-knob"></span>
-                  </button>
+                  <div class="stats-row">
+                    <div class="stat-box"><div class="stat-num" id="statSightings">12</div><div class="stat-lbl">Sightings</div></div>
+                    <div class="stat-box"><div class="stat-num">4</div><div class="stat-lbl">Rescues</div></div>
+                    <div class="stat-box"><div class="stat-num">28h</div><div class="stat-lbl">Patrol</div></div>
+                  </div>
+                </div>
+
+                <div class="ts-card">
+                  <div class="shift-row">
+                    <div>
+                      <div style="font-size:12.5px; font-weight:800;">Red-Light Night Patrol Mode</div>
+                      <div style="font-size:10.5px; color:var(--ts-secondary); margin-top:2px;">Crimson dimming for dark nesting beaches</div>
+                    </div>
+                    <button type="button" class="toggle-switch red" id="btnProfileRed" aria-label="Toggle Red-Light Mode">
+                      <span class="toggle-knob"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="row-item" id="btnProfileTracks">
+                  <span class="row-left"><span>&#x1F4D6;</span><span>Species &amp; Track Guide</span></span>
+                  <span class="row-right"><span class="ts-pill">Offline</span><span>&rsaquo;</span></span>
+                </button>
+                <div class="row-item" style="cursor:default;">
+                  <span class="row-left"><span>&#x1F319;</span><span>Night Patrol Cove</span></span>
+                  <span class="row-right"><span class="ts-pill">Explorer</span><span>&rsaquo;</span></span>
+                </div>
+                <div class="row-item" style="cursor:default;">
+                  <span class="row-left"><span>&#x1F422;</span><span>Hatchling Dash</span></span>
+                  <span class="row-right"><span class="ts-pill amber">Guardian</span><span>&rsaquo;</span></span>
+                </div>
+                <a class="row-item" href="mailto:spotter.turtle@gmail.com" style="text-decoration:none;">
+                  <span class="row-left"><span>&#x1F6DF;</span><span>Contact Support</span></span>
+                  <span class="row-right"><span>spotter.turtle@gmail.com</span><span>&rsaquo;</span></span>
+                </a>
+              </div>
+            </div>
+
+          </div><!-- /screen-body -->
+
+          <!-- SHEET 1: REPORT SIGHTING / EMERGENCY (Exact ReportSightingSheet.swift flow) -->
+          <div class="sheet-backdrop" id="reportSheet">
+            <div class="ios-sheet">
+              <div class="sheet-grab"></div>
+              <div class="sheet-head">
+                <h3 id="reportSheetTitle">Report Sighting</h3>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="sheet-close" id="btnSheetTracks" style="color:var(--ts-teal);">Track Guide</button>
+                  <button type="button" class="sheet-close" id="btnCloseReport">Close</button>
                 </div>
               </div>
+              <div style="font-size:11px; color:var(--ts-secondary);">Exact GPS goes strictly to verified sanctuary patrol. Public map shows ~1 km zone.</div>
 
-              <div class="patrol-card">
-                <div style="font-size:12.5px; font-weight:800; margin-bottom:6px;">Active Shift · Local Sanctuary</div>
-                <div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0; border-bottom:1px solid var(--p-border);">
-                  <span style="color:var(--p-text-secondary);">Zone</span>
-                  <strong>Sector 4 Dune (Sim)</strong>
+              <div class="type-grid">
+                <button type="button" class="type-btn" data-type="Live Turtle"><div class="type-name">Live Turtle</div><div class="type-meta">Beach or surf</div></button>
+                <button type="button" class="type-btn selected" data-type="Nest / Hatchlings"><div class="type-name">Nest / Hatchlings</div><div class="type-meta">Eggs or emerging</div></button>
+                <button type="button" class="type-btn" data-type="Crawl Tracks"><div class="type-name">Crawl Tracks</div><div class="type-meta">Fresh sand trail</div></button>
+                <button type="button" class="type-btn emg" data-type="Stranded / Injured"><div class="type-name">Stranded / Injured</div><div class="type-meta">Urgent dispatch</div></button>
+              </div>
+
+              <div class="ts-card" style="padding:9px 11px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-size:11.5px; font-weight:700;">Dune Access #4 (Gulf Coast)</div>
+                  <div style="font-size:10px; color:var(--ts-secondary);">Auto-obscured ~1 km on public map</div>
                 </div>
-                <div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0; border-bottom:1px solid var(--p-border);">
-                  <span style="color:var(--p-text-secondary);">Dispatch Target</span>
-                  <strong>Nearest Sanctuary</strong>
+                <span class="ts-pill">GPS Locked</span>
+              </div>
+
+              <button type="button" class="submit-btn" id="btnSubmitReport">Send Sighting Report</button>
+            </div>
+          </div>
+
+          <!-- SHEET 2: OFFLINE SPECIES & TRACK GUIDE -->
+          <div class="sheet-backdrop" id="trackSheet">
+            <div class="ios-sheet">
+              <div class="sheet-grab"></div>
+              <div class="sheet-head">
+                <div>
+                  <h3>Species &amp; Track Guide</h3>
+                  <div style="font-size:10px; color:var(--ts-teal); font-weight:700;">100% Offline &middot; Gulf Coast Species</div>
                 </div>
-                <div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0;">
-                  <span style="color:var(--p-text-secondary);">Access Model</span>
-                  <strong>Sanctuary-Owned</strong>
+                <button type="button" class="sheet-close" id="btnCloseTracks">Done</button>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div class="ts-card" style="padding:10px;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong style="font-size:12px;">Loggerhead</strong><span class="ts-pill">Alternating</span></div>
+                  <div style="font-size:10.5px; color:var(--ts-secondary);">90–110 cm alternating comma-shaped flipper marks, no center tail drag. Most common Gulf nester.</div>
+                </div>
+                <div class="ts-card" style="padding:10px;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong style="font-size:12px;">Green Turtle</strong><span class="ts-pill">Symmetrical</span></div>
+                  <div style="font-size:10.5px; color:var(--ts-secondary);">100–130 cm parallel breaststroke marks with straight broken center tail drag &amp; deep body pit.</div>
+                </div>
+                <div class="ts-card" style="padding:10px;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong style="font-size:12px;">Kemp's Ridley</strong><span class="ts-pill amber">Daytime Nester</span></div>
+                  <div style="font-size:10.5px; color:var(--ts-secondary);">65–80 cm narrow alternating tracks with faint tail drag. Critically endangered Gulf native.</div>
+                </div>
+                <div class="ts-card" style="padding:10px;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong style="font-size:12px;">Leatherback</strong><span class="ts-pill coral">150–200 cm</span></div>
+                  <div style="font-size:10.5px; color:var(--ts-secondary);">Massive symmetrical tracks with deep center tail furrow. Stay 50+ ft back and alert sanctuary.</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- In-Phone Nearest Sanctuary & Volunteer Alert Toast/Card -->
-          <div class="response-overlay" id="responseOverlay" role="status" aria-live="polite">
-            <div class="ro-header">
-              <span class="ro-badge">● Nearest Sanctuary &amp; Volunteer Alert</span>
-              <button type="button" class="ro-close" id="btnCloseToast" aria-label="Close alert">×</button>
-            </div>
-            <div class="ro-title" id="toastTitle">Stranded / Injured · Dispatch Sent</div>
-            <div class="ro-sub" id="toastSub">Gulf Coast Barrier Sanctuary · Elena M. en route (Simulated)</div>
-            <div class="ro-eta-row">
-              <div>
-                <div class="ro-eta-lbl">Responder ETA</div>
-                <div style="font-size:10px; color:var(--p-toast-muted);">0.8 mi · Sector 4</div>
+          <!-- SHEET 3: SANCTUARY QR POSTER PREVIEW (Build 8 SanctuaryQRPosterSheet) -->
+          <div class="sheet-backdrop" id="qrSheet">
+            <div class="ios-sheet" style="text-align:center;">
+              <div class="sheet-grab"></div>
+              <div class="sheet-head">
+                <h3>Shareable Beach QR Poster</h3>
+                <button type="button" class="sheet-close" id="btnCloseQR">Done</button>
               </div>
-              <div class="ro-eta-time" id="toastEta">06:42</div>
-            </div>
-            <div class="ro-gear-chips">
-              <span class="ro-chip">✓ Red Torch</span>
-              <span class="ro-chip">✓ Marker Stakes</span>
-              <span class="ro-chip">✓ Damp Towel</span>
-              <span class="ro-chip">✓ Measuring Tape</span>
-            </div>
-            <div class="ro-actions">
-              <button type="button" class="ro-btn" id="btnToastDismiss">Dismiss</button>
-              <button type="button" class="ro-btn primary" id="btnToastMap">View on Map</button>
+              <img src="assets/coaster-front-qr.jpg" alt="Scannable Turtle Spotter QR beach poster" style="width:185px;height:185px;border-radius:16px;margin:4px auto 10px;display:block;border:1px solid var(--ts-border);">
+              <div style="font-size:11.5px; color:var(--ts-secondary); margin-bottom:10px;">Sanctuaries export 3&times; print-ready flyers &amp; boardwalk posters directly from the app — zero design tools needed.</div>
+              <a class="submit-btn" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener" style="display:block;text-decoration:none;">Try Full QR Builder on iOS Beta</a>
             </div>
           </div>
 
-          <!-- Offline Species & Track Field Guide Overlay -->
-          <div class="track-modal" id="trackModal" role="dialog" aria-label="Offline Species and Track Guide">
-            <div class="tm-head">
-              <div>
-                <div style="font-size:13px; font-weight:800; color:var(--p-text);">Species &amp; Track Guide</div>
-                <div style="font-size:10px; color:var(--p-text-secondary);">100% Offline · Gulf Coast Nesting ID</div>
-              </div>
-              <button type="button" class="track-guide-btn" id="btnCloseTracks">Done</button>
-            </div>
-            <div class="tm-body">
-              <div class="species-card">
-                <div class="sp-top"><span class="sp-name">Loggerhead (Caretta caretta)</span><span class="sp-tag">Alternating</span></div>
-                <div class="sp-desc">90–110 cm wide alternating comma-shaped flipper marks, no center tail drag. Most common Gulf Coast nester.</div>
-              </div>
-              <div class="species-card">
-                <div class="sp-top"><span class="sp-name">Green Turtle (Chelonia mydas)</span><span class="sp-tag">Symmetrical</span></div>
-                <div class="sp-desc">100–130 cm wide parallel breaststroke marks with a straight broken center tail drag. Deep body pit.</div>
-              </div>
-              <div class="species-card">
-                <div class="sp-top"><span class="sp-name">Kemp's Ridley (L. kempii)</span><span class="sp-tag">Daytime Nester</span></div>
-                <div class="sp-desc">65–80 cm narrow alternating tracks with faint tail drag. Critically endangered Gulf native — often nests in daylight!</div>
-              </div>
-              <div class="species-card">
-                <div class="sp-top"><span class="sp-name">Leatherback (D. coriacea)</span><span class="sp-tag">150–200 cm</span></div>
-                <div class="sp-desc">Massive symmetrical tracks with deep central tail furrow. Always keep 50+ ft back and alert sanctuary immediately.</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom 4-Tab Bar -->
-          <nav class="tab-bar" aria-label="App navigation">
-            <button type="button" class="tab-btn active" data-tab="Report">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L2 20h20L12 2z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
-              <span>Report</span>
+          <!-- Exact 4-Tab iOS Bar (RootView.swift: Spot, Feed, Volunteer, Profile) -->
+          <nav class="tab-bar" aria-label="App tab bar">
+            <button type="button" class="tab-btn active" data-tab="Spot">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              <span>Spot</span>
             </button>
-
-            <button type="button" class="tab-btn" data-tab="Map">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
-                <line x1="8" y1="2" x2="8" y2="18"/>
-                <line x1="16" y1="6" x2="16" y2="22"/>
-              </svg>
-              <span>Map</span>
+            <button type="button" class="tab-btn" data-tab="Feed">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>
+              <span>Feed</span>
             </button>
-
-            <button type="button" class="tab-btn" data-tab="Alerts">
-              <span class="tab-dot" id="alertTabDot"></span>
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-              </svg>
-              <span>Alerts</span>
+            <button type="button" class="tab-btn" data-tab="Volunteer">
+              <span class="tab-badge show" id="volBadge">1</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Volunteer</span>
             </button>
-
-            <button type="button" class="tab-btn" data-tab="Patrol">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-              <span>Patrol</span>
+            <button type="button" class="tab-btn" data-tab="Profile">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+              <span>Profile</span>
             </button>
           </nav>
 
@@ -2152,13 +1165,12 @@
     </div>
   </main>
 
-  <!-- Minimal Footer Bar -->
   <footer class="footer-bar">
-    <div>Turtle Spotter · Free for Verified Sanctuaries · iOS TestFlight Beta · Interactive Demo — Simulated Coordinates</div>
+    <div>Turtle Spotter &middot; Free for Verified Sanctuaries &middot; iOS TestFlight Beta &middot; Simulated Gulf Coast Coordinates</div>
     <div class="footer-links">
       <a href="./">turtlespotter.github.io</a>
       <a href="./#sanctuaries">Register Sanctuary (Free)</a>
-      <a href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener noreferrer">Join iOS TestFlight</a>
+      <a href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener">Join iOS TestFlight</a>
     </div>
   </footer>
 </div>
@@ -2166,384 +1178,250 @@
 <script>
 (function() {
   const state = {
-    activeTab: 'Report',
-    urgency: 'sighting', // 'sighting' | 'emergency'
-    selectedType: 'Nest / Hatchlings',
+    tab: 'Spot',
+    patrolUnlocked: false,
     redLight: false,
-    gpsView: 'public', // 'public' | 'patrol'
-    etaSeconds: 402,
-    etaTimer: null,
-    autoPlayTimer: null,
-    autoPlayStart: 0,
-    isPlaying: false
+    reportEmergency: false,
+    selectedType: 'Nest / Hatchlings',
+    etaSecs: 402,
+    onScene: false,
+    sightingCount: 12,
+    rsvped: false,
+    isPlaying: false,
+    autoTimer: null,
+    autoStart: 0
   };
 
-  const els = {
-    html: document.documentElement,
-    diDot: document.getElementById('diDot'),
-    modeSubtitle: document.getElementById('modeSubtitle'),
-    inPhoneRedLabel: document.getElementById('inPhoneRedLabel'),
-    patrolRedSwitch: document.getElementById('patrolRedSwitch'),
-    pillRedLight: document.getElementById('pillRedLight'),
-    pillGpsLock: document.getElementById('pillGpsLock'),
-    pillReport: document.getElementById('pillReport'),
-    ctrlReport: document.getElementById('ctrlReport'),
-    ctrlRedLight: document.getElementById('ctrlRedLight'),
-    ctrlGpsLock: document.getElementById('ctrlGpsLock'),
-    segSighting: document.getElementById('segSighting'),
-    segEmergency: document.getElementById('segEmergency'),
-    btnSubmitReport: document.getElementById('btnSubmitReport'),
-    submitBtnText: document.getElementById('submitBtnText'),
-    reportCoordsLabel: document.getElementById('reportCoordsLabel'),
-    reportLockChip: document.getElementById('reportLockChip'),
-    btnViewPublic: document.getElementById('btnViewPublic'),
-    btnViewPatrol: document.getElementById('btnViewPatrol'),
-    svgPublicZone: document.getElementById('svgPublicZone'),
-    svgPatrolPins: document.getElementById('svgPatrolPins'),
-    svgPatrolRoute: document.getElementById('svgPatrolRoute'),
-    mapBadgeText: document.getElementById('mapBadgeText'),
-    drawerTitle: document.getElementById('drawerTitle'),
-    drawerStatus: document.getElementById('drawerStatus'),
-    drawerDesc: document.getElementById('drawerDesc'),
-    drawerCoords: document.getElementById('drawerCoords'),
-    drawerShift: document.getElementById('drawerShift'),
-    responseOverlay: document.getElementById('responseOverlay'),
-    toastTitle: document.getElementById('toastTitle'),
-    toastSub: document.getElementById('toastSub'),
-    toastEta: document.getElementById('toastEta'),
-    alertTabDot: document.getElementById('alertTabDot'),
-    alertTabPill: document.getElementById('alertTabPill'),
-    alertTabEta: document.getElementById('alertTabEta'),
-    alertTabTitle: document.getElementById('alertTabTitle'),
-    alertTabSub: document.getElementById('alertTabSub'),
-    btnAutoPlay: document.getElementById('btnAutoPlay'),
-    autoPlayLabel: document.getElementById('autoPlayLabel'),
-    autoPlayIcon: document.getElementById('autoPlayIcon'),
-    autoPlayFill: document.getElementById('autoPlayFill'),
-    clipStatus: document.getElementById('clipStatus'),
-    clipStepLabel: document.getElementById('clipStepLabel'),
-    clipTimer: document.getElementById('clipTimer')
-  };
+  const $ = id => document.getElementById(id);
+  const html = document.documentElement;
 
-  function formatEta(secs) {
-    const m = Math.floor(Math.max(0, secs) / 60);
-    const s = Math.max(0, secs) % 60;
-    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  // Live clock
+  (function clock() {
+    const d = new Date();
+    $('statusTime').textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  })();
+
+  // ETA countdown
+  setInterval(() => {
+    if (state.etaSecs > 0) {
+      state.etaSecs--;
+      const m = String(Math.floor(state.etaSecs / 60)).padStart(2,'0');
+      const s = String(state.etaSecs % 60).padStart(2,'0');
+      $('emgEta').textContent = m + ':' + s;
+    }
+  }, 1000);
+
+  function closeAllSheets() {
+    $('reportSheet').classList.remove('open');
+    $('trackSheet').classList.remove('open');
+    $('qrSheet').classList.remove('open');
   }
 
-  function updateClock() {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const el = document.getElementById('statusTime');
-    if (el) el.textContent = hh + ':' + mm;
-  }
-  updateClock();
-
-  function setTab(tabName) {
-    state.activeTab = tabName;
+  function setTab(name) {
+    state.tab = name;
+    closeAllSheets();
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    const pane = document.getElementById('pane' + tabName);
-    const btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
-    if (pane) pane.classList.add('active');
-    if (btn) btn.classList.add('active');
+    $('pane' + name).classList.add('active');
+    document.querySelector('.tab-btn[data-tab="' + name + '"]').classList.add('active');
+    $('ctrlGpsLock').classList.toggle('active', name === 'Spot');
+    $('ctrlVolunteer').classList.toggle('active', name === 'Volunteer');
+  }
 
-    els.ctrlReport.classList.toggle('active', tabName === 'Report');
-    els.ctrlGpsLock.classList.toggle('active', tabName === 'Map');
-    els.pillReport.textContent = tabName === 'Report' ? 'Active' : 'Open';
+  function setPatrolView(unlocked) {
+    state.patrolUnlocked = unlocked;
+    $('svgPublicLayer').setAttribute('opacity', unlocked ? '0' : '1');
+    $('svgPatrolLayer').setAttribute('opacity', unlocked ? '1' : '0');
+    $('btnPatrolToggle').classList.toggle('teal-solid', unlocked);
+    $('patrolToggleLabel').textContent = unlocked ? 'Patrol · 3' : 'Public View';
+    $('spotPrivacyNote').textContent = unlocked ? 'Verified patrol pins unlocked' : 'Exact nest spots protected';
+    $('drawerTitle').textContent = unlocked ? 'Loggerhead Nest #14 (Verified)' : 'Protected Nest Zone';
+    $('drawerBadge').textContent = unlocked ? 'Patrol · Exact' : 'Public · ~1 km';
+    $('drawerBadge').classList.toggle('patrol', unlocked);
+    $('drawerDesc').textContent = unlocked
+      ? 'Exact nest pin, patrol walk line, and active emergency responder ETA unlocked for verified sanctuary staff.'
+      : 'Beachgoers see a safe ~1 km radius so nesting females & eggs are never crowded.';
+    $('drawerCoords').textContent = unlocked ? '27.3364° N, 82.5812° W' : '27.3° N, 82.6° W (±1 km)';
+    $('drawerStatus').textContent = unlocked ? '2 On Shift · 6m ETA' : 'Tap Patrol to unlock';
+    $('pillGpsLock').textContent = unlocked ? 'Patrol' : 'Public';
+    $('pillGpsLock').className = 'fc-pill ' + (unlocked ? 'teal' : 'amber');
   }
 
   function setRedLight(on) {
     state.redLight = on;
-    if (on) {
-      els.html.setAttribute('data-theme', 'redlight');
-      els.modeSubtitle.textContent = 'Red-Light Safe · Night Patrol';
-      els.inPhoneRedLabel.textContent = 'Daylight';
-      els.pillRedLight.textContent = 'Red-Light';
-      els.pillRedLight.classList.add('red-on');
-      els.patrolRedSwitch.classList.add('on');
-      els.ctrlRedLight.classList.add('active');
-      els.diDot.classList.add('active');
-    } else {
-      els.html.removeAttribute('data-theme');
-      els.modeSubtitle.textContent = 'Daylight · Sector 4';
-      els.inPhoneRedLabel.textContent = 'Red-Light';
-      els.pillRedLight.textContent = 'Daylight';
-      els.pillRedLight.classList.remove('red-on');
-      els.patrolRedSwitch.classList.remove('on');
-      els.ctrlRedLight.classList.remove('active');
-      els.diDot.classList.remove('active');
-    }
+    if (on) html.setAttribute('data-theme', 'redlight'); else html.removeAttribute('data-theme');
+    $('btnSpotRedLight').classList.toggle('red-active', on);
+    $('btnProfileRed').classList.toggle('on', on);
+    $('ctrlRedLight').classList.toggle('active', on);
+    $('pillRedLight').textContent = on ? 'Red-Light On' : 'Off';
+    $('pillRedLight').className = 'fc-pill ' + (on ? 'coral' : '');
+    $('diDot').className = 'di-dot ' + (on ? 'red' : 'teal');
   }
 
-  function setUrgency(mode) {
-    state.urgency = mode;
-    const isEmg = mode === 'emergency';
-    els.segSighting.classList.toggle('active', !isEmg);
-    els.segEmergency.classList.toggle('active', isEmg);
-    els.btnSubmitReport.classList.toggle('emergency-mode', isEmg);
-    els.submitBtnText.textContent = isEmg ? 'Dispatch Emergency Alert' : 'Send Sighting Alert';
+  function openReportSheet(isEmergency) {
+    setTab('Spot');
+    state.reportEmergency = isEmergency;
+    $('reportSheetTitle').textContent = isEmergency ? 'Dispatch Emergency' : 'Report Sighting';
+    $('btnSubmitReport').textContent = isEmergency ? 'Dispatch Nearest Sanctuary' : 'Send Sighting Report';
+    $('btnSubmitReport').classList.toggle('emg', isEmergency);
+    if (isEmergency) selectReportType('Stranded / Injured');
+    $('reportSheet').classList.add('open');
   }
 
-  function selectType(typeName) {
+  function selectReportType(typeName) {
     state.selectedType = typeName;
-    document.querySelectorAll('.type-card').forEach(card => {
-      card.classList.toggle('selected', card.dataset.type === typeName);
-    });
-    if (typeName === 'Stranded / Injured') {
-      setUrgency('emergency');
-    }
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.toggle('selected', b.dataset.type === typeName));
+    const emg = typeName === 'Stranded / Injured';
+    state.reportEmergency = emg;
+    $('reportSheetTitle').textContent = emg ? 'Dispatch Emergency' : 'Report Sighting';
+    $('btnSubmitReport').textContent = emg ? 'Dispatch Nearest Sanctuary' : 'Send Sighting Report';
+    $('btnSubmitReport').classList.toggle('emg', emg);
   }
 
-  function setGpsView(view) {
-    state.gpsView = view;
-    const isPatrol = view === 'patrol';
-    els.btnViewPublic.classList.toggle('active-public', !isPatrol);
-    els.btnViewPatrol.classList.toggle('active-patrol', isPatrol);
-
-    els.svgPublicZone.setAttribute('opacity', isPatrol ? '0' : '1');
-    els.svgPatrolPins.setAttribute('opacity', isPatrol ? '1' : '0');
-    els.svgPatrolRoute.setAttribute('opacity', isPatrol ? '1' : '0');
-
-    if (isPatrol) {
-      els.mapBadgeText.textContent = 'Verified Patrol · Exact Nest GPS Unlocked';
-      els.drawerTitle.textContent = 'Nest #14 · Loggerhead (Sim)';
-      els.drawerStatus.textContent = 'Patrol Active';
-      els.drawerStatus.classList.add('verified');
-      els.drawerDesc.textContent = 'Verified sanctuary patrol sees exact nest pin, shift status, and live responder ETA ring.';
-      els.drawerCoords.textContent = '27.3364° N, 82.5812° W';
-      els.drawerShift.textContent = '2 On Beach · 7m ETA';
-      els.pillGpsLock.textContent = 'Patrol';
-      els.pillGpsLock.className = 'fc-pill lock-patrol';
-      els.reportCoordsLabel.textContent = '27.3364° N, 82.5812° W (Simulated)';
-      els.reportLockChip.textContent = 'Verified';
-    } else {
-      els.mapBadgeText.textContent = 'Exact GPS Locked · Unverified Reports Hidden';
-      els.drawerTitle.textContent = 'Protected Nest Zone';
-      els.drawerStatus.textContent = 'Public View';
-      els.drawerStatus.classList.remove('verified');
-      els.drawerDesc.textContent = 'Public users see only a fuzzy ~1 km radius to protect active sea turtle nests from disturbance.';
-      els.drawerCoords.textContent = '27.3° N, 82.6° W (±1 km)';
-      els.drawerShift.textContent = 'Hidden · Auth Req.';
-      els.pillGpsLock.textContent = 'Public';
-      els.pillGpsLock.className = 'fc-pill lock-pub';
-      els.reportCoordsLabel.textContent = 'GPS auto-obscured for public view';
-      els.reportLockChip.textContent = '~1 km Safe';
-    }
-  }
-
-  function startEtaCountdown() {
-    if (state.etaTimer) clearInterval(state.etaTimer);
-    state.etaSeconds = 402; // 06:42
-    els.toastEta.textContent = formatEta(state.etaSeconds);
-    els.alertTabEta.textContent = formatEta(state.etaSeconds);
-    state.etaTimer = setInterval(() => {
-      if (state.etaSeconds > 0) {
-        state.etaSeconds -= 1;
-        const formatted = formatEta(state.etaSeconds);
-        els.toastEta.textContent = formatted;
-        els.alertTabEta.textContent = formatted;
-      }
-    }, 1000);
-  }
-
-  function triggerAlert() {
-    const isEmg = state.urgency === 'emergency';
-    els.toastTitle.textContent = state.selectedType + (isEmg ? ' · Emergency Sent' : ' · Alert Sent');
-    els.toastSub.textContent = isEmg
-      ? 'Patrol Lead Elena M. en route · 2 volunteers notified (Simulated)'
-      : 'Alert sent to Nearest Sanctuary & Volunteers (Simulated)';
-    els.responseOverlay.classList.add('show');
-    els.alertTabDot.classList.add('show');
-    els.alertTabPill.textContent = isEmg ? 'LIVE DISPATCH' : 'ACTIVE ALERT';
-    els.alertTabTitle.textContent = state.selectedType + ' · Sector 4';
-    els.alertTabSub.textContent = isEmg
-      ? 'Gulf Coast Barrier Sanctuary & volunteer team notified. Gear bag synced.'
-      : 'Sighting logged with Nest-Safe GPS privacy protection.';
-    startEtaCountdown();
+  function showToast(pill, title, sub, isEmg) {
+    $('toastPill').textContent = pill;
+    $('toastPill').className = 'ts-pill ' + (isEmg ? 'coral' : '');
+    $('toastTitle').textContent = title;
+    $('toastSub').textContent = sub;
+    $('dispatchToast').classList.toggle('emg', !!isEmg);
+    $('dispatchToast').classList.add('show');
+    clearTimeout(window._tHide);
+    window._tHide = setTimeout(() => $('dispatchToast').classList.remove('show'), 4200);
   }
 
   function stopAutoPlay() {
-    if (state.autoPlayTimer) {
-      clearInterval(state.autoPlayTimer);
-      state.autoPlayTimer = null;
-    }
+    if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
     state.isPlaying = false;
-    els.btnAutoPlay.classList.remove('playing');
-    els.autoPlayLabel.textContent = 'Auto-Play 14s Clip';
-    els.autoPlayIcon.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
-    els.autoPlayFill.style.width = '0%';
-    els.clipStatus.classList.remove('visible');
+    $('btnAutoPlay').classList.remove('playing');
+    $('autoPlayLabel').textContent = 'Auto-Play 14s Tour';
+    $('autoPlayIcon').innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+    $('autoPlayFill').style.width = '0%';
+    $('clipStatus').classList.remove('visible');
   }
 
   function startAutoPlay() {
-    if (state.isPlaying) {
-      stopAutoPlay();
-      return;
-    }
+    if (state.isPlaying) { stopAutoPlay(); return; }
     state.isPlaying = true;
-    state.autoPlayStart = Date.now();
-    els.btnAutoPlay.classList.add('playing');
-    els.autoPlayLabel.textContent = 'Stop Clip';
-    els.autoPlayIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="1"/>';
-    els.clipStatus.classList.add('visible');
+    state.autoStart = Date.now();
+    $('btnAutoPlay').classList.add('playing');
+    $('autoPlayLabel').textContent = 'Stop Tour';
+    $('autoPlayIcon').innerHTML = '<rect x="6" y="6" width="12" height="12" rx="1"/>';
+    $('clipStatus').classList.add('visible');
 
-    // Step 0 Reset
-    els.responseOverlay.classList.remove('show');
     setRedLight(false);
-    setTab('Report');
-    setUrgency('sighting');
-    selectType('Nest / Hatchlings');
-    setGpsView('public');
+    setTab('Spot');
+    setPatrolView(false);
+    $('dispatchToast').classList.remove('show');
 
-    let stepFired = 0;
-    state.autoPlayTimer = setInterval(() => {
-      const elapsed = (Date.now() - state.autoPlayStart) / 1000;
-      const pct = Math.min(100, (elapsed / 14.0) * 100);
-      els.autoPlayFill.style.width = pct.toFixed(1) + '%';
-      els.clipTimer.textContent = Math.min(14.0, elapsed).toFixed(1) + 's / 14.0s';
+    let step = 0;
+    state.autoTimer = setInterval(() => {
+      const t = (Date.now() - state.autoStart) / 1000;
+      $('autoPlayFill').style.width = Math.min(100, (t / 14) * 100).toFixed(1) + '%';
+      $('clipTimer').textContent = Math.min(14, t).toFixed(1) + 's / 14.0s';
 
-      if (elapsed < 2.2) {
-        els.clipStepLabel.textContent = 'Step 1/5 · Daylight Reporting';
-      } else if (elapsed >= 2.2 && stepFired < 1) {
-        stepFired = 1;
-        setTab('Map');
-        setGpsView('public');
-        els.clipStepLabel.textContent = 'Step 2/5 · Public ~1 km Privacy Zone';
-      } else if (elapsed >= 4.2 && stepFired < 2) {
-        stepFired = 2;
-        setGpsView('patrol');
-        els.clipStepLabel.textContent = 'Step 2/5 · Verified Patrol GPS Unlocked';
-      } else if (elapsed >= 6.4 && stepFired < 3) {
-        stepFired = 3;
-        setTab('Report');
-        selectType('Stranded / Injured');
-        triggerAlert();
-        els.clipStepLabel.textContent = 'Step 3/5 · Nearest Sanctuary Alert';
-      } else if (elapsed >= 9.6 && stepFired < 4) {
-        stepFired = 4;
+      if (t < 2.4) {
+        $('clipStepLabel').textContent = 'Step 1/5 · Spot Map (~1 km Privacy Lock)';
+      } else if (t >= 2.4 && step < 1) {
+        step = 1;
+        setPatrolView(true);
+        $('clipStepLabel').textContent = 'Step 2/5 · Verified Patrol Exact GPS Unlocked';
+      } else if (t >= 4.8 && step < 2) {
+        step = 2;
+        openReportSheet(true);
+        $('clipStepLabel').textContent = 'Step 3/5 · 3-Tap Emergency Dispatch Sheet';
+      } else if (t >= 7.2 && step < 3) {
+        step = 3;
+        closeAllSheets();
+        showToast('Nearest Sanctuary Alerted', 'Stranded / Injured · Dispatch Sent', 'Gulf Coast Barrier Sanctuary & 3 patrollers notified (Sim).', true);
+        setTab('Volunteer');
+        $('clipStepLabel').textContent = 'Step 4/5 · Volunteer Ops, ETA & Gear Pack';
+      } else if (t >= 10.2 && step < 4) {
+        step = 4;
+        setTab('Spot');
         setRedLight(true);
-        els.clipStepLabel.textContent = 'Step 4/5 · Red-Light Night Patrol ON';
-      } else if (elapsed >= 12.2 && stepFired < 5) {
-        stepFired = 5;
+        $('clipStepLabel').textContent = 'Step 5/5 · True Red-Light Night Patrol Mode';
+      } else if (t >= 13.0 && step < 5) {
+        step = 5;
         setRedLight(false);
-        els.clipStepLabel.textContent = 'Step 5/5 · Daylight Mode Restored';
-      } else if (elapsed >= 14.0) {
+      } else if (t >= 14.0) {
         stopAutoPlay();
       }
     }, 60);
   }
 
-  // Event Listeners
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (state.isPlaying) stopAutoPlay();
-      setTab(btn.dataset.tab);
-    });
-  });
-
-  document.getElementById('inPhoneRedBtn').addEventListener('click', () => {
+  // Bindings
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
     if (state.isPlaying) stopAutoPlay();
-    setRedLight(!state.redLight);
+    setTab(btn.dataset.tab);
+  }));
+  $('btnPatrolToggle').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); setPatrolView(!state.patrolUnlocked); });
+  $('btnSpotRedLight').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); setRedLight(!state.redLight); });
+  $('btnProfileRed').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); setRedLight(!state.redLight); });
+
+  $('btnOpenReport').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); openReportSheet(false); });
+  $('btnOpenEmergency').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); openReportSheet(true); });
+  $('btnCloseReport').addEventListener('click', closeAllSheets);
+  document.querySelectorAll('.type-btn').forEach(b => b.addEventListener('click', () => selectReportType(b.dataset.type)));
+
+  $('btnSubmitReport').addEventListener('click', () => {
+    closeAllSheets();
+    state.sightingCount++;
+    $('statSightings').textContent = state.sightingCount;
+    if (state.reportEmergency) {
+      $('emgTitle').textContent = state.selectedType + ' · Access #4';
+      $('emgCountPill').textContent = '2';
+      $('volBadge').textContent = '2';
+      showToast('Emergency Dispatched', state.selectedType + ' · Sanctuary Alerted', 'Exact GPS locked to Gulf Coast Barrier Sanctuary patrol.', true);
+    } else {
+      showToast('Sighting Logged', state.selectedType + ' · Protected', 'Public map shows ~1 km zone. Sanctuary review queue updated.', false);
+    }
   });
 
-  els.patrolRedSwitch.addEventListener('click', () => {
+  // Track Guide & QR Poster Sheets
+  const openTracks = () => { if (state.isPlaying) stopAutoPlay(); closeAllSheets(); $('trackSheet').classList.add('open'); };
+  $('btnSpotTracks').addEventListener('click', openTracks);
+  $('btnSheetTracks').addEventListener('click', openTracks);
+  $('btnProfileTracks').addEventListener('click', openTracks);
+  $('btnCloseTracks').addEventListener('click', closeAllSheets);
+  $('btnOpenQR').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); closeAllSheets(); $('qrSheet').classList.add('open'); });
+  $('btnCloseQR').addEventListener('click', closeAllSheets);
+  $('btnCloseToast').addEventListener('click', () => $('dispatchToast').classList.remove('show'));
+
+  // Volunteer & Feed interactions
+  $('btnHotlineCall').addEventListener('click', () => showToast('Rescue Hotline', 'Calling Sanctuary Rescue Line', 'In the iOS app this dials the sanctuary hotline directly.', false));
+  $('btnHotlineWA').addEventListener('click', () => showToast('WhatsApp Patrol', 'Opening Sanctuary WhatsApp', 'Launches WhatsApp rescue chat with beach context.', false));
+  $('btnRespondEmg').addEventListener('click', () => {
+    state.onScene = !state.onScene;
+    $('btnRespondEmg').classList.toggle('onscene', state.onScene);
+    $('btnRespondEmg').textContent = state.onScene ? '✓ Marked On Scene' : 'Respond · Mark En Route';
+    $('emgStatusPill').textContent = state.onScene ? 'On Scene' : 'Emergency';
+    $('emgStatusPill').className = 'ts-pill ' + (state.onScene ? 'amber' : 'coral');
+  });
+  $('btnShiftToggle').addEventListener('click', () => {
+    const on = $('btnShiftToggle').classList.toggle('on');
+    $('shiftSub').textContent = on ? 'Checked in · Sector 4 Night Patrol' : 'Off shift · Tap to check in';
+  });
+  document.querySelectorAll('.gear-item').forEach(g => g.addEventListener('click', () => {
+    const on = g.classList.toggle('checked');
+    g.querySelector('.gear-chk').innerHTML = on ? '&#10003;' : '';
+  }));
+  $('btnRsvp').addEventListener('click', () => {
+    state.rsvped = !state.rsvped;
+    $('btnRsvp').classList.toggle('done', state.rsvped);
+    $('btnRsvp').textContent = state.rsvped ? '✓ Going' : 'RSVP Going';
+    $('rsvpCount').textContent = state.rsvped ? '15 going' : '14 going';
+  });
+
+  // Left companion triggers
+  $('ctrlGpsLock').addEventListener('click', () => {
     if (state.isPlaying) stopAutoPlay();
-    setRedLight(!state.redLight);
+    if (state.tab !== 'Spot') { setTab('Spot'); } else { setPatrolView(!state.patrolUnlocked); }
   });
+  $('ctrlReport').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); openReportSheet(false); });
+  $('ctrlVolunteer').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); setTab('Volunteer'); });
+  $('ctrlRedLight').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); setRedLight(!state.redLight); });
+  $('btnAutoPlay').addEventListener('click', startAutoPlay);
 
-  els.ctrlRedLight.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    setRedLight(!state.redLight);
-  });
-
-  els.ctrlReport.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    setTab('Report');
-  });
-
-  els.ctrlGpsLock.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    setTab('Map');
-    setGpsView(state.gpsView === 'public' ? 'patrol' : 'public');
-  });
-
-  els.segSighting.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    setUrgency('sighting');
-  });
-
-  els.segEmergency.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    setUrgency('emergency');
-  });
-
-  document.querySelectorAll('.type-card').forEach(card => {
-    card.addEventListener('click', () => {
-      if (state.isPlaying) stopAutoPlay();
-      selectType(card.dataset.type);
-    });
-  });
-
-  els.btnSubmitReport.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    triggerAlert();
-  });
-
-  els.btnViewPublic.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    setGpsView('public');
-  });
-
-  els.btnViewPatrol.addEventListener('click', () => {
-    if (state.isPlaying) stopAutoPlay();
-    setGpsView('patrol');
-  });
-
-  document.getElementById('btnCloseToast').addEventListener('click', () => {
-    els.responseOverlay.classList.remove('show');
-  });
-
-  document.getElementById('btnToastDismiss').addEventListener('click', () => {
-    els.responseOverlay.classList.remove('show');
-  });
-
-  document.getElementById('btnToastMap').addEventListener('click', () => {
-    els.responseOverlay.classList.remove('show');
-    setTab('Map');
-    setGpsView('patrol');
-  });
-
-  document.querySelectorAll('.gear-item').forEach(item => {
-    item.addEventListener('click', () => {
-      item.classList.toggle('checked');
-      const chk = item.querySelector('.gear-check');
-      chk.textContent = item.classList.contains('checked') ? '✓' : '';
-    });
-  });
-
-  els.btnAutoPlay.addEventListener('click', startAutoPlay);
-
-  // Offline Track Guide Modal
-  const trackModal = document.getElementById('trackModal');
-  const openTracks = () => { if (state.isPlaying) stopAutoPlay(); trackModal.classList.add('open'); };
-  const closeTracks = () => trackModal.classList.remove('open');
-  document.getElementById('btnOpenTracks')?.addEventListener('click', openTracks);
-  document.getElementById('btnCloseTracks')?.addEventListener('click', closeTracks);
-  document.getElementById('ctrlTrackGuide')?.addEventListener('click', () => {
-    if (trackModal.classList.contains('open')) closeTracks(); else openTracks();
-  });
-
-  // Hotline quick simulation feedback
-  document.getElementById('btnSimCall')?.addEventListener('click', () => {
-    els.alertTabSub.textContent = 'Sanctuary hotline ready — in the iOS app this dials the verified rescue line directly.';
-  });
-  document.getElementById('btnSimWhatsApp')?.addEventListener('click', () => {
-    els.alertTabSub.textContent = 'WhatsApp Patrol ready — opens the sanctuary rescue chat with beach context.';
-  });
-
-  // Support ?autoplay=1 from landing page
   if (new URLSearchParams(window.location.search).get('autoplay') === '1') {
     setTimeout(startAutoPlay, 450);
   }
