@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Turtle Spotter — Interactive iOS App Demo</title>
-<meta name="description" content="Try Turtle Spotter right in your browser — true-to-app Spot map, ~1 km Nest-Safe GPS Lock, Feed, Volunteer Ops & Red-Light Night Patrol Mode.">
+<title>Turtle Spotter — 5-Step Interactive Story Demo</title>
+<meta name="description" content="Walk through how Turtle Spotter replaces 1980s hotline phone tag with local sanctuary dispatch, remote biologist nest monitoring, and coastal community outreach.">
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://turtlespotter.com/demo.html">
@@ -629,6 +629,104 @@
     .stage { grid-template-columns: 1fr; padding: 20px 16px 32px; gap: 26px; }
     .controls-col { max-width: 480px; margin: 0 auto; }
   }
+
+  /* Guided Story Pop-Out Callout Blurb */
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; }
+  .story-popout {
+    position: relative;
+    width: 100%;
+    max-width: 396px;
+    margin-bottom: 16px;
+    padding: 16px 18px 14px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(22, 39, 60, 0.96), rgba(13, 24, 38, 0.98));
+    border: 1px solid rgba(79, 209, 197, 0.44);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(79, 209, 197, 0.12) inset;
+    transition: opacity 0.25s ease, transform 0.28s cubic-bezier(.2,.9,.2,1), border-color 0.25s ease;
+    z-index: 12;
+  }
+  .story-popout.coral { border-color: rgba(244, 114, 96, 0.54); }
+  .story-popout.amber { border-color: rgba(242, 184, 75, 0.54); }
+  .story-popout.sky   { border-color: rgba(90, 169, 255, 0.54); }
+  .story-popout.hidden { display: none; }
+  .story-popout::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%) rotate(45deg);
+    background: #101D2E;
+    border-right: 1px solid rgba(79, 209, 197, 0.44);
+    border-bottom: 1px solid rgba(79, 209, 197, 0.44);
+  }
+  .story-popout.coral::after { border-color: rgba(244, 114, 96, 0.54); }
+  .story-popout.amber::after { border-color: rgba(242, 184, 75, 0.54); }
+  .story-popout.sky::after   { border-color: rgba(90, 169, 255, 0.54); }
+
+  .sp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+  .sp-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ts-teal);
+  }
+  .story-popout.coral .sp-badge { color: #F47260; }
+  .story-popout.amber .sp-badge { color: var(--ts-amber); }
+  .story-popout.sky   .sp-badge { color: #5AA9FF; }
+  .sp-pulse {
+    width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+    box-shadow: 0 0 0 4px rgba(79, 209, 197, 0.22);
+  }
+  .sp-close {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: var(--stage-muted); font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  }
+  .sp-close:hover { color: #fff; background: rgba(255,255,255,0.12); }
+  .sp-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; color: #F4F8FB; margin-bottom: 5px; }
+  .sp-body  { font-size: 12.8px; line-height: 1.5; color: #C7D8E6; margin-bottom: 12px; }
+  .sp-foot  { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sp-dots  { display: flex; gap: 6px; align-items: center; }
+  .sp-dot   {
+    width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.18);
+    border: none; padding: 0; cursor: pointer; transition: width 0.2s ease, background 0.2s ease;
+  }
+  .sp-dot.active { width: 20px; background: var(--ts-teal); }
+  .sp-nav { display: flex; gap: 7px; }
+  .sp-btn {
+    padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06); color: #EAF4F4;
+  }
+  .sp-btn:hover { background: rgba(255,255,255,0.13); }
+  .sp-btn-primary {
+    background: var(--ts-teal); color: #052220; border-color: transparent;
+  }
+  .sp-btn-primary:hover { background: #64e0d4; }
+  .sp-progress {
+    height: 3px; width: 100%; border-radius: 999px;
+    background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 10px;
+  }
+  .sp-progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--ts-teal), var(--ts-amber));
+    transition: width 0.08s linear;
+  }
+
+  .util-row {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--stage-border);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .util-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--stage-muted); margin-right: 4px; }
+  .util-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 650;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    color: #C7D8E6; cursor: pointer;
+  }
+  .util-pill:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .util-pill.active { background: rgba(244, 114, 96, 0.18); border-color: rgba(244, 114, 96, 0.45); color: #FFB3A8; }
+
 </style>
 </head>
 <body>
@@ -645,7 +743,7 @@
     <div class="top-actions">
       <button type="button" id="btnAutoPlay" class="bar-btn bar-btn-play">
         <svg id="autoPlayIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-        <span id="autoPlayLabel">Auto-Play 14s Tour</span>
+        <span id="autoPlayLabel">Play 5-Step Story</span>
       </button>
       <a class="bar-btn" href="./">&larr; Website</a>
       <a class="bar-btn" href="./#sanctuaries">For Sanctuaries</a>
@@ -658,76 +756,120 @@
   <!-- Main Stage -->
   <main class="stage">
     <!-- Left Companion Controls -->
-    <section class="controls-col" aria-label="Interactive walkthrough controls">
+    <section class="controls-col" aria-label="Guided story walkthrough">
       <div class="demo-kicker">
         <span class="demo-dot"></span>
-        <span>Mirrors iOS Beta Build 1.0.0 &middot; Simulated Gulf Coast Beach</span>
+        <span>Interactive Story Walkthrough &middot; Mirrors iOS Build 1.0.0</span>
       </div>
-      <h1 class="hero-title">Spot, protect, and dispatch — exactly as it runs on iOS.</h1>
-      <p class="hero-sub">Tap inside the phone or jump straight to a workflow below. Hit <strong>Auto-Play 14s Tour</strong> for a guided walkthrough of Spot, Nest-Safe GPS Lock, Volunteer Ops, and Red-Light Mode.</p>
+      <h1 class="hero-title">End hotline phone tag. Connect your whole coast.</h1>
+      <p class="hero-sub">Follow a real beach night in <strong>5 quick steps</strong> — from boardwalk crisis alert to remote biologist nest monitoring and community outreach — or tap inside the phone to explore freely.</p>
 
       <div id="clipStatus" class="clip-status">
-        <span id="clipStepLabel">Step 1/5 &middot; Spot Map (~1 km Privacy Lock)</span>
-        <span id="clipTimer">0.0s / 14.0s</span>
+        <span id="clipStepLabel">Step 1/5 &middot; End 1980s Hotline Phone Tag</span>
+        <span id="clipTimer">Playing</span>
       </div>
 
       <div class="feature-deck">
-        <button type="button" class="feature-card active" id="ctrlGpsLock">
-          <div class="fc-left">
-            <div class="fc-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <div>
-              <div class="fc-title">1. Spot Map &amp; Nest-Safe GPS Lock</div>
-              <div class="fc-desc">Toggle <strong>Public View (~1 km zone)</strong> vs. <strong>Verified Patrol</strong> exact nest pins.</div>
-            </div>
-          </div>
-          <span class="fc-pill amber" id="pillGpsLock">Public</span>
-        </button>
-
-        <button type="button" class="feature-card" id="ctrlReport">
+        <button type="button" class="feature-card active" id="storyBtn0" data-story="0">
           <div class="fc-left">
             <div class="fc-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 20h20L12 2z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
             <div>
-              <div class="fc-title">2. Fast Sighting &amp; Emergency Sheet</div>
-              <div class="fc-desc">3-tap report sheet with Track Guide &amp; instant nearest-sanctuary dispatch.</div>
+              <div class="fc-title">1. End 1980s Hotline Phone Tag</div>
+              <div class="fc-desc">Visitor scans boardwalk QR &rarr; pins exact GPS + photo in 10 seconds instead of leaving voicemail.</div>
             </div>
           </div>
-          <span class="fc-pill coral" id="pillReport">Try Sheet</span>
+          <span class="fc-pill coral">Crisis Alert</span>
         </button>
 
-        <button type="button" class="feature-card" id="ctrlVolunteer">
+        <button type="button" class="feature-card" id="storyBtn1" data-story="1">
           <div class="fc-left">
             <div class="fc-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <div>
-              <div class="fc-title">3. Volunteer Ops, Gear &amp; QR Poster</div>
-              <div class="fc-desc">Live emergency ETA, Call/WhatsApp hotline, shift check-in &amp; printable beach QR.</div>
+              <div class="fc-title">2. Local Sanctuary Dispatch &amp; Live ETA</div>
+              <div class="fc-desc">Routes directly to verified volunteers assigned to your local sanctuary with live On Scene status.</div>
             </div>
           </div>
-          <span class="fc-pill teal" id="pillVolunteer">Volunteer</span>
+          <span class="fc-pill teal">Local Team</span>
         </button>
 
-        <button type="button" class="feature-card" id="ctrlRedLight">
+        <button type="button" class="feature-card" id="storyBtn2" data-story="2">
           <div class="fc-left">
             <div class="fc-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
-              <div class="fc-title">4. True Red-Light Night Patrol Mode</div>
-              <div class="fc-desc">Exact iOS crimson multiply dimming to protect dark beaches &amp; hatchlings.</div>
+              <div class="fc-title">3. All Local Nests &amp; Science on One Page</div>
+              <div class="fc-desc">Patrol shifts, nest-sits &amp; photo uploads sync to one database — biologists review live from home.</div>
             </div>
           </div>
-          <span class="fc-pill" id="pillRedLight">Off</span>
+          <span class="fc-pill amber">Biologist View</span>
         </button>
+
+        <button type="button" class="feature-card" id="storyBtn3" data-story="3">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <div class="fc-title">4. Role-Based Nest GPS Privacy</div>
+              <div class="fc-desc">Public beachgoers only see ~1 km safety zones; exact nest GPS stays locked to your verified team.</div>
+            </div>
+          </div>
+          <span class="fc-pill" id="pillGpsLock">~1 km Lock</span>
+        </button>
+
+        <button type="button" class="feature-card" id="storyBtn4" data-story="4">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div>
+              <div class="fc-title">5. Community Outreach &amp; Education</div>
+              <div class="fc-desc">Boardwalk QR posters, rehab updates &amp; 7-species education linking patrols to local residents.</div>
+            </div>
+          </div>
+          <span class="fc-pill teal">Community</span>
+        </button>
+      </div>
+
+      <!-- Small supporting field utilities (not headline sales points) -->
+      <div class="util-row">
+        <span class="util-label">Field extras:</span>
+        <button type="button" class="util-pill" id="ctrlRedLight">Low-Glare Night Screen: <span id="pillRedLight">Off</span></button>
+        <button type="button" class="util-pill" id="ctrlTrackGuide">Crawl Track Guide</button>
+        <button type="button" class="util-pill" id="ctrlShowPopout">Show Story Blurbs</button>
       </div>
     </section>
 
     <!-- Realistic iPhone 1:1 Simulator -->
-    <div class="phone-wrap">
+        <div class="phone-wrap">
+      <!-- Pop-Out Story Walkthrough Blurb -->
+      <div id="storyPopout" class="story-popout coral" role="region" aria-live="polite">
+        <div class="sp-top">
+          <span class="sp-badge"><span class="sp-pulse"></span><span id="spStep">STEP 1 OF 5 &middot; END PHONE TAG</span></span>
+          <button type="button" id="spClose" class="sp-close">Explore Freely &times;</button>
+        </div>
+        <div id="spTitle" class="sp-title">Pin exact GPS &amp; photo in 10 seconds — no voicemails.</div>
+        <div id="spBody" class="sp-body">Instead of leaving a hotline voicemail trying to describe "the 3rd boardwalk past the condo," a beachgoer scans your QR sign and sends exact coordinates + photo straight to your local sanctuary.</div>
+        <div class="sp-foot">
+          <div class="sp-dots" id="spDots">
+            <button type="button" class="sp-dot active" data-dot="0" aria-label="Step 1"></button>
+            <button type="button" class="sp-dot" data-dot="1" aria-label="Step 2"></button>
+            <button type="button" class="sp-dot" data-dot="2" aria-label="Step 3"></button>
+            <button type="button" class="sp-dot" data-dot="3" aria-label="Step 4"></button>
+            <button type="button" class="sp-dot" data-dot="4" aria-label="Step 5"></button>
+          </div>
+          <div class="sp-nav">
+            <button type="button" id="spPrev" class="sp-btn">&larr; Prev</button>
+            <button type="button" id="spNext" class="sp-btn sp-btn-primary">Next Step &rarr;</button>
+          </div>
+        </div>
+        <div class="sp-progress"><div id="spProgressFill" class="sp-progress-fill"></div></div>
+      </div>
       <div class="phone-frame" role="region" aria-label="Turtle Spotter iOS Simulator">
         <div class="hw-btn hw-mute"></div>
         <div class="hw-btn hw-vol1"></div>
@@ -1224,8 +1366,6 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     $('pane' + name).classList.add('active');
     document.querySelector('.tab-btn[data-tab="' + name + '"]').classList.add('active');
-    $('ctrlGpsLock').classList.toggle('active', name === 'Spot');
-    $('ctrlVolunteer').classList.toggle('active', name === 'Volunteer');
   }
 
   function setPatrolView(unlocked) {
@@ -1234,16 +1374,16 @@
     $('svgPatrolLayer').setAttribute('opacity', unlocked ? '1' : '0');
     $('btnPatrolToggle').classList.toggle('teal-solid', unlocked);
     $('patrolToggleLabel').textContent = unlocked ? 'Patrol · 3' : 'Public View';
-    $('spotPrivacyNote').textContent = unlocked ? 'Verified patrol pins unlocked' : 'Exact nest spots protected';
+    $('spotPrivacyNote').textContent = unlocked ? 'All local nests · Biologist & Patrol view' : 'Exact nest spots protected';
     $('drawerTitle').textContent = unlocked ? 'Loggerhead Nest #14 (Verified)' : 'Protected Nest Zone';
     $('drawerBadge').textContent = unlocked ? 'Patrol · Exact' : 'Public · ~1 km';
     $('drawerBadge').classList.toggle('patrol', unlocked);
     $('drawerDesc').textContent = unlocked
-      ? 'Exact nest pin, patrol walk line, and active emergency responder ETA unlocked for verified sanctuary staff.'
-      : 'Beachgoers see a safe ~1 km radius so nesting females & eggs are never crowded.';
+      ? 'Exact nest pin, volunteer photo uploads, patrol shift log & live responder ETA — all local nests on one page.'
+      : 'Beachgoers see a safe ~1 km zone so nesting females & eggs are never crowded or disturbed.';
     $('drawerCoords').textContent = unlocked ? '27.3364° N, 82.5812° W' : '27.3° N, 82.6° W (±1 km)';
-    $('drawerStatus').textContent = unlocked ? '2 On Shift · 6m ETA' : 'Tap Patrol to unlock';
-    $('pillGpsLock').textContent = unlocked ? 'Patrol' : 'Public';
+    $('drawerStatus').textContent = unlocked ? '2 On Shift · Photo Uploaded 4m ago' : 'Locked to Local Sanctuary';
+    $('pillGpsLock').textContent = unlocked ? 'Patrol View' : '~1 km Lock';
     $('pillGpsLock').className = 'fc-pill ' + (unlocked ? 'teal' : 'amber');
   }
 
@@ -1253,16 +1393,15 @@
     $('btnSpotRedLight').classList.toggle('red-active', on);
     $('btnProfileRed').classList.toggle('on', on);
     $('ctrlRedLight').classList.toggle('active', on);
-    $('pillRedLight').textContent = on ? 'Red-Light On' : 'Off';
-    $('pillRedLight').className = 'fc-pill ' + (on ? 'coral' : '');
+    $('pillRedLight').textContent = on ? 'On' : 'Off';
     $('diDot').className = 'di-dot ' + (on ? 'red' : 'teal');
   }
 
   function openReportSheet(isEmergency) {
     setTab('Spot');
     state.reportEmergency = isEmergency;
-    $('reportSheetTitle').textContent = isEmergency ? 'Dispatch Emergency' : 'Report Sighting';
-    $('btnSubmitReport').textContent = isEmergency ? 'Dispatch Nearest Sanctuary' : 'Send Sighting Report';
+    $('reportSheetTitle').textContent = isEmergency ? 'Dispatch Local Sanctuary' : 'Report Sighting';
+    $('btnSubmitReport').textContent = isEmergency ? 'Alert Local Sanctuary Team' : 'Send Sighting Report';
     $('btnSubmitReport').classList.toggle('emg', isEmergency);
     if (isEmergency) selectReportType('Stranded / Injured');
     $('reportSheet').classList.add('open');
@@ -1273,8 +1412,8 @@
     document.querySelectorAll('.type-btn').forEach(b => b.classList.toggle('selected', b.dataset.type === typeName));
     const emg = typeName === 'Stranded / Injured';
     state.reportEmergency = emg;
-    $('reportSheetTitle').textContent = emg ? 'Dispatch Emergency' : 'Report Sighting';
-    $('btnSubmitReport').textContent = emg ? 'Dispatch Nearest Sanctuary' : 'Send Sighting Report';
+    $('reportSheetTitle').textContent = emg ? 'Dispatch Local Sanctuary' : 'Report Sighting';
+    $('btnSubmitReport').textContent = emg ? 'Alert Local Sanctuary Team' : 'Send Sighting Report';
     $('btnSubmitReport').classList.toggle('emg', emg);
   }
 
@@ -1286,65 +1425,133 @@
     $('dispatchToast').classList.toggle('emg', !!isEmg);
     $('dispatchToast').classList.add('show');
     clearTimeout(window._tHide);
-    window._tHide = setTimeout(() => $('dispatchToast').classList.remove('show'), 4200);
+    window._tHide = setTimeout(() => $('dispatchToast').classList.remove('show'), 4600);
+  }
+
+  // 5-Step Guided Story Walkthrough with Pop-Out Callout Blurbs
+  const STORY_STEPS = [
+    {
+      kicker: 'STEP 1 OF 5 · END 1980s PHONE TAG',
+      tone: 'coral',
+      title: 'Pin exact GPS & photo in 10 seconds — no voicemails.',
+      body: 'Instead of playing phone tag with a hotline trying to describe "the 3rd boardwalk past the condo," a beachgoer scans your QR sign and sends exact coordinates + photo straight to your local sanctuary.',
+      apply: () => {
+        setRedLight(false);
+        setPatrolView(false);
+        openReportSheet(true);
+      }
+    },
+    {
+      kicker: 'STEP 2 OF 5 · LOCAL SANCTUARY DISPATCH',
+      tone: 'teal',
+      title: 'Assigned local volunteers coordinate live with ETA.',
+      body: 'The alert routes directly to verified volunteers assigned to your local sanctuary — not random strangers. Responders tap En Route / On Scene and manage patrol shifts without frantic group texts.',
+      apply: () => {
+        setRedLight(false);
+        closeAllSheets();
+        setTab('Volunteer');
+        showToast('Local Sanctuary Alerted', 'Stranded Turtle · Access #4', 'Assigned Gulf Coast Barrier Sanctuary volunteers notified.', true);
+      }
+    },
+    {
+      kicker: 'STEP 3 OF 5 · REMOTE BIOLOGIST SCIENCE',
+      tone: 'amber',
+      title: 'All local nests & photo uploads on one page.',
+      body: 'Volunteers on patrol shifts and nest-sits upload GPS-stamped photos, crawl notes, and follow-up reports straight to one database — so a lead biologist can monitor every local nest from home instead of late-night calls or emails.',
+      apply: () => {
+        setRedLight(false);
+        closeAllSheets();
+        setTab('Spot');
+        setPatrolView(true);
+      }
+    },
+    {
+      kicker: 'STEP 4 OF 5 · NEST-SAFE PRIVACY SHIELD',
+      tone: 'sky',
+      title: 'Public stays ~1 km safe. Exact nests stay locked.',
+      body: 'Switch back to Public View and every sensitive nest automatically rounds to an approximate ~1 km safety zone. Exact nest locations and photo logs remain restricted to verified sanctuary members.',
+      apply: () => {
+        setRedLight(false);
+        closeAllSheets();
+        setTab('Spot');
+        setPatrolView(false);
+      }
+    },
+    {
+      kicker: 'STEP 5 OF 5 · COMMUNITY OUTREACH & EDUCATION',
+      tone: 'teal',
+      title: 'Link volunteer patrols directly to your local community.',
+      body: 'Turn shoreline visitors into lifelong supporters with printable boardwalk QR kits, beach cleanups, rehab-to-release stories, 7-species education, and offline-ready field utilities.',
+      apply: () => {
+        setRedLight(false);
+        closeAllSheets();
+        setTab('Feed');
+      }
+    }
+  ];
+
+  const BEAT_SECONDS = 6.5;
+  state.storyIndex = 0;
+
+  function goToStory(idx, keepPopout = true) {
+    state.storyIndex = (idx + STORY_STEPS.length) % STORY_STEPS.length;
+    const s = STORY_STEPS[state.storyIndex];
+    s.apply();
+
+    document.querySelectorAll('[data-story]').forEach((el, i) => {
+      el.classList.toggle('active', i === state.storyIndex);
+    });
+
+    const pop = $('storyPopout');
+    pop.className = 'story-popout ' + s.tone + (keepPopout ? '' : ' hidden');
+    $('spStep').textContent = s.kicker;
+    $('spTitle').textContent = s.title;
+    $('spBody').textContent = s.body;
+    $('spNext').textContent = state.storyIndex === STORY_STEPS.length - 1 ? 'Replay Story ↻' : 'Next Step →';
+    document.querySelectorAll('.sp-dot').forEach((d, i) => d.classList.toggle('active', i === state.storyIndex));
+    $('clipStepLabel').textContent = s.kicker;
+    if (!state.isPlaying) {
+      $('spProgressFill').style.width = ((state.storyIndex + 1) / STORY_STEPS.length * 100) + '%';
+    }
   }
 
   function stopAutoPlay() {
     if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
     state.isPlaying = false;
     $('btnAutoPlay').classList.remove('playing');
-    $('autoPlayLabel').textContent = 'Auto-Play 14s Tour';
+    $('autoPlayLabel').textContent = 'Play 5-Step Story';
     $('autoPlayIcon').innerHTML = '<polygon points="6,4 20,12 6,20"/>';
     $('autoPlayFill').style.width = '0%';
     $('clipStatus').classList.remove('visible');
+    $('spProgressFill').style.width = ((state.storyIndex + 1) / STORY_STEPS.length * 100) + '%';
   }
 
-  function startAutoPlay() {
+  function startAutoPlay(startIdx = 0) {
     if (state.isPlaying) { stopAutoPlay(); return; }
     state.isPlaying = true;
-    state.autoStart = Date.now();
+    state.beatStartedAt = Date.now();
     $('btnAutoPlay').classList.add('playing');
-    $('autoPlayLabel').textContent = 'Stop Tour';
-    $('autoPlayIcon').innerHTML = '<rect x="6" y="6" width="12" height="12" rx="1"/>';
+    $('autoPlayLabel').textContent = 'Pause Story';
+    $('autoPlayIcon').innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
     $('clipStatus').classList.add('visible');
 
-    setRedLight(false);
-    setTab('Spot');
-    setPatrolView(false);
-    $('dispatchToast').classList.remove('show');
+    goToStory(startIdx, true);
 
-    let step = 0;
     state.autoTimer = setInterval(() => {
-      const t = (Date.now() - state.autoStart) / 1000;
-      $('autoPlayFill').style.width = Math.min(100, (t / 14) * 100).toFixed(1) + '%';
-      $('clipTimer').textContent = Math.min(14, t).toFixed(1) + 's / 14.0s';
+      const elapsed = (Date.now() - state.beatStartedAt) / 1000;
+      const beatPct = Math.min(100, (elapsed / BEAT_SECONDS) * 100);
+      const totalPct = Math.min(100, ((state.storyIndex + elapsed / BEAT_SECONDS) / STORY_STEPS.length) * 100);
+      $('spProgressFill').style.width = beatPct.toFixed(1) + '%';
+      $('autoPlayFill').style.width = totalPct.toFixed(1) + '%';
+      $('clipTimer').textContent = 'Beat ' + (state.storyIndex + 1) + ' / ' + STORY_STEPS.length;
 
-      if (t < 2.4) {
-        $('clipStepLabel').textContent = 'Step 1/5 · Spot Map (~1 km Privacy Lock)';
-      } else if (t >= 2.4 && step < 1) {
-        step = 1;
-        setPatrolView(true);
-        $('clipStepLabel').textContent = 'Step 2/5 · Verified Patrol Exact GPS Unlocked';
-      } else if (t >= 4.8 && step < 2) {
-        step = 2;
-        openReportSheet(true);
-        $('clipStepLabel').textContent = 'Step 3/5 · 3-Tap Emergency Dispatch Sheet';
-      } else if (t >= 7.2 && step < 3) {
-        step = 3;
-        closeAllSheets();
-        showToast('Nearest Sanctuary Alerted', 'Stranded / Injured · Dispatch Sent', 'Gulf Coast Barrier Sanctuary & 3 patrollers notified (Sim).', true);
-        setTab('Volunteer');
-        $('clipStepLabel').textContent = 'Step 4/5 · Volunteer Ops, ETA & Gear Pack';
-      } else if (t >= 10.2 && step < 4) {
-        step = 4;
-        setTab('Spot');
-        setRedLight(true);
-        $('clipStepLabel').textContent = 'Step 5/5 · True Red-Light Night Patrol Mode';
-      } else if (t >= 13.0 && step < 5) {
-        step = 5;
-        setRedLight(false);
-      } else if (t >= 14.0) {
-        stopAutoPlay();
+      if (elapsed >= BEAT_SECONDS) {
+        if (state.storyIndex < STORY_STEPS.length - 1) {
+          state.beatStartedAt = Date.now();
+          goToStory(state.storyIndex + 1, true);
+        } else {
+          stopAutoPlay();
+        }
       }
     }, 60);
   }
@@ -1371,9 +1578,9 @@
       $('emgTitle').textContent = state.selectedType + ' · Access #4';
       $('emgCountPill').textContent = '2';
       $('volBadge').textContent = '2';
-      showToast('Emergency Dispatched', state.selectedType + ' · Sanctuary Alerted', 'Exact GPS locked to Gulf Coast Barrier Sanctuary patrol.', true);
+      showToast('Local Sanctuary Alerted', state.selectedType + ' · Dispatch Sent', 'Exact GPS locked to assigned Gulf Coast Barrier Sanctuary volunteers.', true);
     } else {
-      showToast('Sighting Logged', state.selectedType + ' · Protected', 'Public map shows ~1 km zone. Sanctuary review queue updated.', false);
+      showToast('Sighting Logged', state.selectedType + ' · Database Synced', 'Public map shows ~1 km zone. Biologist & sanctuary log updated.', false);
     }
   });
 
@@ -1382,13 +1589,14 @@
   $('btnSpotTracks').addEventListener('click', openTracks);
   $('btnSheetTracks').addEventListener('click', openTracks);
   $('btnProfileTracks').addEventListener('click', openTracks);
+  $('ctrlTrackGuide').addEventListener('click', openTracks);
   $('btnCloseTracks').addEventListener('click', closeAllSheets);
   $('btnOpenQR').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); closeAllSheets(); $('qrSheet').classList.add('open'); });
   $('btnCloseQR').addEventListener('click', closeAllSheets);
   $('btnCloseToast').addEventListener('click', () => $('dispatchToast').classList.remove('show'));
 
   // Volunteer & Feed interactions
-  $('btnHotlineCall').addEventListener('click', () => showToast('Rescue Hotline', 'Calling Sanctuary Rescue Line', 'In the iOS app this dials the sanctuary hotline directly.', false));
+  $('btnHotlineCall').addEventListener('click', () => showToast('Backup Hotline', 'Sanctuary Rescue Line', 'Direct hotline remains 1-tap away alongside instant in-app dispatch.', false));
   $('btnHotlineWA').addEventListener('click', () => showToast('WhatsApp Patrol', 'Opening Sanctuary WhatsApp', 'Launches WhatsApp rescue chat with beach context.', false));
   $('btnRespondEmg').addEventListener('click', () => {
     state.onScene = !state.onScene;
@@ -1399,7 +1607,7 @@
   });
   $('btnShiftToggle').addEventListener('click', () => {
     const on = $('btnShiftToggle').classList.toggle('on');
-    $('shiftSub').textContent = on ? 'Checked in · Sector 4 Night Patrol' : 'Off shift · Tap to check in';
+    $('shiftSub').textContent = on ? 'Checked in · Sector 4 Patrol Shift' : 'Off shift · Tap to check in';
   });
   document.querySelectorAll('.gear-item').forEach(g => g.addEventListener('click', () => {
     const on = g.classList.toggle('checked');
@@ -1412,18 +1620,26 @@
     $('rsvpCount').textContent = state.rsvped ? '15 going' : '14 going';
   });
 
-  // Left companion triggers
-  $('ctrlGpsLock').addEventListener('click', () => {
+  // Guided Story Controls
+  document.querySelectorAll('[data-story]').forEach(btn => btn.addEventListener('click', () => {
     if (state.isPlaying) stopAutoPlay();
-    if (state.tab !== 'Spot') { setTab('Spot'); } else { setPatrolView(!state.patrolUnlocked); }
-  });
-  $('ctrlReport').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); openReportSheet(false); });
-  $('ctrlVolunteer').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); setTab('Volunteer'); });
+    goToStory(parseInt(btn.dataset.story, 10), true);
+  }));
+  document.querySelectorAll('.sp-dot').forEach(dot => dot.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    goToStory(parseInt(dot.dataset.dot, 10), true);
+  }));
+  $('spPrev').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); goToStory(state.storyIndex - 1, true); });
+  $('spNext').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); goToStory(state.storyIndex + 1, true); });
+  $('spClose').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); $('storyPopout').classList.add('hidden'); });
+  $('ctrlShowPopout').addEventListener('click', () => { $('storyPopout').classList.remove('hidden'); goToStory(state.storyIndex, true); });
   $('ctrlRedLight').addEventListener('click', () => { if (state.isPlaying) stopAutoPlay(); setRedLight(!state.redLight); });
-  $('btnAutoPlay').addEventListener('click', startAutoPlay);
+  $('btnAutoPlay').addEventListener('click', () => startAutoPlay(state.storyIndex));
 
+  // Start cleanly on Step 1 with readable pop-out blurb
+  goToStory(0, true);
   if (new URLSearchParams(window.location.search).get('autoplay') === '1') {
-    setTimeout(startAutoPlay, 450);
+    setTimeout(() => startAutoPlay(0), 450);
   }
 })();
 </script>
