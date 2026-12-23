@@ -462,3 +462,122 @@ footer {
   nav { margin-bottom: 28px; }
   .pill-row .btn { width: 100%; }
 }
+
+
+/* Visual Showcase & Interactive Demo Banner */
+.demo-showcase {
+  margin-top: 28px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+.demo-showcase a.showcase-link {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+.demo-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.38s ease, filter 0.35s ease;
+}
+.demo-showcase a.showcase-link:hover img {
+  transform: scale(1.015);
+}
+[data-theme="redlight"] .demo-showcase img,
+[data-theme="redlight"] .visual-card img,
+[data-theme="redlight"] .cinema-banner img {
+  filter: sepia(1) hue-rotate(-52deg) saturate(2.6) brightness(0.68);
+}
+.showcase-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(180deg, rgba(8, 22, 36, 0.94), rgba(6, 16, 28, 0.98));
+  border-top: 1px solid var(--border);
+}
+[data-theme="redlight"] .showcase-bar {
+  background: linear-gradient(180deg, rgba(22, 4, 4, 0.96), rgba(10, 1, 1, 0.98));
+}
+.showcase-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.showcase-meta strong { color: var(--text); font-size: 0.96rem; }
+.showcase-meta span { color: var(--secondary); font-size: 0.84rem; }
+
+/* 3-Column Visual Campaign Grid */
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+.visual-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.visual-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  background: #071525;
+}
+.visual-card.landscape img {
+  aspect-ratio: 4 / 5;
+  object-position: 72% center;
+}
+.visual-card-body {
+  padding: 16px 18px 18px;
+}
+.visual-card-body h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.visual-card-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--secondary);
+}
+
+/* Cinematic Banner above Sanctuary Partner Steps */
+.cinema-banner {
+  margin: 22px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  position: relative;
+  background: #06101c;
+}
+.cinema-banner img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+.cinema-caption {
+  padding: 12px 18px;
+  font-size: 0.86rem;
+  color: var(--lead);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}

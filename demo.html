@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turtle Spotter — Interactive App Demo</title>
+<meta name="description" content="Try Turtle Spotter right in your browser — explore 3-tap sighting alerts, ~1 km Nest-Safe GPS Lock, Red-Light Night Patrol mode, and offline sea turtle track ID.">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://turtlespotter.github.io/demo.html">
+<meta property="og:title" content="Turtle Spotter — Interactive App Demo">
+<meta property="og:description" content="Try 3-tap beach sighting dispatch, ~1 km Nest-Safe GPS Lock, and Red-Light Night Patrol Mode right in your browser.">
+<meta property="og:image" content="https://turtlespotter.github.io/assets/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turtle Spotter — Interactive App Demo">
+<meta name="twitter:description" content="From beach sighting to sanctuary dispatch in seconds — built for dark nesting beaches.">
+<meta name="twitter:image" content="https://turtlespotter.github.io/assets/og-hero.jpg">
+<style>
+  :root {
+    --stage-bg-1: #06101c;
+    --stage-bg-2: #0c2238;
+    --stage-accent: rgba(45, 196, 182, 0.16);
+    --stage-border: rgba(148, 197, 232, 0.16);
+    --stage-text: #f0f6fc;
+    --stage-muted: #93abc4;
+    --stage-pill-bg: rgba(13, 34, 56, 0.72);
+    --stage-btn-bg: rgba(255, 255, 255, 0.08);
+    --stage-btn-hover: rgba(255, 255, 255, 0.15);
+
+    /* Phone Theme: Daylight Mode */
+    --p-bg: #f4f8fb;
+    --p-surface: #ffffff;
+    --p-surface-alt: #eaf2f7;
+    --p-header: rgba(255, 255, 255, 0.9);
+    --p-text: #0a2239;
+    --p-text-secondary: #4a657d;
+    --p-text-muted: #728da5;
+    --p-border: rgba(10, 34, 57, 0.1);
+    --p-primary: #0b4f6c;
+    --p-primary-bright: #14919b;
+    --p-primary-text: #ffffff;
+    --p-accent-soft: rgba(20, 145, 155, 0.12);
+    --p-danger: #d93838;
+    --p-danger-soft: rgba(217, 56, 56, 0.11);
+    --p-warn: #d97706;
+    --p-warn-soft: rgba(217, 119, 6, 0.12);
+    --p-ok: #0d8a5a;
+    --p-ok-soft: rgba(13, 138, 90, 0.12);
+    --p-nav-bg: rgba(255, 255, 255, 0.94);
+    --p-shadow: 0 6px 18px rgba(10, 34, 57, 0.07);
+    --p-toast-bg: #082032;
+    --p-toast-text: #f3f9fc;
+    --p-toast-muted: #9bc0d6;
+    --p-bezel-glow: rgba(20, 145, 155, 0.25);
+
+    /* Map Colors: Daylight */
+    --m-deep: #0b4f6c;
+    --m-mid: #167996;
+    --m-shallow: #4cb5c3;
+    --m-foam: #e8f6f8;
+    --m-sand: #f0dfbe;
+    --m-sand-dark: #dfc598;
+    --m-dune: #d3b584;
+    --m-scrub: #4d8b55;
+    --m-scrub-dark: #35663b;
+    --m-grid: rgba(255, 255, 255, 0.12);
+  }
+
+  [data-theme="redlight"] {
+    --stage-bg-1: #070101;
+    --stage-bg-2: #1a0404;
+    --stage-accent: rgba(220, 48, 36, 0.15);
+    --stage-border: rgba(235, 76, 62, 0.22);
+    --stage-text: #f4a49c;
+    --stage-muted: #b05c56;
+    --stage-pill-bg: rgba(34, 6, 6, 0.85);
+    --stage-btn-bg: rgba(220, 50, 38, 0.14);
+    --stage-btn-hover: rgba(220, 50, 38, 0.25);
+
+    /* Phone Theme: True Sea-Turtle-Safe Red-Light Mode */
+    --p-bg: #050000;
+    --p-surface: #120202;
+    --p-surface-alt: #1b0404;
+    --p-header: rgba(10, 1, 1, 0.94);
+    --p-text: #e34234;
+    --p-text-secondary: #ba3328;
+    --p-text-muted: #82221a;
+    --p-border: rgba(227, 66, 52, 0.24);
+    --p-primary: #b8291d;
+    --p-primary-bright: #e03c31;
+    --p-primary-text: #120101;
+    --p-accent-soft: rgba(224, 60, 49, 0.16);
+    --p-danger: #ff453a;
+    --p-danger-soft: rgba(255, 69, 58, 0.18);
+    --p-warn: #cc3a28;
+    --p-warn-soft: rgba(204, 58, 40, 0.16);
+    --p-ok: #d64236;
+    --p-ok-soft: rgba(214, 66, 54, 0.14);
+    --p-nav-bg: rgba(9, 1, 1, 0.96);
+    --p-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    --p-toast-bg: #1e0303;
+    --p-toast-text: #f05a4d;
+    --p-toast-muted: #a63228;
+    --p-bezel-glow: rgba(214, 42, 32, 0.28);
+
+    /* Map Colors: Red-Light Safe */
+    --m-deep: #0b0101;
+    --m-mid: #160303;
+    --m-shallow: #240505;
+    --m-foam: #4c0f0f;
+    --m-sand: #1f0606;
+    --m-sand-dark: #150303;
+    --m-dune: #2a0707;
+    --m-scrub: #380b0b;
+    --m-scrub-dark: #250505;
+    --m-grid: rgba(227, 66, 52, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--stage-text);
+    background:
+      radial-gradient(circle at 20% 20%, var(--stage-accent), transparent 46%),
+      radial-gradient(circle at 82% 76%, var(--stage-accent), transparent 44%),
+      linear-gradient(150deg, var(--stage-bg-1) 0%, var(--stage-bg-2) 100%);
+    transition: background 0.55s ease, color 0.45s ease;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Minimal Top Header Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--stage-border);
+    background: rgba(5, 12, 22, 0.42);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  [data-theme="redlight"] .top-bar {
+    background: rgba(14, 2, 2, 0.72);
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--stage-text);
+    text-decoration: none;
+  }
+
+  .brand-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #14919b 0%, #0b4f6c 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 10px rgba(20, 145, 155, 0.35);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  [data-theme="redlight"] .brand-badge {
+    background: linear-gradient(135deg, #b8291d 0%, #520d09 100%);
+    box-shadow: 0 2px 10px rgba(214, 42, 32, 0.35);
+  }
+
+  .tagline-pill {
+    font-size: 11.5px;
+    color: var(--stage-muted);
+    background: var(--stage-pill-bg);
+    border: 1px solid var(--stage-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .bar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--stage-border);
+    background: var(--stage-btn-bg);
+    color: var(--stage-text);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .bar-btn:hover {
+    background: var(--stage-btn-hover);
+    transform: translateY(-1px);
+  }
+
+  .bar-btn-play {
+    background: linear-gradient(135deg, #14919b 0%, #0d698b 100%);
+    border-color: rgba(114, 232, 222, 0.35);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(20, 145, 155, 0.32);
+  }
+
+  .bar-btn-play:hover {
+    background: linear-gradient(135deg, #19a6b1 0%, #0f779c 100%);
+  }
+
+  .bar-btn-play.playing {
+    background: linear-gradient(135deg, #c9382b 0%, #8f1f16 100%);
+    border-color: rgba(255, 120, 110, 0.4);
+    box-shadow: 0 4px 14px rgba(201, 56, 43, 0.38);
+  }
+
+  [data-theme="redlight"] .bar-btn-play {
+    background: linear-gradient(135deg, #b8291d 0%, #7a140e 100%);
+    border-color: rgba(240, 90, 77, 0.38);
+    color: #ffdad6;
+    box-shadow: 0 4px 14px rgba(184, 41, 29, 0.35);
+  }
+
+  /* Auto-Play Thin Progress Strip */
+  .autoplay-bar {
+    height: 3px;
+    width: 100%;
+    background: transparent;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .autoplay-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2dc4b6, #e03c31, #38bdf8, #ff453a);
+    transition: width 0.08s linear;
+  }
+
+  /* Main Stage */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 28px 24px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Companion Control Column (Desktop left, stacks cleanly on mobile) */
+  .controls-col {
+    flex: 1;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .demo-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--stage-border);
+    background: var(--stage-pill-bg);
+    color: var(--stage-muted);
+  }
+
+  .demo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2dc4b6;
+    box-shadow: 0 0 8px #2dc4b6;
+    animation: pulseDot 2s infinite;
+  }
+
+  [data-theme="redlight"] .demo-dot {
+    background: #e03c31;
+    box-shadow: 0 0 8px #e03c31;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 3.8vw, 40px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--stage-text);
+  }
+
+  .hero-sub {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--stage-muted);
+  }
+
+  .feature-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .feature-card {
+    background: rgba(10, 26, 44, 0.56);
+    border: 1px solid var(--stage-border);
+    border-radius: 16px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    text-align: left;
+    color: inherit;
+    width: 100%;
+  }
+
+  [data-theme="redlight"] .feature-card {
+    background: rgba(24, 4, 4, 0.72);
+  }
+
+  .feature-card:hover {
+    border-color: rgba(103, 212, 204, 0.42);
+    transform: translateX(2px);
+  }
+
+  [data-theme="redlight"] .feature-card:hover {
+    border-color: rgba(227, 66, 52, 0.48);
+  }
+
+  .feature-card.active {
+    background: rgba(20, 145, 155, 0.16);
+    border-color: rgba(68, 208, 198, 0.55);
+  }
+
+  [data-theme="redlight"] .feature-card.active {
+    background: rgba(184, 41, 29, 0.2);
+    border-color: rgba(235, 76, 62, 0.58);
+  }
+
+  .fc-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .fc-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: #5eead4;
+  }
+
+  [data-theme="redlight"] .fc-icon {
+    background: rgba(227, 66, 52, 0.16);
+    color: #ef5346;
+  }
+
+  .fc-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .fc-desc {
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--stage-muted);
+  }
+
+  .fc-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--stage-text);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .fc-pill.red-on {
+    background: #c9382b;
+    color: #ffdfdc;
+  }
+
+  .fc-pill.lock-pub {
+    background: rgba(217, 119, 6, 0.22);
+    color: #fbbf24;
+  }
+
+  .fc-pill.lock-patrol {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+  }
+
+  [data-theme="redlight"] .fc-pill.lock-pub,
+  [data-theme="redlight"] .fc-pill.lock-patrol {
+    background: rgba(227, 66, 52, 0.22);
+    color: #f4a49c;
+  }
+
+  .clip-status {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--stage-border);
+    background: var(--stage-pill-bg);
+    color: var(--stage-text);
+  }
+
+  .clip-status.visible {
+    display: flex;
+  }
+
+  /* Realistic Phone Mockup */
+  .phone-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .phone-frame {
+    width: 342px;
+    height: 696px;
+    border-radius: 50px;
+    padding: 11px;
+    background: linear-gradient(145deg, #324152 0%, #161f29 50%, #2a3746 100%);
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.52),
+      0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+      0 0 60px var(--p-bezel-glow);
+    position: relative;
+    transition: box-shadow 0.5s ease, background 0.5s ease;
+  }
+
+  [data-theme="redlight"] .phone-frame {
+    background: linear-gradient(145deg, #2d1414 0%, #120606 50%, #230f0f 100%);
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(227, 66, 52, 0.22) inset,
+      0 0 65px var(--p-bezel-glow);
+  }
+
+  /* Side Hardware Buttons */
+  .hw-btn {
+    position: absolute;
+    background: #232f3d;
+    border-radius: 2px;
+  }
+  [data-theme="redlight"] .hw-btn {
+    background: #260d0d;
+  }
+  .hw-mute { left: -3px; top: 116px; width: 3px; height: 26px; }
+  .hw-vol1 { left: -3px; top: 162px; width: 3px; height: 48px; }
+  .hw-vol2 { left: -3px; top: 220px; width: 3px; height: 48px; }
+  .hw-pwr  { right: -3px; top: 178px; width: 3px; height: 74px; }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    background: var(--p-bg);
+    color: var(--p-text);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  /* iOS Status Bar + Dynamic Island */
+  .status-bar {
+    height: 44px;
+    padding: 12px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--p-header);
+    position: relative;
+    z-index: 20;
+    transition: background 0.4s ease;
+  }
+
+  .dynamic-island {
+    width: 96px;
+    height: 24px;
+    border-radius: 999px;
+    background: #04070a;
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 9px;
+    gap: 5px;
+  }
+
+  .di-cam {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2e4a70 0%, #0d1624 65%);
+  }
+
+  .di-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #14919b;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .di-dot.active {
+    opacity: 1;
+    background: #ef4444;
+    box-shadow: 0 0 6px #ef4444;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* In-App Header */
+  .app-header {
+    padding: 8px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--p-header);
+    border-bottom: 1px solid var(--p-border);
+    z-index: 15;
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+
+  .ah-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .ah-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .ah-sub {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--p-text-muted);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* In-Phone Red-Light Quick Toggle */
+  .redlight-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface-alt);
+    color: var(--p-text);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  [data-theme="redlight"] .redlight-toggle-btn {
+    background: rgba(224, 60, 49, 0.22);
+    border-color: rgba(224, 60, 49, 0.55);
+    color: #f05a4d;
+  }
+
+  /* Simulated Data Ribbon inside phone */
+  .sim-ribbon {
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    background: var(--p-surface-alt);
+    color: var(--p-text-secondary);
+    border-bottom: 1px solid var(--p-border);
+  }
+
+  /* Scrollable Screen Body */
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 14px 16px;
+    position: relative;
+    scrollbar-width: none;
+  }
+  .screen-body::-webkit-scrollbar { display: none; }
+
+  .tab-pane {
+    display: none;
+    animation: fadeSlide 0.24s ease;
+  }
+  .tab-pane.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FEATURE 1: Report Sighting / Emergency */
+  .spotted-hero {
+    margin-bottom: 12px;
+  }
+
+  .spotted-hero h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+  }
+
+  .spotted-hero p {
+    font-size: 12px;
+    color: var(--p-text-secondary);
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--p-surface-alt);
+    padding: 3px;
+    border-radius: 12px;
+    border: 1px solid var(--p-border);
+    margin-bottom: 12px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--p-text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+
+  .seg-btn.active {
+    background: var(--p-surface);
+    color: var(--p-primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .seg-btn.emergency.active {
+    background: var(--p-danger);
+    color: #ffffff;
+  }
+
+  [data-theme="redlight"] .seg-btn.active {
+    background: #2b0808;
+    color: #f05a4d;
+  }
+
+  [data-theme="redlight"] .seg-btn.emergency.active {
+    background: #b8291d;
+    color: #ffe3e0;
+  }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .type-card {
+    background: var(--p-surface);
+    border: 1.5px solid var(--p-border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--p-shadow);
+    transition: all 0.18s ease;
+    color: var(--p-text);
+  }
+
+  .type-card:hover {
+    transform: translateY(-1px);
+  }
+
+  .type-card.selected {
+    border-color: var(--p-primary-bright);
+    background: var(--p-accent-soft);
+  }
+
+  .type-card.selected.is-emergency {
+    border-color: var(--p-danger);
+    background: var(--p-danger-soft);
+  }
+
+  .tc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: var(--p-surface-alt);
+    color: var(--p-primary-bright);
+    margin-bottom: 8px;
+  }
+
+  .type-card.is-emergency .tc-icon {
+    color: var(--p-danger);
+  }
+
+  .tc-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+
+  .tc-meta {
+    font-size: 10.5px;
+    color: var(--p-text-muted);
+  }
+
+  .loc-box {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 12px;
+    padding: 10px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .loc-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .loc-title {
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .loc-sub {
+    font-size: 10px;
+    color: var(--p-text-muted);
+  }
+
+  .lock-chip {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--p-warn-soft);
+    color: var(--p-warn);
+    white-space: nowrap;
+  }
+
+  .cta-submit {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--p-primary-text);
+    background: linear-gradient(135deg, var(--p-primary-bright) 0%, var(--p-primary) 100%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 8px 20px rgba(11, 79, 108, 0.28);
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+  }
+
+  .cta-submit:active { transform: scale(0.98); }
+
+  .cta-submit.emergency-mode {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(217, 56, 56, 0.32);
+  }
+
+  [data-theme="redlight"] .cta-submit.emergency-mode {
+    background: linear-gradient(135deg, #b8291d 0%, #6e100a 100%);
+    color: #ffe3e0;
+  }
+
+  .quick-guide {
+    margin-top: 12px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 10.5px;
+    color: var(--p-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* FEATURE 3: Coastal Map & Nest-Safe GPS Lock */
+  .map-toggle-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .gps-btn {
+    border: 1.5px solid var(--p-border);
+    background: var(--p-surface);
+    color: var(--p-text-secondary);
+    border-radius: 11px;
+    padding: 7px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+
+  .gps-btn.active-public {
+    border-color: var(--p-warn);
+    background: var(--p-warn-soft);
+    color: var(--p-warn);
+  }
+
+  .gps-btn.active-patrol {
+    border-color: var(--p-ok);
+    background: var(--p-ok-soft);
+    color: var(--p-ok);
+  }
+
+  .map-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--p-border);
+    position: relative;
+    background: var(--m-deep);
+    box-shadow: var(--p-shadow);
+    margin-bottom: 10px;
+  }
+
+  .map-svg {
+    width: 100%;
+    height: 300px;
+    display: block;
+  }
+
+  .map-overlay-badge {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    right: 9px;
+    background: rgba(6, 20, 34, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f0f9ff;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  [data-theme="redlight"] .map-overlay-badge {
+    background: rgba(24, 3, 3, 0.9);
+    color: #f48b82;
+    border-color: rgba(227, 66, 52, 0.35);
+  }
+
+  .map-info-drawer {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    box-shadow: var(--p-shadow);
+  }
+
+  .mid-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .mid-title {
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .mid-status {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--p-warn-soft);
+    color: var(--p-warn);
+  }
+
+  .mid-status.verified {
+    background: var(--p-ok-soft);
+    color: var(--p-ok);
+  }
+
+  .mid-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .mid-stat {
+    background: var(--p-surface-alt);
+    border-radius: 9px;
+    padding: 7px 8px;
+  }
+
+  .mid-stat-lbl {
+    font-size: 9.5px;
+    color: var(--p-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .mid-stat-val {
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* Animated SVG elements inside map */
+  .eta-ring-pulse {
+    transform-origin: 186px 158px;
+    animation: ringPulse 2.4s ease-out infinite;
+  }
+
+  @keyframes ringPulse {
+    0% { transform: scale(0.75); opacity: 0.9; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+
+  /* Alerts & Gear Bag Tab */
+  .alert-hero-card {
+    background: var(--p-toast-bg);
+    color: var(--p-toast-text);
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  [data-theme="redlight"] .alert-hero-card {
+    border-color: rgba(227, 66, 52, 0.35);
+  }
+
+  .ahc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+
+  .live-pill {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+  }
+
+  .eta-big {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gear-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .gear-item {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 8px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .gear-item.checked {
+    background: var(--p-ok-soft);
+    border-color: var(--p-ok);
+  }
+
+  .gear-check {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid var(--p-text-muted);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 9px;
+  }
+
+  .gear-item.checked .gear-check {
+    background: var(--p-ok);
+    border-color: var(--p-ok);
+    color: #fff;
+  }
+
+  [data-theme="redlight"] .gear-item.checked .gear-check {
+    color: #120101;
+  }
+
+  /* Patrol Tab */
+  .patrol-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: var(--p-shadow);
+  }
+
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .toggle-switch {
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--p-surface-alt);
+    border: 1.5px solid var(--p-border);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.25s ease;
+  }
+
+  .toggle-switch.on {
+    background: #c9382b;
+    border-color: #f05a4d;
+  }
+
+  .toggle-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.25s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  }
+
+  .toggle-switch.on .toggle-knob {
+    transform: translateX(20px);
+    background: #ffd4cf;
+  }
+
+  /* In-Phone Nearest Sanctuary & Volunteer Alert Toast/Card */
+  .response-overlay {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 72px;
+    background: var(--p-toast-bg);
+    color: var(--p-toast-text);
+    border-radius: 18px;
+    padding: 13px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transform: translateY(130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    z-index: 30;
+  }
+
+  [data-theme="redlight"] .response-overlay {
+    border-color: rgba(227, 66, 52, 0.48);
+  }
+
+  .response-overlay.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ro-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .ro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.24);
+    color: #fca5a5;
+  }
+
+  [data-theme="redlight"] .ro-badge {
+    background: rgba(224, 60, 49, 0.28);
+    color: #ff8c82;
+  }
+
+  .ro-close {
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: inherit;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .ro-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .ro-sub {
+    font-size: 11px;
+    color: var(--p-toast-muted);
+    margin-bottom: 8px;
+  }
+
+  .ro-eta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+  }
+
+  .ro-eta-lbl {
+    font-size: 10px;
+    color: var(--p-toast-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .ro-eta-time {
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #5eead4;
+  }
+
+  [data-theme="redlight"] .ro-eta-time {
+    color: #ff6b5f;
+  }
+
+  .ro-gear-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+
+  .ro-chip {
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--p-toast-text);
+  }
+
+  .ro-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .ro-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--p-toast-text);
+  }
+
+  .ro-btn.primary {
+    background: #14919b;
+    color: #ffffff;
+  }
+
+  [data-theme="redlight"] .ro-btn.primary {
+    background: #b8291d;
+    color: #ffe3e0;
+  }
+
+  /* Bottom 4-Tab Bar */
+  .tab-bar {
+    height: 64px;
+    background: var(--p-nav-bg);
+    border-top: 1px solid var(--p-border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 8px 16px;
+    z-index: 25;
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--p-text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.18s ease;
+  }
+
+  .tab-btn.active {
+    color: var(--p-primary-bright);
+    font-weight: 700;
+  }
+
+  .tab-dot {
+    position: absolute;
+    top: 1px;
+    right: 22px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--p-danger);
+    display: none;
+  }
+  .tab-dot.show { display: block; }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 112px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--p-text);
+    opacity: 0.25;
+    z-index: 35;
+    pointer-events: none;
+  }
+
+  /* Minimal Footer */
+  .footer-bar {
+    padding: 12px 24px;
+    border-top: 1px solid var(--stage-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--stage-muted);
+    background: rgba(5, 12, 22, 0.36);
+  }
+
+  [data-theme="redlight"] .footer-bar {
+    background: rgba(14, 2, 2, 0.65);
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--stage-text);
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0.88;
+    transition: opacity 0.2s ease;
+  }
+
+  .footer-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  /* Responsive Layout */
+  @media (max-width: 860px) {
+    .stage {
+      flex-direction: column-reverse;
+      gap: 24px;
+      padding: 20px 14px 28px;
+    }
+    .controls-col {
+      max-width: 440px;
+      width: 100%;
+    }
+    .hero-title {
+      font-size: 26px;
+    }
+    .top-bar {
+      padding: 10px 14px;
+    }
+    .footer-bar {
+      padding: 12px 14px;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .phone-frame {
+      width: 320px;
+      height: 672px;
+      border-radius: 44px;
+      padding: 9px;
+    }
+    .phone-screen {
+      border-radius: 36px;
+    }
+  }
+
+  /* Track Guide Modal inside iPhone (Build 8 parity) */
+  .track-guide-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface);
+    color: var(--p-primary-bright);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .track-guide-btn:hover { background: var(--p-accent-soft); }
+  .spotted-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .track-modal {
+    position: absolute;
+    inset: 0;
+    background: var(--p-bg);
+    z-index: 35;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(102%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .track-modal.open { transform: translateY(0); }
+  .tm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--p-border);
+    background: var(--p-header);
+  }
+  .tm-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .species-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 12px;
+    padding: 10px 11px;
+  }
+  .sp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .sp-name { font-size: 12px; font-weight: 800; color: var(--p-text); }
+  .sp-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--p-accent-soft);
+    color: var(--p-primary-bright);
+  }
+  .sp-desc { font-size: 10.5px; color: var(--p-text-secondary); line-height: 1.38; }
+  .hotline-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .hotline-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface);
+    color: var(--p-text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .hotline-pill:hover { border-color: var(--p-primary-bright); background: var(--p-accent-soft); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Minimal Top Header Bar -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <a class="brand-logo" href="./">
+        <span class="brand-badge" aria-hidden="true">
+          <!-- Crisp Inline SVG Sea Turtle Mark -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12.5" rx="4.8" ry="6"/>
+            <path d="M12 4.5a1.8 1.8 0 0 1 1.6 2.1M12 4.5a1.8 1.8 0 0 0-1.6 2.1"/>
+            <path d="M7.5 10.2C5.2 9.4 3.5 10.6 3 12.2c1.8-.3 3.2.2 4.4 1"/>
+            <path d="M16.5 10.2c2.3-.8 4 .4 4.5 2-1.8-.3-3.2.2-4.4 1"/>
+            <path d="M8.8 17.2l-1.3 2.5M15.2 17.2l1.3 2.5"/>
+          </svg>
+        </span>
+        <span>Turtle Spotter</span>
+      </a>
+      <span class="tagline-pill">Free for Verified Sanctuaries · iOS TestFlight Beta</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="btnAutoPlay" class="bar-btn bar-btn-play" aria-label="Auto-Play 14s Clip">
+        <svg id="autoPlayIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6,4 20,12 6,20"/>
+        </svg>
+        <span id="autoPlayLabel">Auto-Play 14s Clip</span>
+      </button>
+      <a class="bar-btn" href="./">&larr; Website</a>
+      <a class="bar-btn" href="./#sanctuaries">For Sanctuaries</a>
+      <a class="bar-btn" href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener noreferrer">iOS TestFlight</a>
+    </div>
+  </header>
+
+  <div class="autoplay-bar" aria-hidden="true">
+    <div id="autoPlayFill" class="autoplay-fill"></div>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Left / Companion Feature Controls -->
+    <section class="controls-col" aria-label="Interactive demo controls">
+      <div class="demo-kicker">
+        <span class="demo-dot"></span>
+        <span>Interactive Demo · Simulated Coordinates</span>
+      </div>
+
+      <h1 class="hero-title">From beach sighting to sanctuary dispatch in seconds.</h1>
+      <p class="hero-sub">Tap directly inside the phone mockup or use the quick triggers below. Press <strong>Auto-Play 14s Clip</strong> anytime for a hands-free walkthrough.</p>
+
+      <div id="clipStatus" class="clip-status">
+        <span id="clipStepLabel">Step 1/5 · Daylight Reporting</span>
+        <span id="clipTimer">0.0s / 14.0s</span>
+      </div>
+
+      <div class="feature-deck">
+        <button type="button" class="feature-card active" id="ctrlReport">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <div class="fc-title">1. Sighting &amp; Emergency Flow</div>
+              <div class="fc-desc">Fast report alerts the nearest verified sanctuary &amp; its volunteers with ETA &amp; packed gear bag.</div>
+            </div>
+          </div>
+          <span class="fc-pill" id="pillReport">Open</span>
+        </button>
+
+        <button type="button" class="feature-card" id="ctrlRedLight">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="fc-title">2. Red-Light Night Patrol Mode</div>
+              <div class="fc-desc">Instant turtle-safe deep red/black low-glare dimming for dark nesting beaches.</div>
+            </div>
+          </div>
+          <span class="fc-pill" id="pillRedLight">Daylight</span>
+        </button>
+
+        <button type="button" class="feature-card" id="ctrlGpsLock">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="fc-title">3. Nest-Safe GPS Lock</div>
+              <div class="fc-desc">Switch between obscured ~1 km public zone and exact verified patrol coordinates.</div>
+            </div>
+          </div>
+          <span class="fc-pill lock-pub" id="pillGpsLock">Public</span>
+        </button>
+        <button type="button" class="feature-card" id="ctrlTrackGuide">
+          <div class="fc-left">
+            <div class="fc-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="fc-title">4. Offline Track &amp; Species Guide</div>
+              <div class="fc-desc">Identify Gulf Coast Loggerhead, Green, Kemp's Ridley &amp; Leatherback crawl tracks with zero signal.</div>
+            </div>
+          </div>
+          <span class="fc-pill" id="pillTrackGuide">Offline</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Realistic iPhone Mockup -->
+    <div class="phone-wrap">
+      <div class="phone-frame" role="region" aria-label="Turtle Spotter mobile app simulator">
+        <div class="hw-btn hw-mute"></div>
+        <div class="hw-btn hw-vol1"></div>
+        <div class="hw-btn hw-vol2"></div>
+        <div class="hw-btn hw-pwr"></div>
+
+        <div class="phone-screen">
+          <!-- Status Bar -->
+          <div class="status-bar">
+            <span id="statusTime">20:26</span>
+            <div class="dynamic-island">
+              <div class="di-dot" id="diDot"></div>
+              <div class="di-cam"></div>
+            </div>
+            <div class="status-icons" aria-hidden="true">
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                <rect x="0" y="6" width="2.2" height="4" rx="0.6"/>
+                <rect x="3.4" y="4" width="2.2" height="6" rx="0.6"/>
+                <rect x="6.8" y="2" width="2.2" height="8" rx="0.6"/>
+                <rect x="10.2" y="0" width="2.2" height="10" rx="0.6"/>
+              </svg>
+              <svg width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2">
+                <rect x="0.8" y="1" width="16" height="8" rx="2"/>
+                <rect x="2.6" y="2.6" width="11" height="4.8" rx="0.9" fill="currentColor" stroke="none"/>
+                <path d="M18 3.5v3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- In-App Header -->
+          <div class="app-header">
+            <div class="ah-brand">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--p-primary-bright);">
+                <ellipse cx="12" cy="12.5" rx="4.8" ry="6"/>
+                <path d="M12 4.5a1.8 1.8 0 0 1 1.6 2.1M12 4.5a1.8 1.8 0 0 0-1.6 2.1"/>
+                <path d="M7.5 10.2C5.2 9.4 3.5 10.6 3 12.2c1.8-.3 3.2.2 4.4 1"/>
+                <path d="M16.5 10.2c2.3-.8 4 .4 4.5 2-1.8-.3-3.2.2-4.4 1"/>
+                <path d="M8.8 17.2l-1.3 2.5M15.2 17.2l1.3 2.5"/>
+              </svg>
+              <div>
+                <div class="ah-title">Turtle Spotter</div>
+                <div class="ah-sub" id="modeSubtitle">Daylight · Sector 4</div>
+              </div>
+            </div>
+
+            <button type="button" id="inPhoneRedBtn" class="redlight-toggle-btn" aria-label="Toggle Red-Light Night Patrol Mode">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              </svg>
+              <span id="inPhoneRedLabel">Red-Light</span>
+            </button>
+          </div>
+
+          <div class="sim-ribbon">Interactive Demo — Simulated Coordinates</div>
+
+          <!-- Screen Content -->
+          <div class="screen-body">
+            <!-- TAB 1: REPORT (Fast Flow) -->
+            <div class="tab-pane active" id="paneReport">
+              <div class="spotted-hero">
+                <div class="spotted-head-row">
+                  <div>
+                    <h2>Spotted a Turtle?</h2>
+                    <p>Report in seconds so local patrol stays ready.</p>
+                  </div>
+                  <button type="button" class="track-guide-btn" id="btnOpenTracks">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span>Track Guide</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="segmented" role="tablist" aria-label="Report urgency">
+                <button type="button" class="seg-btn active" id="segSighting">
+                  <span>Report Sighting</span>
+                </button>
+                <button type="button" class="seg-btn emergency" id="segEmergency">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/>
+                  </svg>
+                  <span>Emergency</span>
+                </button>
+              </div>
+
+              <div class="type-grid" id="typeGrid">
+                <button type="button" class="type-card" data-type="Live Turtle">
+                  <div class="tc-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="12.5" rx="4.6" ry="5.8"/>
+                      <path d="M12 4.5a1.6 1.6 0 0 1 1.4 2M12 4.5a1.6 1.6 0 0 0-1.4 2"/>
+                      <path d="M7.6 10.5c-2.2-.7-3.7.4-4.2 1.8M16.4 10.5c2.2-.7 3.7.4 4.2 1.8"/>
+                    </svg>
+                  </div>
+                  <div class="tc-label">Live Turtle</div>
+                  <div class="tc-meta">On beach or surf</div>
+                </button>
+
+                <button type="button" class="type-card selected" data-type="Nest / Hatchlings">
+                  <div class="tc-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="13" r="3"/>
+                      <circle cx="15" cy="14" r="3"/>
+                      <circle cx="12" cy="9" r="2.6"/>
+                      <path d="M4 18c2.2 1.5 5 2 8 2s5.8-.5 8-2"/>
+                    </svg>
+                  </div>
+                  <div class="tc-label">Nest / Hatchlings</div>
+                  <div class="tc-meta">Eggs or emerging</div>
+                </button>
+
+                <button type="button" class="type-card" data-type="Crawl Tracks">
+                  <div class="tc-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 20l2-3M17 20l-2-3M8 14l2-3M16 14l-2-3M9 8l2-3M15 8l-2-3"/>
+                    </svg>
+                  </div>
+                  <div class="tc-label">Crawl Tracks</div>
+                  <div class="tc-meta">Fresh sand trail</div>
+                </button>
+
+                <button type="button" class="type-card is-emergency" data-type="Stranded / Injured">
+                  <div class="tc-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2L2 20h20L12 2z"/>
+                      <line x1="12" y1="9" x2="12" y2="13"/>
+                      <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                  </div>
+                  <div class="tc-label">Stranded / Injured</div>
+                  <div class="tc-meta">Immediate dispatch</div>
+                </button>
+              </div>
+
+              <div class="loc-box">
+                <div class="loc-info">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--p-primary-bright); flex-shrink:0;">
+                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <div>
+                    <div class="loc-title">Sector 4 Dune Access</div>
+                    <div class="loc-sub" id="reportCoordsLabel">GPS auto-obscured for public view</div>
+                  </div>
+                </div>
+                <span class="lock-chip" id="reportLockChip">~1 km Safe</span>
+              </div>
+
+              <button type="button" class="cta-submit" id="btnSubmitReport">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 2L11 13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                <span id="submitBtnText">Send Sighting Alert</span>
+              </button>
+
+              <div class="quick-guide">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color: var(--p-primary-bright);">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                <span>Keep lights off, stay 30 ft back, and never block a turtle's path to the surf.</span>
+              </div>
+            </div>
+
+            <!-- TAB 2: MAP (Nest-Safe GPS Lock) -->
+            <div class="tab-pane" id="paneMap">
+              <div class="map-toggle-row">
+                <button type="button" class="gps-btn active-public" id="btnViewPublic">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Public View</span>
+                </button>
+                <button type="button" class="gps-btn" id="btnViewPatrol">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                  <span>Verified Patrol</span>
+                </button>
+              </div>
+
+              <div class="map-card">
+                <svg class="map-svg" viewBox="0 0 314 300" xmlns="http://www.w3.org/2000/svg" aria-label="Simulated coastal shoreline map">
+                  <!-- Ocean Bathymetry Layers -->
+                  <rect x="0" y="0" width="314" height="300" fill="var(--m-deep)"/>
+                  <path d="M0,0 L125,0 C118,65 138,118 112,175 C94,216 116,260 100,300 L0,300 Z" fill="var(--m-mid)"/>
+                  <path d="M0,0 L160,0 C150,70 170,122 146,178 C126,222 148,262 132,300 L0,300 Z" fill="var(--m-shallow)"/>
+                  <!-- Foam / Surf Edge -->
+                  <path d="M158,0 C148,70 168,122 144,178 C124,222 146,262 130,300 L172,300 C186,262 164,222 182,178 C202,122 184,70 194,0 Z" fill="var(--m-foam)" opacity="0.65"/>
+                  <!-- Sandy Beach & Dune Contours -->
+                  <path d="M168,0 C158,70 178,122 154,178 C134,222 156,262 140,300 L314,300 L314,0 Z" fill="var(--m-sand)"/>
+                  <path d="M214,0 C206,72 224,126 208,184 C194,228 212,265 202,300 L314,300 L314,0 Z" fill="var(--m-sand-dark)"/>
+                  <path d="M244,0 C236,75 256,132 242,190 C228,232 248,268 238,300 L314,300 L314,0 Z" fill="var(--m-dune)"/>
+
+                  <!-- Subtle Nautical Grid -->
+                  <g stroke="var(--m-grid)" stroke-width="0.8" stroke-dasharray="3 4">
+                    <line x1="0" y1="75" x2="314" y2="75"/>
+                    <line x1="0" y1="150" x2="314" y2="150"/>
+                    <line x1="0" y1="225" x2="314" y2="225"/>
+                    <line x1="80" y1="0" x2="80" y2="300"/>
+                    <line x1="160" y1="0" x2="160" y2="300"/>
+                    <line x1="240" y1="0" x2="240" y2="300"/>
+                  </g>
+
+                  <!-- Wave Lines -->
+                  <g fill="none" stroke="var(--m-foam)" stroke-width="1.3" stroke-linecap="round" opacity="0.45">
+                    <path d="M28,88 Q44,82 60,88"/>
+                    <path d="M52,188 Q70,181 88,188"/>
+                    <path d="M20,248 Q38,242 56,248"/>
+                  </g>
+
+                  <!-- Coastal Dune Scrub Tufts -->
+                  <g fill="var(--m-scrub)">
+                    <circle cx="268" cy="48" r="10"/>
+                    <circle cx="282" cy="56" r="8"/>
+                    <circle cx="274" cy="116" r="11"/>
+                    <circle cx="294" cy="128" r="9"/>
+                    <circle cx="266" cy="210" r="12"/>
+                    <circle cx="288" cy="222" r="9"/>
+                    <circle cx="278" cy="274" r="10"/>
+                  </g>
+                  <g fill="var(--m-scrub-dark)" opacity="0.55">
+                    <circle cx="271" cy="51" r="6"/>
+                    <circle cx="277" cy="119" r="7"/>
+                    <circle cx="269" cy="213" r="8"/>
+                  </g>
+
+                  <!-- Patrol Walk Line (visible in Verified View) -->
+                  <path id="svgPatrolRoute" d="M200,264 C194,234 176,204 186,158" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 4" opacity="0"/>
+
+                  <!-- PUBLIC VIEW: Fuzzy ~1 km Privacy Zone -->
+                  <g id="svgPublicZone">
+                    <circle cx="186" cy="158" r="62" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+                    <circle cx="186" cy="158" r="38" fill="#f59e0b" fill-opacity="0.12"/>
+                    <g transform="translate(186,158)">
+                      <rect x="-34" y="-12" width="68" height="24" rx="12" fill="rgba(10, 26, 44, 0.88)" stroke="#f59e0b" stroke-width="1.2"/>
+                      <text x="0" y="3.5" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">~1 km Zone</text>
+                    </g>
+                  </g>
+
+                  <!-- VERIFIED PATROL VIEW: Exact Nest Pin & Responder ETA Ring -->
+                  <g id="svgPatrolPins" opacity="0" style="transition: opacity 0.35s ease;">
+                    <circle class="eta-ring-pulse" cx="186" cy="158" r="22" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                    <circle cx="186" cy="158" r="30" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <!-- Exact Nest Pin -->
+                    <circle cx="186" cy="158" r="10" fill="#10b981" stroke="#ffffff" stroke-width="2.5"/>
+                    <circle cx="186" cy="158" r="3.5" fill="#06281e"/>
+                    <!-- Coordinate Callout -->
+                    <g transform="translate(116,120)">
+                      <rect x="0" y="0" width="128" height="23" rx="7" fill="rgba(6, 20, 34, 0.9)" stroke="#10b981" stroke-width="1"/>
+                      <text x="64" y="14.5" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">Nest #14 · Exact Locked</text>
+                    </g>
+                    <!-- Nearest Responder Pin -->
+                    <circle cx="200" cy="264" r="8" fill="#0ea5e9" stroke="#ffffff" stroke-width="2"/>
+                    <g transform="translate(144,242)">
+                      <rect x="0" y="0" width="46" height="17" rx="5" fill="rgba(6, 20, 34, 0.88)"/>
+                      <text x="23" y="11.5" text-anchor="middle" fill="#bae6fd" font-size="8.5" font-weight="700">Patrol</text>
+                    </g>
+                  </g>
+
+                  <!-- Compass Rose -->
+                  <g transform="translate(26,38)">
+                    <circle cx="0" cy="0" r="12" fill="rgba(6,20,34,0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                    <text x="0" y="3.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">N</text>
+                  </g>
+                  <!-- Scale Bar -->
+                  <g transform="translate(14,282)">
+                    <line x1="0" y1="0" x2="54" y2="0" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                    <line x1="0" y1="-3" x2="0" y2="3" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+                    <line x1="54" y1="-3" x2="54" y2="3" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+                    <text x="27" y="-5" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="8" font-weight="600">0.5 km</text>
+                  </g>
+                </svg>
+
+                <div class="map-overlay-badge" id="mapOverlayBadge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span id="mapBadgeText">Exact GPS Locked · Unverified Reports Hidden</span>
+                </div>
+              </div>
+
+              <div class="map-info-drawer">
+                <div class="mid-row">
+                  <span class="mid-title" id="drawerTitle">Protected Nest Zone</span>
+                  <span class="mid-status" id="drawerStatus">Public View</span>
+                </div>
+                <p style="font-size:11px; color:var(--p-text-secondary);" id="drawerDesc">
+                  Public users see only a fuzzy ~1 km radius to protect active sea turtle nests from disturbance.
+                </p>
+                <div class="mid-grid">
+                  <div class="mid-stat">
+                    <div class="mid-stat-lbl">Coordinates (Sim)</div>
+                    <div class="mid-stat-val" id="drawerCoords">27.3° N, 82.6° W (±1 km)</div>
+                  </div>
+                  <div class="mid-stat">
+                    <div class="mid-stat-lbl">Patrol Status</div>
+                    <div class="mid-stat-val" id="drawerShift">Hidden · Auth Req.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: ALERTS & GEAR BAG -->
+            <div class="tab-pane" id="paneAlerts">
+              <div class="alert-hero-card">
+                <div class="ahc-top">
+                  <span class="live-pill" id="alertTabPill">Standby</span>
+                  <span class="eta-big" id="alertTabEta">--:--</span>
+                </div>
+                <div style="font-size:13.5px; font-weight:800; margin-bottom:2px;" id="alertTabTitle">Nearest Sanctuary &amp; Volunteers</div>
+                <div style="font-size:11px; color:var(--p-toast-muted);" id="alertTabSub">Submit a report from the Report tab to simulate a live sanctuary dispatch.</div>
+              </div>
+
+              <div class="hotline-row">
+                <button type="button" class="hotline-pill" id="btnSimCall">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>Call Hotline</span>
+                </button>
+                <button type="button" class="hotline-pill" id="btnSimWhatsApp">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>WhatsApp Patrol</span>
+                </button>
+              </div>
+              <div style="font-size:12px; font-weight:800; margin-bottom:4px;">Packed Emergency Gear Bag</div>
+              <div style="font-size:10.5px; color:var(--p-text-secondary); margin-bottom:8px;">Shared with sanctuary leads during response</div>
+
+              <div class="gear-grid" id="gearGrid">
+                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Red Torch</span></button>
+                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Marker Stakes</span></button>
+                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Measuring Tape</span></button>
+                <button type="button" class="gear-item checked"><span class="gear-check">✓</span><span>Damp Towel</span></button>
+                <button type="button" class="gear-item"><span class="gear-check"></span><span>Mesh Gloves</span></button>
+                <button type="button" class="gear-item"><span class="gear-check"></span><span>Tagging Kit</span></button>
+              </div>
+            </div>
+
+            <!-- TAB 4: PATROL SETTINGS -->
+            <div class="tab-pane" id="panePatrol">
+              <div class="patrol-card">
+                <div class="switch-row">
+                  <div>
+                    <div style="font-size:13px; font-weight:800;">Red-Light Night Patrol</div>
+                    <div style="font-size:11px; color:var(--p-text-secondary); margin-top:2px;">Sea-turtle-safe crimson dimming for dark nesting beaches.</div>
+                  </div>
+                  <button type="button" class="toggle-switch" id="patrolRedSwitch" aria-label="Toggle Red-Light Mode">
+                    <span class="toggle-knob"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="patrol-card">
+                <div style="font-size:12.5px; font-weight:800; margin-bottom:6px;">Active Shift · Local Sanctuary</div>
+                <div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0; border-bottom:1px solid var(--p-border);">
+                  <span style="color:var(--p-text-secondary);">Zone</span>
+                  <strong>Sector 4 Dune (Sim)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0; border-bottom:1px solid var(--p-border);">
+                  <span style="color:var(--p-text-secondary);">Dispatch Target</span>
+                  <strong>Nearest Sanctuary</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0;">
+                  <span style="color:var(--p-text-secondary);">Access Model</span>
+                  <strong>Sanctuary-Owned</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- In-Phone Nearest Sanctuary & Volunteer Alert Toast/Card -->
+          <div class="response-overlay" id="responseOverlay" role="status" aria-live="polite">
+            <div class="ro-header">
+              <span class="ro-badge">● Nearest Sanctuary &amp; Volunteer Alert</span>
+              <button type="button" class="ro-close" id="btnCloseToast" aria-label="Close alert">×</button>
+            </div>
+            <div class="ro-title" id="toastTitle">Stranded / Injured · Dispatch Sent</div>
+            <div class="ro-sub" id="toastSub">Gulf Coast Barrier Sanctuary · Elena M. en route (Simulated)</div>
+            <div class="ro-eta-row">
+              <div>
+                <div class="ro-eta-lbl">Responder ETA</div>
+                <div style="font-size:10px; color:var(--p-toast-muted);">0.8 mi · Sector 4</div>
+              </div>
+              <div class="ro-eta-time" id="toastEta">06:42</div>
+            </div>
+            <div class="ro-gear-chips">
+              <span class="ro-chip">✓ Red Torch</span>
+              <span class="ro-chip">✓ Marker Stakes</span>
+              <span class="ro-chip">✓ Damp Towel</span>
+              <span class="ro-chip">✓ Measuring Tape</span>
+            </div>
+            <div class="ro-actions">
+              <button type="button" class="ro-btn" id="btnToastDismiss">Dismiss</button>
+              <button type="button" class="ro-btn primary" id="btnToastMap">View on Map</button>
+            </div>
+          </div>
+
+          <!-- Offline Species & Track Field Guide Overlay -->
+          <div class="track-modal" id="trackModal" role="dialog" aria-label="Offline Species and Track Guide">
+            <div class="tm-head">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--p-text);">Species &amp; Track Guide</div>
+                <div style="font-size:10px; color:var(--p-text-secondary);">100% Offline · Gulf Coast Nesting ID</div>
+              </div>
+              <button type="button" class="track-guide-btn" id="btnCloseTracks">Done</button>
+            </div>
+            <div class="tm-body">
+              <div class="species-card">
+                <div class="sp-top"><span class="sp-name">Loggerhead (Caretta caretta)</span><span class="sp-tag">Alternating</span></div>
+                <div class="sp-desc">90–110 cm wide alternating comma-shaped flipper marks, no center tail drag. Most common Gulf Coast nester.</div>
+              </div>
+              <div class="species-card">
+                <div class="sp-top"><span class="sp-name">Green Turtle (Chelonia mydas)</span><span class="sp-tag">Symmetrical</span></div>
+                <div class="sp-desc">100–130 cm wide parallel breaststroke marks with a straight broken center tail drag. Deep body pit.</div>
+              </div>
+              <div class="species-card">
+                <div class="sp-top"><span class="sp-name">Kemp's Ridley (L. kempii)</span><span class="sp-tag">Daytime Nester</span></div>
+                <div class="sp-desc">65–80 cm narrow alternating tracks with faint tail drag. Critically endangered Gulf native — often nests in daylight!</div>
+              </div>
+              <div class="species-card">
+                <div class="sp-top"><span class="sp-name">Leatherback (D. coriacea)</span><span class="sp-tag">150–200 cm</span></div>
+                <div class="sp-desc">Massive symmetrical tracks with deep central tail furrow. Always keep 50+ ft back and alert sanctuary immediately.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 4-Tab Bar -->
+          <nav class="tab-bar" aria-label="App navigation">
+            <button type="button" class="tab-btn active" data-tab="Report">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 20h20L12 2z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span>Report</span>
+            </button>
+
+            <button type="button" class="tab-btn" data-tab="Map">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                <line x1="8" y1="2" x2="8" y2="18"/>
+                <line x1="16" y1="6" x2="16" y2="22"/>
+              </svg>
+              <span>Map</span>
+            </button>
+
+            <button type="button" class="tab-btn" data-tab="Alerts">
+              <span class="tab-dot" id="alertTabDot"></span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span>Alerts</span>
+            </button>
+
+            <button type="button" class="tab-btn" data-tab="Patrol">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Patrol</span>
+            </button>
+          </nav>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer Bar -->
+  <footer class="footer-bar">
+    <div>Turtle Spotter · Free for Verified Sanctuaries · iOS TestFlight Beta · Interactive Demo — Simulated Coordinates</div>
+    <div class="footer-links">
+      <a href="./">turtlespotter.github.io</a>
+      <a href="./#sanctuaries">Register Sanctuary (Free)</a>
+      <a href="https://testflight.apple.com/join/fUTvp1at" target="_blank" rel="noopener noreferrer">Join iOS TestFlight</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function() {
+  const state = {
+    activeTab: 'Report',
+    urgency: 'sighting', // 'sighting' | 'emergency'
+    selectedType: 'Nest / Hatchlings',
+    redLight: false,
+    gpsView: 'public', // 'public' | 'patrol'
+    etaSeconds: 402,
+    etaTimer: null,
+    autoPlayTimer: null,
+    autoPlayStart: 0,
+    isPlaying: false
+  };
+
+  const els = {
+    html: document.documentElement,
+    diDot: document.getElementById('diDot'),
+    modeSubtitle: document.getElementById('modeSubtitle'),
+    inPhoneRedLabel: document.getElementById('inPhoneRedLabel'),
+    patrolRedSwitch: document.getElementById('patrolRedSwitch'),
+    pillRedLight: document.getElementById('pillRedLight'),
+    pillGpsLock: document.getElementById('pillGpsLock'),
+    pillReport: document.getElementById('pillReport'),
+    ctrlReport: document.getElementById('ctrlReport'),
+    ctrlRedLight: document.getElementById('ctrlRedLight'),
+    ctrlGpsLock: document.getElementById('ctrlGpsLock'),
+    segSighting: document.getElementById('segSighting'),
+    segEmergency: document.getElementById('segEmergency'),
+    btnSubmitReport: document.getElementById('btnSubmitReport'),
+    submitBtnText: document.getElementById('submitBtnText'),
+    reportCoordsLabel: document.getElementById('reportCoordsLabel'),
+    reportLockChip: document.getElementById('reportLockChip'),
+    btnViewPublic: document.getElementById('btnViewPublic'),
+    btnViewPatrol: document.getElementById('btnViewPatrol'),
+    svgPublicZone: document.getElementById('svgPublicZone'),
+    svgPatrolPins: document.getElementById('svgPatrolPins'),
+    svgPatrolRoute: document.getElementById('svgPatrolRoute'),
+    mapBadgeText: document.getElementById('mapBadgeText'),
+    drawerTitle: document.getElementById('drawerTitle'),
+    drawerStatus: document.getElementById('drawerStatus'),
+    drawerDesc: document.getElementById('drawerDesc'),
+    drawerCoords: document.getElementById('drawerCoords'),
+    drawerShift: document.getElementById('drawerShift'),
+    responseOverlay: document.getElementById('responseOverlay'),
+    toastTitle: document.getElementById('toastTitle'),
+    toastSub: document.getElementById('toastSub'),
+    toastEta: document.getElementById('toastEta'),
+    alertTabDot: document.getElementById('alertTabDot'),
+    alertTabPill: document.getElementById('alertTabPill'),
+    alertTabEta: document.getElementById('alertTabEta'),
+    alertTabTitle: document.getElementById('alertTabTitle'),
+    alertTabSub: document.getElementById('alertTabSub'),
+    btnAutoPlay: document.getElementById('btnAutoPlay'),
+    autoPlayLabel: document.getElementById('autoPlayLabel'),
+    autoPlayIcon: document.getElementById('autoPlayIcon'),
+    autoPlayFill: document.getElementById('autoPlayFill'),
+    clipStatus: document.getElementById('clipStatus'),
+    clipStepLabel: document.getElementById('clipStepLabel'),
+    clipTimer: document.getElementById('clipTimer')
+  };
+
+  function formatEta(secs) {
+    const m = Math.floor(Math.max(0, secs) / 60);
+    const s = Math.max(0, secs) % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const el = document.getElementById('statusTime');
+    if (el) el.textContent = hh + ':' + mm;
+  }
+  updateClock();
+
+  function setTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const pane = document.getElementById('pane' + tabName);
+    const btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+    if (pane) pane.classList.add('active');
+    if (btn) btn.classList.add('active');
+
+    els.ctrlReport.classList.toggle('active', tabName === 'Report');
+    els.ctrlGpsLock.classList.toggle('active', tabName === 'Map');
+    els.pillReport.textContent = tabName === 'Report' ? 'Active' : 'Open';
+  }
+
+  function setRedLight(on) {
+    state.redLight = on;
+    if (on) {
+      els.html.setAttribute('data-theme', 'redlight');
+      els.modeSubtitle.textContent = 'Red-Light Safe · Night Patrol';
+      els.inPhoneRedLabel.textContent = 'Daylight';
+      els.pillRedLight.textContent = 'Red-Light';
+      els.pillRedLight.classList.add('red-on');
+      els.patrolRedSwitch.classList.add('on');
+      els.ctrlRedLight.classList.add('active');
+      els.diDot.classList.add('active');
+    } else {
+      els.html.removeAttribute('data-theme');
+      els.modeSubtitle.textContent = 'Daylight · Sector 4';
+      els.inPhoneRedLabel.textContent = 'Red-Light';
+      els.pillRedLight.textContent = 'Daylight';
+      els.pillRedLight.classList.remove('red-on');
+      els.patrolRedSwitch.classList.remove('on');
+      els.ctrlRedLight.classList.remove('active');
+      els.diDot.classList.remove('active');
+    }
+  }
+
+  function setUrgency(mode) {
+    state.urgency = mode;
+    const isEmg = mode === 'emergency';
+    els.segSighting.classList.toggle('active', !isEmg);
+    els.segEmergency.classList.toggle('active', isEmg);
+    els.btnSubmitReport.classList.toggle('emergency-mode', isEmg);
+    els.submitBtnText.textContent = isEmg ? 'Dispatch Emergency Alert' : 'Send Sighting Alert';
+  }
+
+  function selectType(typeName) {
+    state.selectedType = typeName;
+    document.querySelectorAll('.type-card').forEach(card => {
+      card.classList.toggle('selected', card.dataset.type === typeName);
+    });
+    if (typeName === 'Stranded / Injured') {
+      setUrgency('emergency');
+    }
+  }
+
+  function setGpsView(view) {
+    state.gpsView = view;
+    const isPatrol = view === 'patrol';
+    els.btnViewPublic.classList.toggle('active-public', !isPatrol);
+    els.btnViewPatrol.classList.toggle('active-patrol', isPatrol);
+
+    els.svgPublicZone.setAttribute('opacity', isPatrol ? '0' : '1');
+    els.svgPatrolPins.setAttribute('opacity', isPatrol ? '1' : '0');
+    els.svgPatrolRoute.setAttribute('opacity', isPatrol ? '1' : '0');
+
+    if (isPatrol) {
+      els.mapBadgeText.textContent = 'Verified Patrol · Exact Nest GPS Unlocked';
+      els.drawerTitle.textContent = 'Nest #14 · Loggerhead (Sim)';
+      els.drawerStatus.textContent = 'Patrol Active';
+      els.drawerStatus.classList.add('verified');
+      els.drawerDesc.textContent = 'Verified sanctuary patrol sees exact nest pin, shift status, and live responder ETA ring.';
+      els.drawerCoords.textContent = '27.3364° N, 82.5812° W';
+      els.drawerShift.textContent = '2 On Beach · 7m ETA';
+      els.pillGpsLock.textContent = 'Patrol';
+      els.pillGpsLock.className = 'fc-pill lock-patrol';
+      els.reportCoordsLabel.textContent = '27.3364° N, 82.5812° W (Simulated)';
+      els.reportLockChip.textContent = 'Verified';
+    } else {
+      els.mapBadgeText.textContent = 'Exact GPS Locked · Unverified Reports Hidden';
+      els.drawerTitle.textContent = 'Protected Nest Zone';
+      els.drawerStatus.textContent = 'Public View';
+      els.drawerStatus.classList.remove('verified');
+      els.drawerDesc.textContent = 'Public users see only a fuzzy ~1 km radius to protect active sea turtle nests from disturbance.';
+      els.drawerCoords.textContent = '27.3° N, 82.6° W (±1 km)';
+      els.drawerShift.textContent = 'Hidden · Auth Req.';
+      els.pillGpsLock.textContent = 'Public';
+      els.pillGpsLock.className = 'fc-pill lock-pub';
+      els.reportCoordsLabel.textContent = 'GPS auto-obscured for public view';
+      els.reportLockChip.textContent = '~1 km Safe';
+    }
+  }
+
+  function startEtaCountdown() {
+    if (state.etaTimer) clearInterval(state.etaTimer);
+    state.etaSeconds = 402; // 06:42
+    els.toastEta.textContent = formatEta(state.etaSeconds);
+    els.alertTabEta.textContent = formatEta(state.etaSeconds);
+    state.etaTimer = setInterval(() => {
+      if (state.etaSeconds > 0) {
+        state.etaSeconds -= 1;
+        const formatted = formatEta(state.etaSeconds);
+        els.toastEta.textContent = formatted;
+        els.alertTabEta.textContent = formatted;
+      }
+    }, 1000);
+  }
+
+  function triggerAlert() {
+    const isEmg = state.urgency === 'emergency';
+    els.toastTitle.textContent = state.selectedType + (isEmg ? ' · Emergency Sent' : ' · Alert Sent');
+    els.toastSub.textContent = isEmg
+      ? 'Patrol Lead Elena M. en route · 2 volunteers notified (Simulated)'
+      : 'Alert sent to Nearest Sanctuary & Volunteers (Simulated)';
+    els.responseOverlay.classList.add('show');
+    els.alertTabDot.classList.add('show');
+    els.alertTabPill.textContent = isEmg ? 'LIVE DISPATCH' : 'ACTIVE ALERT';
+    els.alertTabTitle.textContent = state.selectedType + ' · Sector 4';
+    els.alertTabSub.textContent = isEmg
+      ? 'Gulf Coast Barrier Sanctuary & volunteer team notified. Gear bag synced.'
+      : 'Sighting logged with Nest-Safe GPS privacy protection.';
+    startEtaCountdown();
+  }
+
+  function stopAutoPlay() {
+    if (state.autoPlayTimer) {
+      clearInterval(state.autoPlayTimer);
+      state.autoPlayTimer = null;
+    }
+    state.isPlaying = false;
+    els.btnAutoPlay.classList.remove('playing');
+    els.autoPlayLabel.textContent = 'Auto-Play 14s Clip';
+    els.autoPlayIcon.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+    els.autoPlayFill.style.width = '0%';
+    els.clipStatus.classList.remove('visible');
+  }
+
+  function startAutoPlay() {
+    if (state.isPlaying) {
+      stopAutoPlay();
+      return;
+    }
+    state.isPlaying = true;
+    state.autoPlayStart = Date.now();
+    els.btnAutoPlay.classList.add('playing');
+    els.autoPlayLabel.textContent = 'Stop Clip';
+    els.autoPlayIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="1"/>';
+    els.clipStatus.classList.add('visible');
+
+    // Step 0 Reset
+    els.responseOverlay.classList.remove('show');
+    setRedLight(false);
+    setTab('Report');
+    setUrgency('sighting');
+    selectType('Nest / Hatchlings');
+    setGpsView('public');
+
+    let stepFired = 0;
+    state.autoPlayTimer = setInterval(() => {
+      const elapsed = (Date.now() - state.autoPlayStart) / 1000;
+      const pct = Math.min(100, (elapsed / 14.0) * 100);
+      els.autoPlayFill.style.width = pct.toFixed(1) + '%';
+      els.clipTimer.textContent = Math.min(14.0, elapsed).toFixed(1) + 's / 14.0s';
+
+      if (elapsed < 2.2) {
+        els.clipStepLabel.textContent = 'Step 1/5 · Daylight Reporting';
+      } else if (elapsed >= 2.2 && stepFired < 1) {
+        stepFired = 1;
+        setTab('Map');
+        setGpsView('public');
+        els.clipStepLabel.textContent = 'Step 2/5 · Public ~1 km Privacy Zone';
+      } else if (elapsed >= 4.2 && stepFired < 2) {
+        stepFired = 2;
+        setGpsView('patrol');
+        els.clipStepLabel.textContent = 'Step 2/5 · Verified Patrol GPS Unlocked';
+      } else if (elapsed >= 6.4 && stepFired < 3) {
+        stepFired = 3;
+        setTab('Report');
+        selectType('Stranded / Injured');
+        triggerAlert();
+        els.clipStepLabel.textContent = 'Step 3/5 · Nearest Sanctuary Alert';
+      } else if (elapsed >= 9.6 && stepFired < 4) {
+        stepFired = 4;
+        setRedLight(true);
+        els.clipStepLabel.textContent = 'Step 4/5 · Red-Light Night Patrol ON';
+      } else if (elapsed >= 12.2 && stepFired < 5) {
+        stepFired = 5;
+        setRedLight(false);
+        els.clipStepLabel.textContent = 'Step 5/5 · Daylight Mode Restored';
+      } else if (elapsed >= 14.0) {
+        stopAutoPlay();
+      }
+    }, 60);
+  }
+
+  // Event Listeners
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.isPlaying) stopAutoPlay();
+      setTab(btn.dataset.tab);
+    });
+  });
+
+  document.getElementById('inPhoneRedBtn').addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setRedLight(!state.redLight);
+  });
+
+  els.patrolRedSwitch.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setRedLight(!state.redLight);
+  });
+
+  els.ctrlRedLight.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setRedLight(!state.redLight);
+  });
+
+  els.ctrlReport.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setTab('Report');
+  });
+
+  els.ctrlGpsLock.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setTab('Map');
+    setGpsView(state.gpsView === 'public' ? 'patrol' : 'public');
+  });
+
+  els.segSighting.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setUrgency('sighting');
+  });
+
+  els.segEmergency.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setUrgency('emergency');
+  });
+
+  document.querySelectorAll('.type-card').forEach(card => {
+    card.addEventListener('click', () => {
+      if (state.isPlaying) stopAutoPlay();
+      selectType(card.dataset.type);
+    });
+  });
+
+  els.btnSubmitReport.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    triggerAlert();
+  });
+
+  els.btnViewPublic.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setGpsView('public');
+  });
+
+  els.btnViewPatrol.addEventListener('click', () => {
+    if (state.isPlaying) stopAutoPlay();
+    setGpsView('patrol');
+  });
+
+  document.getElementById('btnCloseToast').addEventListener('click', () => {
+    els.responseOverlay.classList.remove('show');
+  });
+
+  document.getElementById('btnToastDismiss').addEventListener('click', () => {
+    els.responseOverlay.classList.remove('show');
+  });
+
+  document.getElementById('btnToastMap').addEventListener('click', () => {
+    els.responseOverlay.classList.remove('show');
+    setTab('Map');
+    setGpsView('patrol');
+  });
+
+  document.querySelectorAll('.gear-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('checked');
+      const chk = item.querySelector('.gear-check');
+      chk.textContent = item.classList.contains('checked') ? '✓' : '';
+    });
+  });
+
+  els.btnAutoPlay.addEventListener('click', startAutoPlay);
+
+  // Offline Track Guide Modal
+  const trackModal = document.getElementById('trackModal');
+  const openTracks = () => { if (state.isPlaying) stopAutoPlay(); trackModal.classList.add('open'); };
+  const closeTracks = () => trackModal.classList.remove('open');
+  document.getElementById('btnOpenTracks')?.addEventListener('click', openTracks);
+  document.getElementById('btnCloseTracks')?.addEventListener('click', closeTracks);
+  document.getElementById('ctrlTrackGuide')?.addEventListener('click', () => {
+    if (trackModal.classList.contains('open')) closeTracks(); else openTracks();
+  });
+
+  // Hotline quick simulation feedback
+  document.getElementById('btnSimCall')?.addEventListener('click', () => {
+    els.alertTabSub.textContent = 'Sanctuary hotline ready — in the iOS app this dials the verified rescue line directly.';
+  });
+  document.getElementById('btnSimWhatsApp')?.addEventListener('click', () => {
+    els.alertTabSub.textContent = 'WhatsApp Patrol ready — opens the sanctuary rescue chat with beach context.';
+  });
+
+  // Support ?autoplay=1 from landing page
+  if (new URLSearchParams(window.location.search).get('autoplay') === '1') {
+    setTimeout(startAutoPlay, 450);
+  }
+})();
+</script>
+</body>
+</html>
