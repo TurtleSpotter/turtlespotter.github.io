@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Turtle Spotter — 5-Step Interactive Story Demo</title>
-<meta name="description" content="Walk through how Turtle Spotter replaces 1980s hotline phone tag with local sanctuary dispatch, remote biologist nest monitoring, and coastal community outreach.">
+<meta name="description" content="Walk through how Turtle Spotter connects beachgoers, local sanctuary patrol teams, and biologists with GPS-pinned dispatch, organized nest tracking, and coastal outreach.">
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://turtlespotter.com/demo.html">
@@ -761,11 +761,11 @@
         <span class="demo-dot"></span>
         <span>Interactive Story Walkthrough &middot; Mirrors iOS Build 1.0.0</span>
       </div>
-      <h1 class="hero-title">End hotline phone tag. Connect your whole coast.</h1>
+      <h1 class="hero-title">Faster coastal dispatch. Connected nest science.</h1>
       <p class="hero-sub">Follow a real beach night in <strong>5 quick steps</strong> — from boardwalk crisis alert to remote biologist nest monitoring and community outreach — or tap inside the phone to explore freely.</p>
 
       <div id="clipStatus" class="clip-status">
-        <span id="clipStepLabel">Step 1/5 &middot; End 1980s Hotline Phone Tag</span>
+        <span id="clipStepLabel">Step 1/5 &middot; Fast GPS &amp; Photo Alert</span>
         <span id="clipTimer">Playing</span>
       </div>
 
@@ -776,8 +776,8 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 20h20L12 2z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
             <div>
-              <div class="fc-title">1. End 1980s Hotline Phone Tag</div>
-              <div class="fc-desc">Visitor scans boardwalk QR &rarr; pins exact GPS + photo in 10 seconds instead of leaving voicemail.</div>
+              <div class="fc-title">1. Fast GPS &amp; Photo Reporting</div>
+              <div class="fc-desc">Visitor scans a boardwalk QR to send exact GPS + photo straight to your team — alongside 1-tap hotline access.</div>
             </div>
           </div>
           <span class="fc-pill coral">Crisis Alert</span>
@@ -850,11 +850,11 @@
       <!-- Pop-Out Story Walkthrough Blurb -->
       <div id="storyPopout" class="story-popout coral" role="region" aria-live="polite">
         <div class="sp-top">
-          <span class="sp-badge"><span class="sp-pulse"></span><span id="spStep">STEP 1 OF 5 &middot; END PHONE TAG</span></span>
+          <span class="sp-badge"><span class="sp-pulse"></span><span id="spStep">STEP 1 OF 5 &middot; FAST GPS ALERT</span></span>
           <button type="button" id="spClose" class="sp-close">Explore Freely &times;</button>
         </div>
-        <div id="spTitle" class="sp-title">Pin exact GPS &amp; photo in 10 seconds — no voicemails.</div>
-        <div id="spBody" class="sp-body">Instead of leaving a hotline voicemail trying to describe "the 3rd boardwalk past the condo," a beachgoer scans your QR sign and sends exact coordinates + photo straight to your local sanctuary.</div>
+        <div id="spTitle" class="sp-title">Exact GPS &amp; photo sent straight to your local team.</div>
+        <div id="spBody" class="sp-body">When a beachgoer scans your boardwalk QR sign, they can send exact GPS coordinates and a photo in seconds — giving your sanctuary precise location and visual context immediately, right alongside your rescue hotline.</div>
         <div class="sp-foot">
           <div class="sp-dots" id="spDots">
             <button type="button" class="sp-dot active" data-dot="0" aria-label="Step 1"></button>
@@ -1431,10 +1431,10 @@
   // 5-Step Guided Story Walkthrough with Pop-Out Callout Blurbs
   const STORY_STEPS = [
     {
-      kicker: 'STEP 1 OF 5 · END 1980s PHONE TAG',
+      kicker: 'STEP 1 OF 5 · FAST GPS & PHOTO ALERT',
       tone: 'coral',
-      title: 'Pin exact GPS & photo in 10 seconds — no voicemails.',
-      body: 'Instead of playing phone tag with a hotline trying to describe "the 3rd boardwalk past the condo," a beachgoer scans your QR sign and sends exact coordinates + photo straight to your local sanctuary.',
+      title: 'Exact GPS & photo sent straight to your local team.',
+      body: 'When a beachgoer scans your boardwalk QR sign, they can pin exact GPS coordinates and attach a photo in seconds — eliminating guesswork about beach accesses while keeping your rescue hotline 1 tap away.',
       apply: () => {
         setRedLight(false);
         setPatrolView(false);
@@ -1445,7 +1445,7 @@
       kicker: 'STEP 2 OF 5 · LOCAL SANCTUARY DISPATCH',
       tone: 'teal',
       title: 'Assigned local volunteers coordinate live with ETA.',
-      body: 'The alert routes directly to verified volunteers assigned to your local sanctuary — not random strangers. Responders tap En Route / On Scene and manage patrol shifts without frantic group texts.',
+      body: 'The alert routes directly to verified volunteers assigned to your local sanctuary. Responders tap En Route / On Scene with live ETA and manage patrol shifts in one organized feed.',
       apply: () => {
         setRedLight(false);
         closeAllSheets();
@@ -1457,7 +1457,7 @@
       kicker: 'STEP 3 OF 5 · REMOTE BIOLOGIST SCIENCE',
       tone: 'amber',
       title: 'All local nests & photo uploads on one page.',
-      body: 'Volunteers on patrol shifts and nest-sits upload GPS-stamped photos, crawl notes, and follow-up reports straight to one database — so a lead biologist can monitor every local nest from home instead of late-night calls or emails.',
+      body: 'Volunteers on patrol shifts and nest-sits upload GPS-stamped photos, crawl notes, and follow-up checks straight into one structured database — so lead biologists can review every local nest remotely from the lab or home.',
       apply: () => {
         setRedLight(false);
         closeAllSheets();
