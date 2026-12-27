@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://turtlespotter.com/demo.html">
 <meta property="og:title" content="Turtle Spotter — Interactive iOS App Demo">
-<meta property="og:description" content="Walk through local sanctuary crisis dispatch, all local nests &amp; biologist photo monitoring, ~1 km nest privacy, and coastal community outreach right in your browser.">
+<meta property="og:description" content="Walk through local sanctuary crisis dispatch, all local nests &amp; biologist photo monitoring, zero public nest pins, and coastal community outreach right in your browser.">
 <meta property="og:image" content="https://turtlespotter.com/images/hero-coast.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -816,10 +816,10 @@
             </div>
             <div>
               <div class="fc-title">4. Role-Based Nest GPS Privacy</div>
-              <div class="fc-desc">Public beachgoers only see ~1 km safety zones; exact nest GPS stays locked to your verified team.</div>
+              <div class="fc-desc">Public beachgoers see sanctuaries &amp; hotlines only — zero public nest pins; exact nest GPS stays locked to your verified team.</div>
             </div>
           </div>
-          <span class="fc-pill" id="pillGpsLock">~1 km Lock</span>
+          <span class="fc-pill" id="pillGpsLock">No Public Pins</span>
         </button>
 
         <button type="button" class="feature-card" id="storyBtn4" data-story="4">
@@ -941,13 +941,11 @@
                     <text x="0" y="-19.5" text-anchor="middle" fill="#eaf4f4" font-size="8.5" font-weight="700">Gulf Coast Sanctuary</text>
                   </g>
 
-                  <!-- PUBLIC VIEW LAYER: Fuzzy ~1 km Protected Zone -->
+                  <!-- PUBLIC VIEW LAYER: Zero Public Nest or Sighting Pins -->
                   <g id="svgPublicLayer" style="transition: opacity 0.3s ease;">
-                    <circle cx="196" cy="326" r="76" fill="#f2b84b" fill-opacity="0.14" stroke="#f2b84b" stroke-width="1.8" stroke-dasharray="6 5"/>
-                    <circle cx="196" cy="326" r="44" fill="#f2b84b" fill-opacity="0.10"/>
                     <g transform="translate(196, 326)">
-                      <rect x="-52" y="-12" width="104" height="24" rx="12" fill="rgba(17,24,31,0.92)" stroke="#f2b84b" stroke-width="1.2"/>
-                      <text x="0" y="3.5" text-anchor="middle" fill="#f2b84b" font-size="9.5" font-weight="800">~1 km Safe Zone</text>
+                      <rect x="-64" y="-12" width="128" height="24" rx="12" fill="rgba(17,24,31,0.92)" stroke="#f2b84b" stroke-width="1.2"/>
+                      <text x="0" y="3.5" text-anchor="middle" fill="#f2b84b" font-size="9.2" font-weight="800">Zero Public Nest Pins</text>
                     </g>
                   </g>
 
@@ -1009,12 +1007,12 @@
               <div class="spot-bottom-hud">
                 <div class="map-drawer">
                   <div class="md-top">
-                    <span class="md-title" id="drawerTitle">Protected Nest Zone</span>
-                    <span class="md-badge" id="drawerBadge">Public &middot; ~1 km</span>
+                    <span class="md-title" id="drawerTitle">Sanctuary &amp; Hotline Map</span>
+                    <span class="md-badge" id="drawerBadge">Public &middot; Hidden</span>
                   </div>
-                  <div class="md-sub" id="drawerDesc">Beachgoers see a safe ~1 km radius so nesting females &amp; eggs are never crowded.</div>
+                  <div class="md-sub" id="drawerDesc">Public map shows coastal sanctuaries &amp; hotlines only — zero public nest or sighting pins.</div>
                   <div class="md-meta">
-                    <span id="drawerCoords">27.3&deg; N, 82.6&deg; W (&plusmn;1 km)</span>
+                    <span id="drawerCoords">Exact GPS locked to verified patrol</span>
                     <span id="drawerStatus">Tap Patrol to unlock</span>
                   </div>
                 </div>
@@ -1043,7 +1041,7 @@
                 <div class="ts-card">
                   <div class="feed-head">
                     <span class="ts-pill">Verified Nest</span>
-                    <span class="feed-time">18m ago &middot; ~1 km zone</span>
+                    <span class="feed-time">18m ago &middot; Location Protected</span>
                   </div>
                   <div class="feed-title">Loggerhead Nest #14 Staked &amp; Protected</div>
                   <div class="feed-body">Gulf Coast Barrier Sanctuary confirmed fresh alternating crawl tracks at dawn and marked the dune perimeter. Exact GPS remains locked to patrol.</div>
@@ -1213,7 +1211,7 @@
                   <button type="button" class="sheet-close" id="btnCloseReport">Close</button>
                 </div>
               </div>
-              <div style="font-size:11px; color:var(--ts-secondary);">Exact GPS goes strictly to verified sanctuary patrol. Public map shows ~1 km zone.</div>
+              <div style="font-size:11px; color:var(--ts-secondary);">Exact GPS goes strictly to verified sanctuary patrol. Zero public nest or sighting pins.</div>
 
               <div class="type-grid">
                 <button type="button" class="type-btn" data-type="Live Turtle"><div class="type-name">Live Turtle</div><div class="type-meta">Beach or surf</div></button>
@@ -1225,7 +1223,7 @@
               <div class="ts-card" style="padding:9px 11px; display:flex; justify-content:space-between; align-items:center;">
                 <div>
                   <div style="font-size:11.5px; font-weight:700;">Dune Access #4 (Gulf Coast)</div>
-                  <div style="font-size:10px; color:var(--ts-secondary);">Auto-obscured ~1 km on public map</div>
+                  <div style="font-size:10px; color:var(--ts-secondary);">Hidden from public map — verified team only</div>
                 </div>
                 <span class="ts-pill">GPS Locked</span>
               </div>
@@ -1375,15 +1373,15 @@
     $('btnPatrolToggle').classList.toggle('teal-solid', unlocked);
     $('patrolToggleLabel').textContent = unlocked ? 'Patrol · 3' : 'Public View';
     $('spotPrivacyNote').textContent = unlocked ? 'All local nests · Biologist & Patrol view' : 'Exact nest spots protected';
-    $('drawerTitle').textContent = unlocked ? 'Loggerhead Nest #14 (Verified)' : 'Protected Nest Zone';
-    $('drawerBadge').textContent = unlocked ? 'Patrol · Exact' : 'Public · ~1 km';
+    $('drawerTitle').textContent = unlocked ? 'Loggerhead Nest #14 (Verified)' : 'Sanctuary & Hotline Map';
+    $('drawerBadge').textContent = unlocked ? 'Patrol · Exact' : 'Public · Hidden';
     $('drawerBadge').classList.toggle('patrol', unlocked);
     $('drawerDesc').textContent = unlocked
       ? 'Exact nest pin, volunteer photo uploads, patrol shift log & live responder ETA — all local nests on one page.'
-      : 'Beachgoers see a safe ~1 km zone so nesting females & eggs are never crowded or disturbed.';
-    $('drawerCoords').textContent = unlocked ? '27.3364° N, 82.5812° W' : '27.3° N, 82.6° W (±1 km)';
+      : 'Public map shows sanctuaries & hotlines only — zero public nest or sighting pins.';
+    $('drawerCoords').textContent = unlocked ? '27.3364° N, 82.5812° W' : 'Exact GPS locked to verified patrol';
     $('drawerStatus').textContent = unlocked ? '2 On Shift · Photo Uploaded 4m ago' : 'Locked to Local Sanctuary';
-    $('pillGpsLock').textContent = unlocked ? 'Patrol View' : '~1 km Lock';
+    $('pillGpsLock').textContent = unlocked ? 'Patrol View' : 'No Public Pins';
     $('pillGpsLock').className = 'fc-pill ' + (unlocked ? 'teal' : 'amber');
   }
 
@@ -1468,8 +1466,8 @@
     {
       kicker: 'STEP 4 OF 5 · NEST-SAFE PRIVACY SHIELD',
       tone: 'sky',
-      title: 'Public stays ~1 km safe. Exact nests stay locked.',
-      body: 'Switch back to Public View and every sensitive nest automatically rounds to an approximate ~1 km safety zone. Exact nest locations and photo logs remain restricted to verified sanctuary members.',
+      title: 'Zero public nest pins. Exact nests stay locked.',
+      body: 'Switch back to Public View and every sighting and nest pin is hidden from public view. Public beachgoers only see coastal sanctuaries, hotlines, and curated Feed posts you choose to publish.',
       apply: () => {
         setRedLight(false);
         closeAllSheets();
@@ -1580,7 +1578,7 @@
       $('volBadge').textContent = '2';
       showToast('Local Sanctuary Alerted', state.selectedType + ' · Dispatch Sent', 'Exact GPS locked to assigned Gulf Coast Barrier Sanctuary volunteers.', true);
     } else {
-      showToast('Sighting Logged', state.selectedType + ' · Database Synced', 'Public map shows ~1 km zone. Biologist & sanctuary log updated.', false);
+      showToast('Sighting Logged', state.selectedType + ' · Database Synced', 'Sent strictly to verified sanctuary patrol — zero public nest pins.', false);
     }
   });
 
